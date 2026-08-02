@@ -21,7 +21,7 @@ export default function BoardSummaryModal({ report, onClose }: BoardSummaryModal
         <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-gradient-to-r from-blue-50 to-indigo-50">
           <div className="flex items-center gap-2 text-blue-800">
             <Sparkles size={20} className="text-blue-600 animate-pulse" />
-            <span className="font-display font-bold text-lg">Pametni PM Izveštaj Table</span>
+            <span className="font-display font-bold text-lg">SmartPM Board AI Report</span>
           </div>
           <button
             onClick={onClose}
@@ -33,19 +33,31 @@ export default function BoardSummaryModal({ report, onClose }: BoardSummaryModal
 
         {/* Content */}
         <div className="p-6 overflow-y-auto space-y-6">
-          {/* Rezime statusa */}
+          {(report.isFallback || report.notice) && (
+            <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-xs flex items-start gap-2.5 shadow-2xs">
+              <AlertTriangle size={16} className="text-amber-600 shrink-0 mt-0.5" />
+              <div>
+                <span className="font-bold block font-display">⚠️ Response Provided Without AI Service (Fallback Mode)</span>
+                <p className="text-amber-800 text-[11px] mt-0.5 leading-relaxed">
+                  {report.notice || 'Gemini AI API is currently unavailable (credits depleted or connection error). The report was calculated using the built-in SmartPM analytical engine.'}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Status Summary */}
           <div className="p-4 bg-blue-50/50 border border-blue-100 rounded-xl space-y-1">
-            <h4 className="text-xs font-bold text-blue-800 uppercase tracking-wider font-display">Status Projekta</h4>
+            <h4 className="text-xs font-bold text-blue-800 uppercase tracking-wider font-display">Project Status</h4>
             <p className="text-sm text-slate-700 leading-relaxed font-medium">{report.status}</p>
           </div>
 
-          {/* Uska grla (Bottlenecks) i Sledeći koraci */}
+          {/* Bottlenecks & Next Steps */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Uska grla */}
+            {/* Bottlenecks */}
             <div className="space-y-3 p-4 bg-rose-50/30 border border-rose-100 rounded-xl">
               <div className="flex items-center gap-1.5 text-rose-800">
                 <AlertTriangle size={16} className="text-rose-600" />
-                <h4 className="text-xs font-bold uppercase tracking-wider font-display">Identifikovana Uska Grla</h4>
+                <h4 className="text-xs font-bold uppercase tracking-wider font-display">Identified Bottlenecks</h4>
               </div>
               <ul className="space-y-2">
                 {report.bottlenecks.map((b, i) => (
@@ -55,16 +67,16 @@ export default function BoardSummaryModal({ report, onClose }: BoardSummaryModal
                   </li>
                 ))}
                 {report.bottlenecks.length === 0 && (
-                  <li className="text-xs text-emerald-600 italic">Sjajno! Nema pronađenih uskih grla na tabli.</li>
+                  <li className="text-xs text-emerald-600 italic">Great! No bottlenecks detected on this board.</li>
                 )}
               </ul>
             </div>
 
-            {/* Sledeći koraci */}
+            {/* Next steps */}
             <div className="space-y-3 p-4 bg-emerald-50/30 border border-emerald-100 rounded-xl">
               <div className="flex items-center gap-1.5 text-emerald-800">
                 <Play size={15} className="text-emerald-600 fill-emerald-600/30" />
-                <h4 className="text-xs font-bold uppercase tracking-wider font-display font-semibold">Predloženi Koraci</h4>
+                <h4 className="text-xs font-bold uppercase tracking-wider font-display font-semibold">Suggested Next Steps</h4>
               </div>
               <ul className="space-y-2">
                 {report.nextSteps.map((step, i) => (
@@ -74,16 +86,16 @@ export default function BoardSummaryModal({ report, onClose }: BoardSummaryModal
                   </li>
                 ))}
                 {report.nextSteps.length === 0 && (
-                  <li className="text-xs text-slate-400 italic">Nema definisanih koraka.</li>
+                  <li className="text-xs text-slate-400 italic">No steps defined.</li>
                 )}
               </ul>
             </div>
           </div>
 
-          {/* Kompletan PM Izveštaj */}
+          {/* Detailed PM Report */}
           <div className="space-y-2">
             <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider font-display flex items-center gap-1.5">
-              <HelpCircle size={14} /> Detaljna Analiza i Saveti PM-a
+              <HelpCircle size={14} /> Detailed PM Analysis & Insights
             </h4>
             <div className="p-5 border border-slate-100 bg-slate-50 rounded-xl">
               <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line font-serif italic text-justify">
@@ -99,7 +111,7 @@ export default function BoardSummaryModal({ report, onClose }: BoardSummaryModal
             onClick={onClose}
             className="text-xs bg-slate-800 hover:bg-slate-900 text-white font-medium py-2 px-5 rounded-lg shadow-sm transition-all"
           >
-            Zatvori
+            Close
           </button>
         </div>
       </motion.div>

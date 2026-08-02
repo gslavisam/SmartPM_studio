@@ -1,6 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
+html {
+  font-size: 18px; /* Globally increases base typography scale by +2px (16px -> 18px) */
+}
+
+@media (min-width: 1536px) {
+  html {
+    font-size: 19px; /* Extra scaling for ultra-wide desktop monitors */
+  }
+}
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", sans-serif;

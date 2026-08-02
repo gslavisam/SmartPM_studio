@@ -87,22 +87,22 @@ export default function NotificationPanel({ boardId, isOpen, onClose }: Notifica
       const now = new Date();
       const past = new Date(dateStr);
       const diffMs = now.getTime() - past.getTime();
-      if (diffMs < 0) return 'Upravo sada';
+      if (diffMs < 0) return 'Just now';
       
       const diffMins = Math.floor(diffMs / 60000);
-      if (diffMins < 1) return 'Upravo sada';
-      if (diffMins < 60) return `${diffMins}m ranije`;
+      if (diffMins < 1) return 'Just now';
+      if (diffMins < 60) return `${diffMins}m ago`;
       
       const diffHours = Math.floor(diffMins / 60);
-      if (diffHours < 24) return `${diffHours}h ranije`;
+      if (diffHours < 24) return `${diffHours}h ago`;
       
       const diffDays = Math.floor(diffHours / 24);
-      if (diffDays === 1) return 'Juče';
-      if (diffDays < 7) return `${diffDays}d ranije`;
+      if (diffDays === 1) return 'Yesterday';
+      if (diffDays < 7) return `${diffDays}d ago`;
       
-      return past.toLocaleDateString('sr-RS', { day: 'numeric', month: 'short' });
+      return past.toLocaleDateString('en-US', { day: 'numeric', month: 'short' });
     } catch (e) {
-      return 'Ranije';
+      return 'Earlier';
     }
   }
 
@@ -128,8 +128,8 @@ export default function NotificationPanel({ boardId, isOpen, onClose }: Notifica
                 <Bell size={16} />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-slate-800 dark:text-white font-display">Log Obaveštenja</h3>
-                <p className="text-[10px] text-slate-400 dark:text-slate-500 font-medium">Nedavne akcije na ovoj tabli</p>
+                <h3 className="text-sm font-bold text-slate-800 dark:text-white font-display">Notification Log</h3>
+                <p className="text-[10px] text-slate-400 dark:text-slate-500 font-medium">Recent activity on this board</p>
               </div>
             </div>
             
@@ -138,10 +138,10 @@ export default function NotificationPanel({ boardId, isOpen, onClose }: Notifica
                 <button
                   onClick={handleClearAll}
                   className="text-[10px] font-bold text-rose-600 hover:text-rose-700 bg-rose-50 dark:bg-rose-950/40 px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition-all"
-                  title="Obriši sva obaveštenja"
+                  title="Clear all notifications"
                 >
                   <Trash2 size={11} />
-                  Očisti sve
+                  Clear all
                 </button>
               )}
               <button
@@ -159,7 +159,7 @@ export default function NotificationPanel({ boardId, isOpen, onClose }: Notifica
             {loading && notifications.length === 0 ? (
               <div className="h-48 flex flex-col items-center justify-center text-slate-400 gap-2">
                 <div className="w-5 h-5 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
-                <span className="text-xs font-medium font-display">Učitavam log...</span>
+                <span className="text-xs font-medium font-display">Loading log...</span>
               </div>
             ) : notifications.length === 0 ? (
               <div className="h-64 flex flex-col items-center justify-center text-center p-6 text-slate-400 dark:text-slate-500 gap-3">
@@ -167,9 +167,9 @@ export default function NotificationPanel({ boardId, isOpen, onClose }: Notifica
                   <Bell size={28} />
                 </div>
                 <div>
-                  <span className="text-xs font-bold text-slate-700 dark:text-slate-300 block">Sve je ažurno!</span>
+                  <span className="text-xs font-bold text-slate-700 dark:text-slate-300 block">All caught up!</span>
                   <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1 leading-relaxed max-w-xs mx-auto">
-                    Nema zabeleženih promena na tabli. Bilo koji CRUD rad nad karticama, kolonama ili RACI ulogama će generisati obaveštenja ovde u realnom vremenu.
+                    No board changes recorded yet. Any CRUD activity on cards, columns, or RACI roles will generate real-time notifications here.
                   </p>
                 </div>
               </div>

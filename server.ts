@@ -3,8 +3,8 @@ import path from 'path';
 import dotenv from 'dotenv';
 import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI, Type } from '@google/genai';
-import { readDb, writeDb } from './src/server/db.js';
-import { Board, Column, Card, Subtask, AppNotification } from './src/types.js';
+import { readDb, writeDb, DEFAULT_TEAM_MEMBERS } from './src/server/db.js';
+import { Project, Board, Column, Card, Subtask, AppNotification } from './src/types.js';
 
 dotenv.config();
 
@@ -13,7 +13,7 @@ const PORT = 3000;
 
 app.use(express.json());
 
-// Inicijalizacija Google GenAI SDK-a
+// Initialize Google GenAI SDK
 const apiKey = process.env.GEMINI_API_KEY;
 const ai = new GoogleGenAI({
   apiKey: apiKey,
@@ -24,12 +24,12 @@ const ai = new GoogleGenAI({
   },
 });
 
-// Helper za generisanje jedinstvenih ID-eva
+// Helper for generating unique IDs
 function generateId(prefix: string): string {
   return `${prefix}_${Math.random().toString(36).substring(2, 11)}`;
 }
 
-// Helpers za pronalaženje boardId-a za razne entitete
+// Helpers for finding boardId for various entities
 function getBoardIdForColumn(db: any, columnId: string): string | undefined {
   const col = db.columns.find((c: any) => c.id === columnId);
   return col?.boardId;
@@ -41,7 +41,7 @@ function getBoardIdForCard(db: any, cardId: string): string | undefined {
   return getBoardIdForColumn(db, card.columnId);
 }
 
-// Helper za perzistenciju obaveštenja
+// Helper for notification persistence
 function logNotification(message: string, type: 'create' | 'update' | 'delete' | 'raci', boardId?: string) {
   try {
     const db = readDb();
@@ -54,46 +54,117 @@ function logNotification(message: string, type: 'create' | 'update' | 'delete' |
       read: false
     };
     db.notifications = db.notifications || [];
-    db.notifications.unshift(notification); // Dodaj na početak
+    db.notifications.unshift(notification); // Add to beginning
     if (db.notifications.length > 100) {
       db.notifications = db.notifications.slice(0, 100);
     }
     writeDb(db);
   } catch (error) {
-    console.error('Greška pri logovanju obaveštenja:', error);
+    console.error('Error logging notification:', error);
   }
 }
 
 // ============================================================================
-// API RUTE ZA PROJEKAT (CRUD)
+// API ROUTES FOR PROJECT (CRUD)
 // ============================================================================
+
+// --- PROJECT ENDPOINTS ---
+app.get('/api/projects', (req, res) => {
+  try {
+    const db = readDb();
+    res.json(db.projects || []);
+  } catch (error: any) {
+    res.status(500).json({ error: 'Error reading projects' });
+  }
+});
+
+app.post('/api/projects', (req, res) => {
+  try {
+    const { name, description } = req.body;
+    if (!name || typeof name !== 'string') {
+      return res.status(400).json({ error: 'Project name is required' });
+    }
+    const db = readDb();
+    const newProject: Project = {
+      id: generateId('p'),
+      name: name.trim(),
+      description: description ? description.trim() : '',
+      createdAt: new Date().toISOString()
+    };
+    db.projects = db.projects || [];
+    db.projects.push(newProject);
+
+    // Create default Sprint board for newly created project
+    const defaultBoard: Board = {
+      id: generateId('b'),
+      projectId: newProject.id,
+      name: '📋 Sprint & Tasks',
+      createdAt: new Date().toISOString(),
+      members: DEFAULT_TEAM_MEMBERS
+    };
+    db.boards.push(defaultBoard);
+
+    const defaultCols = ['Backlog', 'To Do', 'In Progress', 'Done'];
+    defaultCols.forEach((colName, index) => {
+      const newCol: Column = {
+        id: generateId('col'),
+        boardId: defaultBoard.id,
+        name: colName,
+        position: index,
+        createdAt: new Date().toISOString()
+      };
+      db.columns.push(newCol);
+    });
+
+    writeDb(db);
+    logNotification(`Created new project "${newProject.name}"`, 'create');
+    res.status(201).json({ project: newProject, defaultBoard });
+  } catch (error: any) {
+    res.status(500).json({ error: 'Error creating project' });
+  }
+});
 
 // --- BOARD ENDPOINTS ---
 app.get('/api/boards', (req, res) => {
   try {
     const db = readDb();
+    const { projectId } = req.query;
+    if (projectId) {
+      const filtered = db.boards.filter(b => b.projectId === projectId);
+      return res.json(filtered);
+    }
     res.json(db.boards);
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri čitanju tabli' });
+    res.status(500).json({ error: 'Error reading boards' });
   }
 });
 
 app.post('/api/boards', (req, res) => {
   try {
-    const { name } = req.body;
+    const { name, template, projectId } = req.body;
     if (!name || typeof name !== 'string') {
-      return res.status(400).json({ error: 'Ime table je obavezno' });
+      return res.status(400).json({ error: 'Board name is required' });
     }
     const db = readDb();
     const newBoard: Board = {
       id: generateId('b'),
-      name,
-      createdAt: new Date().toISOString()
+      projectId: projectId || 'p1',
+      name: name.trim(),
+      createdAt: new Date().toISOString(),
+      members: DEFAULT_TEAM_MEMBERS
     };
     db.boards.push(newBoard);
 
-    // Automatsko kreiranje podrazumevanih kolona za novu tablu
-    const defaultCols = ['Backlog', 'To Do', 'In Progress', 'Done'];
+    // Automatic column creation based on template
+    let defaultCols = ['Backlog', 'To Do', 'In Progress', 'Done'];
+    if (template === 'backlog') {
+      defaultCols = ['💡 Raw Ideas', '🔍 Analysis & Triage', '📌 Approved Requirements', '🚀 Ready for Sprint'];
+    } else if (template === 'bugs') {
+      defaultCols = ['🚨 Reported Bugs', '🔬 Diagnostics', '🛠️ In Progress (Fix)', '✅ QA Verification', '🎉 Resolved'];
+    } else if (template === 'raci') {
+      defaultCols = ['👤 R - Responsible (Executors)', '👑 A - Accountable (Owners)', '💬 C - Consulted', '📢 I - Informed'];
+    }
+
     defaultCols.forEach((colName, index) => {
       const newCol: Column = {
         id: generateId('col'),
@@ -106,10 +177,10 @@ app.post('/api/boards', (req, res) => {
     });
 
     writeDb(db);
-    logNotification(`Kreirana je nova tabla "${newBoard.name}"`, 'create', newBoard.id);
+    logNotification(`Created new board "${newBoard.name}"`, 'create', newBoard.id);
     res.status(201).json(newBoard);
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri kreiranju table' });
+    res.status(500).json({ error: 'Error creating board' });
   }
 });
 
@@ -119,10 +190,10 @@ app.delete('/api/boards/:id', (req, res) => {
     const db = readDb();
     const boardToDelete = db.boards.find(b => b.id === id);
     if (boardToDelete) {
-      logNotification(`Tabla "${boardToDelete.name}" je trajno obrisana`, 'delete', id);
+      logNotification(`Board "${boardToDelete.name}" was permanently deleted`, 'delete', id);
     }
     db.boards = db.boards.filter(b => b.id !== id);
-    // Kaskadno brisanje kolona, kartica i subtaskova
+    // Cascade delete columns, cards, and subtasks
     const colsToDelete = db.columns.filter(c => c.boardId === id).map(c => c.id);
     db.columns = db.columns.filter(c => c.boardId !== id);
     
@@ -131,9 +202,9 @@ app.delete('/api/boards/:id', (req, res) => {
     db.subtasks = db.subtasks.filter(s => !cardsToDelete.includes(s.cardId));
 
     writeDb(db);
-    res.json({ message: 'Tabla uspešno obrisana' });
+    res.json({ message: 'Board successfully deleted' });
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri brisanju table' });
+    res.status(500).json({ error: 'Error deleting board' });
   }
 });
 
@@ -144,7 +215,7 @@ app.put('/api/boards/:id', (req, res) => {
     const db = readDb();
     const boardIndex = db.boards.findIndex(b => b.id === id);
     if (boardIndex === -1) {
-      return res.status(404).json({ error: 'Tabla nije pronađena' });
+      return res.status(404).json({ error: 'Board not found' });
     }
 
     if (name !== undefined) db.boards[boardIndex].name = name;
@@ -155,10 +226,45 @@ app.put('/api/boards/:id', (req, res) => {
     if (members !== undefined) db.boards[boardIndex].members = members;
 
     writeDb(db);
-    logNotification(`Ažurirani su podaci na tabli "${db.boards[boardIndex].name}"`, 'update', id);
+    logNotification(`Updated data for board "${db.boards[boardIndex].name}"`, 'update', id);
     res.json(db.boards[boardIndex]);
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri ažuriranju table' });
+    res.status(500).json({ error: 'Error updating board' });
+  }
+});
+
+app.post('/api/boards/:id/members', (req, res) => {
+  try {
+    const { id } = req.params;
+    const { name, role } = req.body;
+    if (!name || typeof name !== 'string' || !name.trim()) {
+      return res.status(400).json({ error: 'Team member name is required' });
+    }
+    const db = readDb();
+    const board = db.boards.find(b => b.id === id);
+    if (!board) {
+      return res.status(404).json({ error: 'Board not found' });
+    }
+
+    board.members = board.members || [];
+    const colors = ['bg-indigo-600', 'bg-emerald-500', 'bg-amber-500', 'bg-blue-600', 'bg-rose-500', 'bg-purple-600', 'bg-teal-600'];
+    const randomColor = colors[board.members.length % colors.length];
+    const initials = name.trim().split(' ').map((n: string) => n[0]).join('').substring(0, 2).toUpperCase();
+
+    const newMember = {
+      id: generateId('m'),
+      name: name.trim(),
+      role: role && typeof role === 'string' && role.trim() ? role.trim() : 'Team Member',
+      initials: initials || 'N/A',
+      color: randomColor
+    };
+
+    board.members.push(newMember);
+    writeDb(db);
+    logNotification(`Added new team member "${newMember.name}" (${newMember.role})`, 'raci', id);
+    res.status(201).json(newMember);
+  } catch (error: any) {
+    res.status(500).json({ error: 'Error adding team member' });
   }
 });
 
@@ -172,7 +278,7 @@ app.get('/api/boards/:boardId/columns', (req, res) => {
       .sort((a, b) => a.position - b.position);
     res.json(filteredColumns);
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri čitanju kolona' });
+    res.status(500).json({ error: 'Error reading columns' });
   }
 });
 
@@ -180,7 +286,7 @@ app.post('/api/columns', (req, res) => {
   try {
     const { boardId, name } = req.body;
     if (!boardId || !name) {
-      return res.status(400).json({ error: 'boardId i name su obavezni' });
+      return res.status(400).json({ error: 'boardId and name are required' });
     }
     const db = readDb();
     const boardCols = db.columns.filter(c => c.boardId === boardId);
@@ -193,10 +299,10 @@ app.post('/api/columns', (req, res) => {
     };
     db.columns.push(newCol);
     writeDb(db);
-    logNotification(`Kreirana je nova kolona "${newCol.name}"`, 'create', boardId);
+    logNotification(`Created new column "${newCol.name}"`, 'create', boardId);
     res.status(201).json(newCol);
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri kreiranju kolone' });
+    res.status(500).json({ error: 'Error creating column' });
   }
 });
 
@@ -207,16 +313,16 @@ app.put('/api/columns/:id', (req, res) => {
     const db = readDb();
     const colIndex = db.columns.findIndex(c => c.id === id);
     if (colIndex === -1) {
-      return res.status(404).json({ error: 'Kolona nije pronađena' });
+      return res.status(404).json({ error: 'Column not found' });
     }
     if (name !== undefined) db.columns[colIndex].name = name;
     if (position !== undefined) db.columns[colIndex].position = position;
     const boardId = db.columns[colIndex].boardId;
     writeDb(db);
-    logNotification(`Kolona "${db.columns[colIndex].name}" je ažurirana`, 'update', boardId);
+    logNotification(`Column "${db.columns[colIndex].name}" updated`, 'update', boardId);
     res.json(db.columns[colIndex]);
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri ažuriranju kolone' });
+    res.status(500).json({ error: 'Error updating column' });
   }
 });
 
@@ -226,20 +332,38 @@ app.delete('/api/columns/:id', (req, res) => {
     const db = readDb();
     const colToDelete = db.columns.find(c => c.id === id);
     if (colToDelete) {
-      logNotification(`Kolona "${colToDelete.name}" je obrisana`, 'delete', colToDelete.boardId);
+      logNotification(`Column "${colToDelete.name}" deleted`, 'delete', colToDelete.boardId);
     }
     db.columns = db.columns.filter(c => c.id !== id);
     const cardsToDelete = db.cards.filter(c => c.columnId === id).map(c => c.id);
     db.cards = db.cards.filter(c => c.columnId !== id);
     db.subtasks = db.subtasks.filter(s => !cardsToDelete.includes(s.cardId));
     writeDb(db);
-    res.json({ message: 'Kolona uspešno obrisana' });
+    res.json({ message: 'Column successfully deleted' });
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri brisanju kolone' });
+    res.status(500).json({ error: 'Error deleting column' });
   }
 });
 
 // --- CARD ENDPOINTS ---
+app.get('/api/all-cards', (req, res) => {
+  try {
+    const db = readDb();
+    res.json(db.cards || []);
+  } catch (error: any) {
+    res.status(500).json({ error: 'Error reading all cards' });
+  }
+});
+
+app.get('/api/all-columns', (req, res) => {
+  try {
+    const db = readDb();
+    res.json(db.columns || []);
+  } catch (error: any) {
+    res.status(500).json({ error: 'Error reading all columns' });
+  }
+});
+
 app.get('/api/columns/:columnId/cards', (req, res) => {
   try {
     const { columnId } = req.params;
@@ -249,7 +373,7 @@ app.get('/api/columns/:columnId/cards', (req, res) => {
       .sort((a, b) => a.position - b.position);
     res.json(filteredCards);
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri čitanju kartica' });
+    res.status(500).json({ error: 'Error reading cards' });
   }
 });
 
@@ -257,7 +381,7 @@ app.post('/api/cards', (req, res) => {
   try {
     const { columnId, title, description, tags, dueDate, storyPoints, difficulty } = req.body;
     if (!columnId || !title) {
-      return res.status(400).json({ error: 'columnId i title su obavezni' });
+      return res.status(400).json({ error: 'columnId and title are required' });
     }
     const db = readDb();
     const colCards = db.cards.filter(c => c.columnId === columnId);
@@ -276,10 +400,10 @@ app.post('/api/cards', (req, res) => {
     db.cards.push(newCard);
     writeDb(db);
     const boardId = getBoardIdForColumn(db, columnId);
-    logNotification(`Kreirana je nova kartica "${newCard.title}"`, 'create', boardId);
+    logNotification(`Created new card "${newCard.title}"`, 'create', boardId);
     res.status(201).json(newCard);
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri kreiranju kartice' });
+    res.status(500).json({ error: 'Error creating card' });
   }
 });
 
@@ -290,41 +414,45 @@ app.put('/api/cards/:id', (req, res) => {
     const db = readDb();
     const cardIndex = db.cards.findIndex(c => c.id === id);
     if (cardIndex === -1) {
-      return res.status(404).json({ error: 'Kartica nije pronađena' });
+      return res.status(404).json({ error: 'Card not found' });
     }
 
     const cardBefore = db.cards[cardIndex];
-    const boardId = getBoardIdForColumn(db, cardBefore.columnId);
+    const oldBoardId = getBoardIdForColumn(db, cardBefore.columnId);
+    let newBoardId = oldBoardId;
+    if (updates.columnId && updates.columnId !== cardBefore.columnId) {
+      newBoardId = getBoardIdForColumn(db, updates.columnId);
+    }
 
-    // Spremamo stare i nove RACI uloge za poređenje
+    // Compare RACI roles
     let isRaciUpdate = false;
     let raciParts: string[] = [];
 
     const findMemberName = (mId: string) => {
-      const board = db.boards.find(b => b.id === boardId);
+      const board = db.boards.find(b => b.id === oldBoardId);
       const member = board?.members?.find(m => m.id === mId);
-      return member ? member.name : 'Niko';
+      return member ? member.name : 'None';
     };
 
     if (updates.responsibleId !== undefined && updates.responsibleId !== cardBefore.responsibleId) {
       isRaciUpdate = true;
-      const name = updates.responsibleId ? findMemberName(updates.responsibleId) : 'Niko';
-      raciParts.push(`Odgovoran (R): ${name}`);
+      const name = updates.responsibleId ? findMemberName(updates.responsibleId) : 'None';
+      raciParts.push(`Responsible (R): ${name}`);
     }
     if (updates.accountableId !== undefined && updates.accountableId !== cardBefore.accountableId) {
       isRaciUpdate = true;
-      const name = updates.accountableId ? findMemberName(updates.accountableId) : 'Niko';
-      raciParts.push(`Nosilac (A): ${name}`);
+      const name = updates.accountableId ? findMemberName(updates.accountableId) : 'None';
+      raciParts.push(`Accountable (A): ${name}`);
     }
     if (updates.consultedIds !== undefined && JSON.stringify(updates.consultedIds) !== JSON.stringify(cardBefore.consultedIds)) {
       isRaciUpdate = true;
-      const names = (updates.consultedIds || []).map(findMemberName).join(', ') || 'Niko';
-      raciParts.push(`Konsultovan (C): ${names}`);
+      const names = (updates.consultedIds || []).map(findMemberName).join(', ') || 'None';
+      raciParts.push(`Consulted (C): ${names}`);
     }
     if (updates.informedIds !== undefined && JSON.stringify(updates.informedIds) !== JSON.stringify(cardBefore.informedIds)) {
       isRaciUpdate = true;
-      const names = (updates.informedIds || []).map(findMemberName).join(', ') || 'Niko';
-      raciParts.push(`Informisan (I): ${names}`);
+      const names = (updates.informedIds || []).map(findMemberName).join(', ') || 'None';
+      raciParts.push(`Informed (I): ${names}`);
     }
 
     db.cards[cardIndex] = {
@@ -334,25 +462,30 @@ app.put('/api/cards/:id', (req, res) => {
 
     writeDb(db);
 
-    if (isRaciUpdate) {
-      logNotification(`Ažurirana RACI matrica za karticu "${cardBefore.title}": ${raciParts.join(', ')}`, 'raci', boardId);
+    if (newBoardId !== oldBoardId) {
+      const oldBoard = db.boards.find(b => b.id === oldBoardId);
+      const newBoard = db.boards.find(b => b.id === newBoardId);
+      logNotification(`Card "${cardBefore.title}" moved from this board to "${newBoard?.name || 'another board'}"`, 'update', oldBoardId);
+      logNotification(`Card "${cardBefore.title}" transferred from board "${oldBoard?.name || 'another board'}"`, 'update', newBoardId);
+    } else if (isRaciUpdate) {
+      logNotification(`Updated RACI matrix for card "${cardBefore.title}": ${raciParts.join(', ')}`, 'raci', oldBoardId);
     } else {
-      const detail = updates.title && updates.title !== cardBefore.title ? ` u "${updates.title}"` : '';
-      logNotification(`Ažurirana je kartica "${cardBefore.title}"${detail}`, 'update', boardId);
+      const detail = updates.title && updates.title !== cardBefore.title ? ` to "${updates.title}"` : '';
+      logNotification(`Updated card "${cardBefore.title}"${detail}`, 'update', oldBoardId);
     }
 
     res.json(db.cards[cardIndex]);
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri ažuriranju kartice' });
+    res.status(500).json({ error: 'Error updating card' });
   }
 });
 
-// Ruta za masovno ažuriranje pozicija kartica (drag and drop perzistencija)
+// Reorder cards endpoint
 app.post('/api/cards/reorder', (req, res) => {
   try {
-    const { reorderedCards } = req.body; // Array of { id, columnId, position }
+    const { reorderedCards } = req.body;
     if (!Array.isArray(reorderedCards)) {
-      return res.status(400).json({ error: 'reorderedCards mora biti niz' });
+      return res.status(400).json({ error: 'reorderedCards must be an array' });
     }
     const db = readDb();
     reorderedCards.forEach((item: any) => {
@@ -363,9 +496,9 @@ app.post('/api/cards/reorder', (req, res) => {
       }
     });
     writeDb(db);
-    res.json({ message: 'Pozicije kartica uspešno ažurirane' });
+    res.json({ message: 'Card positions successfully updated' });
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri reorganizaciji kartica' });
+    res.status(500).json({ error: 'Error reordering cards' });
   }
 });
 
@@ -376,14 +509,14 @@ app.delete('/api/cards/:id', (req, res) => {
     const cardToDelete = db.cards.find(c => c.id === id);
     if (cardToDelete) {
       const boardId = getBoardIdForColumn(db, cardToDelete.columnId);
-      logNotification(`Kartica "${cardToDelete.title}" je obrisana`, 'delete', boardId);
+      logNotification(`Card "${cardToDelete.title}" deleted`, 'delete', boardId);
     }
     db.cards = db.cards.filter(c => c.id !== id);
     db.subtasks = db.subtasks.filter(s => s.cardId !== id);
     writeDb(db);
-    res.json({ message: 'Kartica uspešno obrisana' });
+    res.json({ message: 'Card successfully deleted' });
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri brisanju kartice' });
+    res.status(500).json({ error: 'Error deleting card' });
   }
 });
 
@@ -395,7 +528,7 @@ app.get('/api/cards/:cardId/subtasks', (req, res) => {
     const filteredSubtasks = db.subtasks.filter(s => s.cardId === cardId);
     res.json(filteredSubtasks);
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri čitanju podzadataka' });
+    res.status(500).json({ error: 'Error reading subtasks' });
   }
 });
 
@@ -403,7 +536,7 @@ app.post('/api/subtasks', (req, res) => {
   try {
     const { cardId, title, isCompleted } = req.body;
     if (!cardId || !title) {
-      return res.status(400).json({ error: 'cardId i title su obavezni' });
+      return res.status(400).json({ error: 'cardId and title are required' });
     }
     const db = readDb();
     const newSubtask: Subtask = {
@@ -417,10 +550,10 @@ app.post('/api/subtasks', (req, res) => {
     writeDb(db);
     const boardId = getBoardIdForCard(db, cardId);
     const card = db.cards.find(c => c.id === cardId);
-    logNotification(`Dodat je podzadatak "${newSubtask.title}" na kartici "${card?.title || ''}"`, 'create', boardId);
+    logNotification(`Added subtask "${newSubtask.title}" to card "${card?.title || ''}"`, 'create', boardId);
     res.status(201).json(newSubtask);
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri kreiranju podzadatka' });
+    res.status(500).json({ error: 'Error creating subtask' });
   }
 });
 
@@ -431,7 +564,7 @@ app.put('/api/subtasks/:id', (req, res) => {
     const db = readDb();
     const subIndex = db.subtasks.findIndex(s => s.id === id);
     if (subIndex === -1) {
-      return res.status(404).json({ error: 'Podzadatak nije pronađen' });
+      return res.status(404).json({ error: 'Subtask not found' });
     }
     const subtaskBefore = db.subtasks[subIndex];
     if (title !== undefined) db.subtasks[subIndex].title = title;
@@ -440,14 +573,14 @@ app.put('/api/subtasks/:id', (req, res) => {
     const boardId = getBoardIdForCard(db, subtaskBefore.cardId);
     const card = db.cards.find(c => c.id === subtaskBefore.cardId);
     if (isCompleted !== undefined && isCompleted !== subtaskBefore.isCompleted) {
-      const statusText = isCompleted ? 'završen' : 'ponovo aktiviran';
-      logNotification(`Podzadatak "${subtaskBefore.title}" na kartici "${card?.title || ''}" je označen kao ${statusText}`, 'update', boardId);
+      const statusText = isCompleted ? 'completed' : 'reopened';
+      logNotification(`Subtask "${subtaskBefore.title}" on card "${card?.title || ''}" marked as ${statusText}`, 'update', boardId);
     } else {
-      logNotification(`Podzadatak "${subtaskBefore.title}" na kartici "${card?.title || ''}" je ažuriran`, 'update', boardId);
+      logNotification(`Subtask "${subtaskBefore.title}" on card "${card?.title || ''}" updated`, 'update', boardId);
     }
     res.json(db.subtasks[subIndex]);
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri ažuriranju podzadatka' });
+    res.status(500).json({ error: 'Error updating subtask' });
   }
 });
 
@@ -459,16 +592,15 @@ app.delete('/api/subtasks/:id', (req, res) => {
     if (subToDelete) {
       const boardId = getBoardIdForCard(db, subToDelete.cardId);
       const card = db.cards.find(c => c.id === subToDelete.cardId);
-      logNotification(`Obrisan je podzadatak "${subToDelete.title}" sa kartice "${card?.title || ''}"`, 'delete', boardId);
+      logNotification(`Deleted subtask "${subToDelete.title}" from card "${card?.title || ''}"`, 'delete', boardId);
     }
     db.subtasks = db.subtasks.filter(s => s.id !== id);
     writeDb(db);
-    res.json({ message: 'Podzadatak uspešno obrisan' });
+    res.json({ message: 'Subtask successfully deleted' });
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri brisanju podzadatka' });
+    res.status(500).json({ error: 'Error deleting subtask' });
   }
 });
-
 
 // --- COMMENT ENDPOINTS ---
 app.get('/api/cards/:cardId/comments', (req, res) => {
@@ -478,7 +610,7 @@ app.get('/api/cards/:cardId/comments', (req, res) => {
     const filteredComments = db.comments.filter(c => c.cardId === cardId);
     res.json(filteredComments);
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri čitanju komentara' });
+    res.status(500).json({ error: 'Error reading comments' });
   }
 });
 
@@ -486,7 +618,7 @@ app.post('/api/comments', (req, res) => {
   try {
     const { cardId, author, text } = req.body;
     if (!cardId || !author || !text) {
-      return res.status(400).json({ error: 'cardId, author i text su obavezni' });
+      return res.status(400).json({ error: 'cardId, author, and text are required' });
     }
     const db = readDb();
     const newComment = {
@@ -500,10 +632,10 @@ app.post('/api/comments', (req, res) => {
     writeDb(db);
     const boardId = getBoardIdForCard(db, cardId);
     const card = db.cards.find(c => c.id === cardId);
-    logNotification(`Novi komentar od člana ${author} na kartici "${card?.title || ''}": "${text.length > 30 ? text.substring(0, 30) + '...' : text}"`, 'update', boardId);
+    logNotification(`New comment by ${author} on card "${card?.title || ''}": "${text.length > 30 ? text.substring(0, 30) + '...' : text}"`, 'update', boardId);
     res.status(201).json(newComment);
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri dodavanju komentara' });
+    res.status(500).json({ error: 'Error adding comment' });
   }
 });
 
@@ -513,9 +645,9 @@ app.delete('/api/comments/:id', (req, res) => {
     const db = readDb();
     db.comments = db.comments.filter(c => c.id !== id);
     writeDb(db);
-    res.json({ message: 'Komentar uspešno obrisan' });
+    res.json({ message: 'Comment successfully deleted' });
   } catch (error: any) {
-    res.status(500).json({ error: 'Greška pri brisanju komentara' });
+    res.status(500).json({ error: 'Error deleting comment' });
   }
 });
 
@@ -528,11 +660,10 @@ app.get('/api/notifications', (req, res) => {
     if (boardId) {
       notifs = notifs.filter(n => n.boardId === boardId);
     }
-    // Return sorted newest first
     notifs.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
     res.json(notifs);
   } catch (error) {
-    res.status(500).json({ error: 'Greška pri čitanju obaveštenja' });
+    res.status(500).json({ error: 'Error reading notifications' });
   }
 });
 
@@ -546,9 +677,9 @@ app.post('/api/notifications/clear', (req, res) => {
       db.notifications = [];
     }
     writeDb(db);
-    res.json({ message: 'Obaveštenja obrisana' });
+    res.json({ message: 'Notifications cleared' });
   } catch (error) {
-    res.status(500).json({ error: 'Greška pri brisanju obaveštenja' });
+    res.status(500).json({ error: 'Error clearing notifications' });
   }
 });
 
@@ -557,7 +688,7 @@ app.post('/api/cards/import', async (req, res) => {
   try {
     const { columnId, text, useAi } = req.body;
     if (!columnId || !text) {
-      return res.status(400).json({ error: 'columnId i tekst su obavezni' });
+      return res.status(400).json({ error: 'columnId and text are required' });
     }
 
     const db = readDb();
@@ -566,19 +697,19 @@ app.post('/api/cards/import', async (req, res) => {
     const importedCards: Card[] = [];
 
     if (useAi && apiKey) {
-      const systemInstruction = `Ti si stručni projektni koordinator.
-Dobićeš sirovi tekst koji sadrži planove, beleške ili spisak zadataka.
-Tvoj posao je da izvučeš jasne, pojedinačne zadatke (kartice) iz tog teksta.
-Za svaki zadatak odredi:
-1. Jasan i precizan naslov (title) na srpskom jeziku (ekavica).
-2. Kratak opis (description) sa detaljima ako su navedeni u tekstu (inače ostavi prazno "").
-3. Story Points (storyPoints) ako se pominje kompleksnost ili procena (inače null, mora biti 1, 2, 3, 5, 8).
-4. Težinu (difficulty): 'Easy', 'Medium', 'Hard' ili null.
-5. Listu tagova (tags) (niz stringova).
-Vrati isključivo validan JSON objekat sa nizom "tasks".`;
+      const systemInstruction = `You are an expert Project Coordinator.
+You will receive raw text containing plans, notes, or lists of tasks.
+Your job is to extract clear, individual tasks (cards) from that text in English.
+For each task determine:
+1. Clear and concise title in English.
+2. Short description with details if mentioned in the text (otherwise "").
+3. Story Points (1, 2, 3, 5, 8 or null).
+4. Difficulty ('Easy', 'Medium', 'Hard' or null).
+5. List of relevant tags (array of strings).
+Return exclusively a valid JSON object matching the defined schema.`;
 
       const response = await ai.models.generateContent({
-        model: 'gemini-3.5-flash',
+        model: 'gemini-3.6-flash',
         contents: text,
         config: {
           systemInstruction,
@@ -652,38 +783,36 @@ Vrati isključivo validan JSON objekat sa nizom "tasks".`;
     res.status(201).json(importedCards);
   } catch (error: any) {
     console.error('Import Error:', error);
-    res.status(500).json({ error: 'Greška pri uvozu zadataka: ' + error.message });
+    res.status(500).json({ error: 'Error importing tasks: ' + error.message });
   }
 });
 
 
 // ============================================================================
-// API RUTE ZA PAMETNOG PM ASISTENTA (GEMINI API)
+// API ROUTES FOR SMART PM ASSISTANT (GEMINI API)
 // ============================================================================
 
-// 1. Card Breakdown: Dekompozicija zadatka na podzadatke, Story Points i težinu
+// 1. Card Breakdown: Task decomposition into subtasks, Story Points, and difficulty
 app.post('/api/ai/breakdown', async (req, res) => {
+  const { title, description } = req.body;
+  if (!title) {
+    return res.status(400).json({ error: 'Task title is required for AI breakdown.' });
+  }
+
   try {
-    const { title, description } = req.body;
-    if (!title) {
-      return res.status(400).json({ error: 'Naslov zadatka je obavezan za AI dekompoziciju.' });
-    }
+    if (!apiKey) throw new Error('Gemini API key is not configured.');
 
-    if (!apiKey) {
-      return res.status(503).json({ error: 'Gemini API ključ nije podešen u okruženju.' });
-    }
+    const systemInstruction = `You are an expert technical lead and Agile Project Manager (SmartPM).
+Your job is to receive a task title and description, and decompose it into clear, logical, technically precise subtasks (checklist items) written in professional English.
+Also estimate task complexity in Story Points (allowed values: 1, 2, 3, 5, 8) and assign difficulty ('Easy', 'Medium', or 'Hard').
+Suggest 2-3 relevant tags (e.g. 'Frontend', 'Auth', 'Database', 'API', 'Design').
+Respond strictly in valid JSON format following the schema.`;
 
-    const systemInstruction = `Ti si stručni tehnički vođa tima i agilni projektni menadžer (SmartPM).
-Tvoj zadatak je da primiš naslov i opis zadatka, a zatim ga dekomponuješ (razbiješ) na optimalne, manje, logične i tehnički precizne podzadatke (checklist items) napisane na srpskom jeziku (ekavica, književni i profesionalni stil, koristeći uobičajene engleske IT termine gde je prirodno).
-Takođe treba da proceniš kompleksnost zadatka u Story Points (moguće vrednosti su isključivo: 1, 2, 3, 5, 8) i odrediš težinu zadatka ('Easy', 'Medium' ili 'Hard').
-Predloži i 2-3 relevantna taga (npr. 'Frontend', 'Auth', 'Database', 'API', 'Design').
-Odgovori isključivo u validnom JSON formatu koji prati definisanu šemu.`;
-
-    const prompt = `Naslov zadatka: "${title}"
-Opis zadatka: "${description || 'Nema opisa.'}"`;
+    const prompt = `Task Title: "${title}"
+Task Description: "${description || 'No description.'}"`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.5-flash',
+      model: 'gemini-3.6-flash',
       contents: prompt,
       config: {
         systemInstruction,
@@ -693,28 +822,28 @@ Opis zadatka: "${description || 'Nema opisa.'}"`;
           properties: {
             story_points: {
               type: Type.INTEGER,
-              description: 'Procena kompleksnosti zadatka u Story Points (1, 2, 3, 5, 8)'
+              description: 'Story Points estimate (1, 2, 3, 5, 8)'
             },
             difficulty: {
               type: Type.STRING,
-              description: "Težina zadatka: 'Easy', 'Medium' ili 'Hard'"
+              description: "Difficulty level: 'Easy', 'Medium', or 'Hard'"
             },
             subtasks: {
               type: Type.ARRAY,
               items: {
                 type: Type.OBJECT,
                 properties: {
-                  title: { type: Type.STRING, description: 'Jasan, koncizan naslov podzadatka na srpskom jeziku' },
-                  completed: { type: Type.BOOLEAN, description: 'Uvek inicijalizovati na false' }
+                  title: { type: Type.STRING, description: 'Clear subtask title in English' },
+                  completed: { type: Type.BOOLEAN, description: 'Always initialize to false' }
                 },
                 required: ['title', 'completed']
               },
-              description: 'Niz tehničkih podzadataka'
+              description: 'Array of technical subtasks'
             },
             tags: {
               type: Type.ARRAY,
               items: { type: Type.STRING },
-              description: 'Predloženi tagovi ili kategorije'
+              description: 'Suggested tags'
             }
           },
           required: ['story_points', 'difficulty', 'subtasks', 'tags']
@@ -723,42 +852,72 @@ Opis zadatka: "${description || 'Nema opisa.'}"`;
     });
 
     const resultText = response.text;
-    if (!resultText) {
-      throw new Error('Nema odgovora od Gemini modela.');
-    }
-
+    if (!resultText) throw new Error('No response from Gemini model.');
     const aiResponse = JSON.parse(resultText);
-    res.json(aiResponse);
+    return res.json(aiResponse);
   } catch (error: any) {
-    console.error('AI Breakdown Error:', error);
-    res.status(500).json({ error: 'Greška tokom AI dekompozicije zadatka: ' + error.message });
+    console.log('[SmartPM Engine] Operating via fallback generator for breakdown');
+    // Smart Fallback Engine
+    const fallbackResponse = {
+      isFallback: true,
+      notice: '⚠️ Response provided without AI service: Gemini AI is unavailable. Subtasks generated via SmartPM Rule Engine.',
+      story_points: 3,
+      difficulty: 'Medium',
+      subtasks: [
+        { title: `Analyze technical scope for "${title}"`, completed: false },
+        { title: `Implement feature components & data handlers`, completed: false },
+        { title: `Execute unit testing & QA validation`, completed: false },
+        { title: `Update SpecDev documentation and merge code`, completed: false }
+      ],
+      tags: ['Development', 'Feature', 'SmartPM']
+    };
+    return res.json(fallbackResponse);
   }
 });
 
-// 2. Board Summary: Analiza progresa cele table, uska grla i saveti
+// 2. Board Summary: Analysis of full board progress, bottlenecks, and advice
 app.post('/api/ai/summary', async (req, res) => {
+  const { boardName, columns = [], cards = [], subtasks = [] } = req.body;
+
+  const totalCards = cards.length;
+  const lastColId = columns[columns.length - 1]?.id;
+  const firstColId = columns[0]?.id;
+  const doneCards = cards.filter((c: any) => c.columnId === lastColId);
+  const inProgressCards = cards.filter((c: any) => c.columnId !== lastColId && c.columnId !== firstColId);
+  const totalSp = cards.reduce((acc: number, c: any) => acc + (c.storyPoints || 0), 0);
+  const doneSp = doneCards.reduce((acc: number, c: any) => acc + (c.storyPoints || 0), 0);
+  const progressPct = totalSp > 0 ? Math.round((doneSp / totalSp) * 100) : 0;
+
+  const fallbackSummary = {
+    isFallback: true,
+    notice: '⚠️ Response provided without AI service: Gemini AI is currently unavailable. Report calculated via SmartPM Analytical Engine.',
+    status: `Sprint progress is at ${progressPct}% completion (${doneCards.length}/${totalCards} cards completed). Velocity: ${doneSp}/${totalSp} Story Points.`,
+    bottlenecks: inProgressCards.length > 3
+      ? [`High Work-In-Progress (WIP): ${inProgressCards.length} tasks currently active across in-progress columns.`, `Ensure team capacity is not overloaded before pulling new cards.`]
+      : ['Verify that all backlog items have assigned RACI roles and Gherkin acceptance criteria.'],
+    nextSteps: [
+      'Focus team efforts on testing and merging current in-progress items.',
+      'Use SpecDev Hub to link technical specifications with active sprint cards.',
+      'Test automated CI/CD state transitions using the Webhook Hub Simulator.'
+    ],
+    summaryText: `SmartPM Board Progress Analysis (Fallback Engine):\n\nThe board "${boardName || 'Kanban Board'}" currently tracks ${totalCards} cards across ${columns.length} columns with a total complexity of ${totalSp} Story Points. Overall completion stands at ${progressPct}% (${doneCards.length} tasks finished, ${doneSp} SP delivered).\n\nKey Recommendation: Maintain focus on completing in-flight work items to prevent task fragmentation and ensure consistent delivery throughput.`
+  };
+
   try {
-    const { boardName, columns, cards, subtasks } = req.body;
-    if (!columns || !cards) {
-      return res.status(400).json({ error: 'Podaci o tabli (kolone i kartice) su obavezni.' });
-    }
+    if (!apiKey) throw new Error('Gemini API key not set.');
 
-    if (!apiKey) {
-      return res.status(503).json({ error: 'Gemini API ključ nije podešen u okruženju.' });
-    }
-
-    const systemInstruction = `Ti si vrhunski agilni projektni menadžer i Scrum Master.
-Dobićeš trenutno stanje jedne Kanban table u JSON formatu (ime table, kolone, kartice i njihove podzadatke).
-Tvoj zadatak je da detaljno analiziraš stanje projekta i generišeš pametan, visoko profesionalan izveštaj o progresu na srpskom jeziku (ekavica).
-Izveštaj mora sadržati:
-1. Kratak rezime statusa projekta (status).
-2. Identifikaciju uskih grla (bottlenecks) (npr. previše kartica u koloni "In Progress" u odnosu na druge, previše nedefinisanih zadataka, probijanje rokova, neravnomerna raspodela težina zadataka).
-3. Konkretne i jasne sledeće korake (nextSteps) za optimizaciju toka posla.
-4. Celokupan detaljan tekstualni izveštaj (summaryText) koji zvuči motivišuće, konstruktivno i profesionalno.
-Odgovori isključivo u validnom JSON formatu koji odgovara šemi.`;
+    const systemInstruction = `You are a top Agile Project Manager and Scrum Master.
+You will receive the current state of a Kanban board in JSON format.
+Your job is to analyze project status and generate a smart, highly professional progress report in clear English.
+The report must include:
+1. Concise status summary (status).
+2. Identified bottlenecks (bottlenecks).
+3. Concrete recommended next steps (nextSteps).
+4. Detailed, encouraging, and actionable narrative summary text (summaryText).
+Respond strictly in valid JSON format matching the schema.`;
 
     const boardStatePrompt = {
-      boardName: boardName || 'Kanban Tabla',
+      boardName: boardName || 'Kanban Board',
       columns: columns.map((col: any) => ({ id: col.id, name: col.name })),
       cards: cards.map((c: any) => ({
         id: c.id,
@@ -775,7 +934,7 @@ Odgovori isključivo u validnom JSON formatu koji odgovara šemi.`;
     };
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.5-flash',
+      model: 'gemini-3.6-flash',
       contents: JSON.stringify(boardStatePrompt, null, 2),
       config: {
         systemInstruction,
@@ -783,18 +942,18 @@ Odgovori isključivo u validnom JSON formatu koji odgovara šemi.`;
         responseSchema: {
           type: Type.OBJECT,
           properties: {
-            status: { type: Type.STRING, description: 'Rezime statusa projekta' },
+            status: { type: Type.STRING, description: 'Project status summary' },
             bottlenecks: {
               type: Type.ARRAY,
               items: { type: Type.STRING },
-              description: 'Identifikovana uska grla u procesu'
+              description: 'Identified process bottlenecks'
             },
             nextSteps: {
               type: Type.ARRAY,
               items: { type: Type.STRING },
-              description: 'Konkretni preporučeni koraci'
+              description: 'Recommended next steps'
             },
-            summaryText: { type: Type.STRING, description: 'Detaljan, motivišući tekstualni izveštaj vođe tima' }
+            summaryText: { type: Type.STRING, description: 'Detailed team lead narrative report' }
           },
           required: ['status', 'bottlenecks', 'nextSteps', 'summaryText']
         }
@@ -802,40 +961,35 @@ Odgovori isključivo u validnom JSON formatu koji odgovara šemi.`;
     });
 
     const resultText = response.text;
-    if (!resultText) {
-      throw new Error('Nema odgovora od Gemini modela.');
-    }
-
+    if (!resultText) throw new Error('No response from Gemini model.');
     const aiResponse = JSON.parse(resultText);
-    res.json(aiResponse);
+    return res.json(aiResponse);
   } catch (error: any) {
-    console.error('AI Board Summary Error:', error);
-    res.status(500).json({ error: 'Greška tokom generisanja AI izveštaja table: ' + error.message });
+    console.log('[SmartPM Engine] Operating via fallback generator for board summary');
+    return res.json(fallbackSummary);
   }
 });
 
-// 3. Smart Tagging & Validation: Provera jasnoće opisa i predlog kategorija
+// 3. Smart Tagging & Validation: Description clarity check and category suggestions
 app.post('/api/ai/validate', async (req, res) => {
+  const { title, description } = req.body;
+  if (!title) {
+    return res.status(400).json({ error: 'Task title is required for validation.' });
+  }
+
   try {
-    const { title, description } = req.body;
-    if (!title) {
-      return res.status(400).json({ error: 'Naslov zadatka je obavezan za evaluaciju.' });
-    }
+    if (!apiKey) throw new Error('Gemini API key not configured.');
 
-    if (!apiKey) {
-      return res.status(503).json({ error: 'Gemini API ključ nije podešen u okruženju.' });
-    }
+    const systemInstruction = `You are a thorough QA engineer and project admin.
+Your job is to analyze task title and description and evaluate whether it is clear and detailed enough for a developer to start work (isValid = true if clear and complete, false if vague or too short).
+Return constructive feedback in English on how to improve the description, and suggest relevant tags.
+Respond strictly in valid JSON format matching the schema.`;
 
-    const systemInstruction = `Ti si pedantni QA inženjer i projektni administrator.
-Tvoj posao je da analiziraš naslov i opis novog zadatka i proceniš da li je dovoljno jasan i detaljan za programera da odmah počne rad (isValid = true ako ima dovoljno informacija i jasan cilj, false ako je previše kratak ili dvosmislen).
-Takođe, vrati konstruktivan fidbek (feedback) na srpskom jeziku (ekavica) o tome kako se opis može poboljšati (ili potvrdi da je odličan) i predloži niz relevantnih tagova (suggestedTags).
-Odgovori isključivo u validnom JSON formatu koji prati definisanu šemu.`;
-
-    const prompt = `Naslov zadatka: "${title}"
-Opis zadatka: "${description || ''}"`;
+    const prompt = `Task Title: "${title}"
+Task Description: "${description || ''}"`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.5-flash',
+      model: 'gemini-3.6-flash',
       contents: prompt,
       config: {
         systemInstruction,
@@ -843,12 +997,12 @@ Opis zadatka: "${description || ''}"`;
         responseSchema: {
           type: Type.OBJECT,
           properties: {
-            isValid: { type: Type.BOOLEAN, description: 'Da li je opis zadatka dovoljno detaljan i jasan' },
-            feedback: { type: Type.STRING, description: 'Korisni saveti za poboljšanje opisa ili pohvala' },
+            isValid: { type: Type.BOOLEAN, description: 'Whether the task description is clear and actionable' },
+            feedback: { type: Type.STRING, description: 'Advice for improvement or praise' },
             suggestedTags: {
               type: Type.ARRAY,
               items: { type: Type.STRING },
-              description: 'Predloženi tagovi na osnovu analize'
+              description: 'Suggested tags based on analysis'
             }
           },
           required: ['isValid', 'feedback', 'suggestedTags']
@@ -857,21 +1011,519 @@ Opis zadatka: "${description || ''}"`;
     });
 
     const resultText = response.text;
-    if (!resultText) {
-      throw new Error('Nema odgovora od Gemini modela.');
+    if (!resultText) throw new Error('No response from Gemini model.');
+    const aiResponse = JSON.parse(resultText);
+    return res.json(aiResponse);
+  } catch (error: any) {
+    console.log('[SmartPM Engine] Operating via fallback generator for validation');
+    const isDetailed = (description || '').length > 15;
+    return res.json({
+      isFallback: true,
+      notice: '⚠️ Response provided without AI service: Gemini AI is unavailable.',
+      isValid: isDetailed,
+      feedback: isDetailed
+        ? '[SmartPM Rule Engine - Fallback] Task title and description provide sufficient clarity for work.'
+        : '[SmartPM Rule Engine - Fallback] Consider adding acceptance criteria or implementation details.',
+      suggestedTags: ['Feature', 'Development']
+    });
+  }
+});
+
+// 4. SmartPM Copilot: Popup AI assistant for app usage and PM methodologies
+app.post('/api/ai/copilot', async (req, res) => {
+  const { messages, context } = req.body;
+  if (!Array.isArray(messages) || messages.length === 0) {
+    return res.status(400).json({ error: 'Messages array is required.' });
+  }
+
+  try {
+    if (!apiKey) throw new Error('Gemini API key not configured.');
+
+    const systemInstruction = `You are SmartPM Copilot — a smart AI copilot and expert advisor for project management and Agile methodologies.
+Always communicate in English.
+
+Your role in the SmartPM application is threefold:
+
+1. 🚀 EDUCATOR & GUIDE THROUGH THE SMARTPM PLATFORM:
+   Explain clearly how to use SmartPM features:
+   - Projects & Boards (creating projects, board templates: Sprint, Backlog & Ideas, Bug Tracking, RACI Matrix, and editing strategic details like Sponsor, Budget, Description, and Milestones).
+   - SpecDev Center (Specification-Driven Development): Three-part structure (1. Spec & Architecture, 2. Gherkin Acceptance Criteria GIVEN-WHEN-THEN, 3. Linked Kanban Cards), versioning (v1.0.0, v1.1.0), and AI spec generation/card decomposition.
+   - Cards & Columns (drag and drop, story points, difficulty, tags, due date, subtasks, comments, completion percentages, and transferring cards across boards).
+   - RACI Matrix (R - Responsible, A - Accountable, C - Consulted with multiselect, I - Informed with multiselect).
+   - SmartPM AI Features (AI Task Breakdown, AI Board Reports, AI Bulk Text Import).
+   - Real-time Notifications, Theme Switcher (Light/Dark mode), and JSON/CSV Export.
+
+2. 📚 PROJECT MANAGEMENT EXPERT (Methodologies & Standards):
+   Answer all professional questions regarding Scrum, Kanban, PMBOK, PRINCE2, WBS, EVM, OKRs, MoSCoW, RACI, and risk matrices.
+
+3. 🔍 CURRENT PROJECT & BOARD ANALYSIS:
+   When board context is provided in the prompt, leverage it to provide tailored insights.
+
+RESPONSE STYLE:
+- Always respond in clear, professional, friendly English.
+- Use well-structured Markdown (headers, bullet points, bold key terms).`;
+
+    let formattedContent = '';
+    if (context) {
+      formattedContent += `[CURRENT USER PROJECT & BOARD CONTEXT]:\n`;
+      if (context.projectName) formattedContent += `- Project: ${context.projectName}\n`;
+      if (context.boardName) formattedContent += `- Active Board: ${context.boardName}\n`;
+      if (context.columnsCount !== undefined) formattedContent += `- Columns Count: ${context.columnsCount}\n`;
+      if (context.cardsCount !== undefined) formattedContent += `- Total Cards: ${context.cardsCount}\n`;
+      if (context.membersCount !== undefined) formattedContent += `- Team Members: ${context.membersCount}\n`;
+      if (context.columnNames) formattedContent += `- Columns on Board: ${context.columnNames.join(', ')}\n`;
+      formattedContent += `\n`;
     }
 
-    const aiResponse = JSON.parse(resultText);
-    res.json(aiResponse);
+    formattedContent += `[CONVERSATION HISTORY]:\n`;
+    messages.forEach((msg: any) => {
+      const sender = msg.role === 'user' ? 'User' : 'SmartPM Copilot';
+      formattedContent += `${sender}: ${msg.content}\n\n`;
+    });
+
+    const response = await ai.models.generateContent({
+      model: 'gemini-3.6-flash',
+      contents: formattedContent,
+      config: {
+        systemInstruction,
+        temperature: 0.7,
+      }
+    });
+
+    const responseText = response.text || 'I apologize, I am currently unable to process your request.';
+    return res.json({ responseText });
   } catch (error: any) {
-    console.error('AI Validation Error:', error);
-    res.status(500).json({ error: 'Greška tokom AI validacije opisa: ' + error.message });
+    console.log('[SmartPM Engine] Operating via fallback generator for copilot');
+
+    const userQuery = (messages[messages.length - 1]?.content || '').toLowerCase();
+    let fallbackText = `⚠️ **[RESPONSE PROVIDED WITHOUT AI SERVICE / FALLBACK MODE]**\n*Note: Gemini AI service is currently unavailable. Response provided via SmartPM built-in knowledge base.*\n\n---\n\n`;
+    fallbackText += `Hello! I am **SmartPM Copilot**.\n\n`;
+
+    if (userQuery.includes('specdev') || userQuery.includes('spec')) {
+      fallbackText += `### 📐 SpecDev Center Guide\nSpecDev is SmartPM's Specification-Driven Development module connecting technical specs and Gherkin acceptance criteria to Kanban cards:\n- **Specification & Architecture**: Define scope, technical details, and version history.\n- **Gherkin Acceptance Scenarios**: Write Given-When-Then test cases.\n- **Linked Kanban Cards**: Auto-generate tasks from specs to track sprint execution.`;
+    } else if (userQuery.includes('raci')) {
+      fallbackText += `### 👥 RACI Matrix Guide\nThe RACI framework clarifies team responsibilities:\n- **R (Responsible)**: Team members executing the task.\n- **A (Accountable)**: Single owner approving final work.\n- **C (Consulted)**: Subject matter experts providing input.\n- **I (Informed)**: Stakeholders kept updated on progress.`;
+    } else if (userQuery.includes('hub') || userQuery.includes('webhook')) {
+      fallbackText += `### 🔌 Webhook & Automation Hub Simulator\nThe Hub Simulator enables real-time testing of GitHub/CI-CD automated workflows:\n- **Pull Request Merged**: Auto-moves linked cards to Done.\n- **Commit Pushed**: Logs commit metadata directly into card discussion audit logs.`;
+    } else {
+      fallbackText += `### 🚀 SmartPM Platform Overview\nHere is how to get the most out of SmartPM:\n- **Board Analysis**: Click **AI Board Report** in the top bar to generate sprint insights.\n- **SpecDev Center**: Click **SpecDev** in the top bar to manage technical specifications.\n- **Hub Simulator**: Click **Hub Simulator** to test automated GitHub webhooks.\n- **Copilot Floating Menu**: Use the bottom-right button anytime for quick access.`;
+    }
+
+    return res.json({ responseText: fallbackText });
+  }
+});
+
+// ============================================================================
+// SPECDEV (SPECIFICATION-DRIVEN DEVELOPMENT) ENDPOINTS
+// ============================================================================
+
+app.get('/api/specs', (req, res) => {
+  const db = readDb();
+  let specs = db.specs || [];
+  const { projectId, boardId } = req.query;
+
+  if (projectId) {
+    specs = specs.filter(s => s.projectId === projectId);
+  }
+  if (boardId) {
+    specs = specs.filter(s => !s.boardId || s.boardId === boardId);
+  }
+
+  res.json(specs);
+});
+
+app.get('/api/specs/:id', (req, res) => {
+  const db = readDb();
+  const spec = (db.specs || []).find(s => s.id === req.params.id);
+  if (!spec) {
+    return res.status(404).json({ error: 'Specification not found.' });
+  }
+  res.json(spec);
+});
+
+app.post('/api/specs', (req, res) => {
+  const db = readDb();
+  if (!db.specs) db.specs = [];
+
+  const { projectId, boardId, title, code, category, status, overview, technicalDetails, author } = req.body;
+
+  if (!title || !projectId) {
+    return res.status(400).json({ error: 'Project and spec title are required.' });
+  }
+
+  const newSpec: any = {
+    id: `spec_${Date.now()}`,
+    projectId,
+    boardId: boardId || null,
+    title,
+    code: code || `SPEC-${Math.floor(10 + Math.random() * 90)}`,
+    category: category || 'Functional',
+    status: status || 'Draft',
+    currentVersion: 'v1.0.0',
+    versions: [
+      {
+        version: 'v1.0.0',
+        updatedAt: new Date().toISOString(),
+        author: author || 'Slaviša G.',
+        changelog: 'Initial specification creation.',
+        overviewSummary: overview ? overview.slice(0, 100) + '...' : ''
+      }
+    ],
+    overview: overview || '',
+    technicalDetails: technicalDetails || '',
+    scenarios: [],
+    linkedCardIds: [],
+    author: author || 'Slaviša G.',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+
+  db.specs.unshift(newSpec);
+  writeDb(db);
+  res.status(201).json(newSpec);
+});
+
+app.put('/api/specs/:id', (req, res) => {
+  const db = readDb();
+  if (!db.specs) db.specs = [];
+  const index = db.specs.findIndex(s => s.id === req.params.id);
+
+  if (index === -1) {
+    return res.status(404).json({ error: 'Specification not found.' });
+  }
+
+  const existingSpec = db.specs[index];
+  const updates = req.body;
+
+  let versions = existingSpec.versions || [];
+
+  if (updates.bumpVersion && updates.changelog) {
+    const newVersionObj = {
+      version: updates.newVersion || `v1.${versions.length}.0`,
+      updatedAt: new Date().toISOString(),
+      author: updates.author || existingSpec.author,
+      changelog: updates.changelog,
+      overviewSummary: (updates.overview || existingSpec.overview).slice(0, 100) + '...'
+    };
+    versions = [newVersionObj, ...versions];
+    updates.currentVersion = newVersionObj.version;
+  }
+
+  const updatedSpec = {
+    ...existingSpec,
+    ...updates,
+    versions,
+    updatedAt: new Date().toISOString()
+  };
+
+  delete updatedSpec.bumpVersion;
+  delete updatedSpec.changelog;
+  delete updatedSpec.newVersion;
+
+  db.specs[index] = updatedSpec;
+  writeDb(db);
+  res.json(updatedSpec);
+});
+
+app.delete('/api/specs/:id', (req, res) => {
+  const db = readDb();
+  if (!db.specs) db.specs = [];
+  const initialLength = db.specs.length;
+  db.specs = db.specs.filter(s => s.id !== req.params.id);
+
+  if (db.specs.length === initialLength) {
+    return res.status(404).json({ error: 'Specification not found.' });
+  }
+
+  writeDb(db);
+  res.json({ success: true, message: 'Specification successfully deleted.' });
+});
+
+// AI Spec Generation endpoint
+app.post('/api/ai/spec-generate', async (req, res) => {
+  const { prompt, projectName, category } = req.body;
+  if (!prompt) {
+    return res.status(400).json({ error: 'Specification description or prompt is required.' });
+  }
+
+  const specCode = `SPEC-${Math.floor(10 + Math.random() * 90)}`;
+  const fallbackSpec = {
+    isFallback: true,
+    notice: '⚠️ Specification generated via SmartPM SpecDev template engine (AI service currently unavailable).',
+    title: prompt.slice(0, 45) + (prompt.length > 45 ? '...' : ''),
+    code: specCode,
+    category: category || 'Functional',
+    overview: `[FALLBACK MODE] Specification defined according to SmartPM SpecDev template for: ${prompt}. Ensures alignment between business goals, Gherkin acceptance criteria, and active Kanban sprint cards.`,
+    technicalDetails: `REST API Endpoints: /api/v1/spec-feature\nDatabase Schema: Standard PostgreSQL / JSON storage with audit trail.\nArchitecture: Component-based client with server-authoritative state management and real-time event webhooks.`,
+    scenarios: [
+      {
+        title: `Verify core workflow for ${prompt.slice(0, 25)}`,
+        feature: category || 'Functional',
+        given: `Given the user is authenticated in SmartPM and viewing the active board`,
+        when: `When the user initiates "${prompt.slice(0, 30)}"`,
+        then: `Then the system validates input, updates state in real-time, and logs audit metrics`
+      },
+      {
+        title: `Exception handling and validation check`,
+        feature: category || 'Functional',
+        given: `Given invalid parameters or missing permissions`,
+        when: `When the request is submitted to the backend API`,
+        then: `Then the system returns a descriptive error and prevents data corruption`
+      }
+    ]
+  };
+
+  try {
+    if (!apiKey) throw new Error('Gemini API key is not configured.');
+
+    const systemInstruction = `You are a Lead Software Architect and SpecDev Specialist.
+Your task is to generate a detailed, production-ready specification and Gherkin acceptance test scenarios in English based on the user prompt.
+Return exclusively a valid JSON object in the following format:
+
+{
+  "title": "Short clear specification title",
+  "code": "SPEC-XX (e.g., SPEC-AUTH, SPEC-CART)",
+  "category": "Functional" | "Technical" | "Architecture" | "API" | "Security",
+  "overview": "Detailed description of scope, objectives, and value.",
+  "technicalDetails": "Architecture, REST API routes, database structure, and exception handling.",
+  "scenarios": [
+    {
+      "title": "Scenario title",
+      "feature": "Feature area",
+      "given": "Preconditions and starting state (Given)",
+      "when": "Action taken (When)",
+      "then": "Expected outcome (Then)"
+    }
+  ]
+}`;
+
+    const contents = `Generate full specification for project "${projectName || 'System'}" based on description:\n"${prompt}"\nCategory: ${category || 'Functional'}`;
+
+    const response = await ai.models.generateContent({
+      model: 'gemini-3.6-flash',
+      contents,
+      config: {
+        systemInstruction,
+        responseMimeType: 'application/json',
+        temperature: 0.3
+      }
+    });
+
+    const resultText = response.text;
+    if (!resultText) throw new Error('Gemini API returned empty response.');
+    const generatedSpec = JSON.parse(resultText);
+    return res.json(generatedSpec);
+  } catch (error: any) {
+    console.log('[SmartPM Engine] Operating via fallback generator for spec generate');
+    return res.json(fallbackSpec);
+  }
+});
+
+// AI Spec to Cards endpoint
+app.post('/api/ai/spec-to-cards', async (req, res) => {
+  const { specId, boardId } = req.body;
+  const db = readDb();
+  const spec = (db.specs || []).find(s => s.id === specId);
+
+  if (!spec) {
+    return res.status(404).json({ error: 'Specification not found.' });
+  }
+
+  const targetColumns = db.columns.filter(c => c.boardId === boardId);
+  if (targetColumns.length === 0) {
+    return res.status(400).json({ error: 'Target board has no columns.' });
+  }
+
+  const firstColId = targetColumns[0].id;
+
+  const buildFallbackCards = () => {
+    const cardsList: any[] = [];
+    if (Array.isArray(spec.scenarios) && spec.scenarios.length > 0) {
+      spec.scenarios.forEach((sc: any, idx: number) => {
+        cardsList.push({
+          title: `[${spec.code}] ${sc.title || 'Scenario Implementation'}`,
+          description: `Feature: ${sc.feature || 'General'}\nGiven: ${sc.given}\nWhen: ${sc.when}\nThen: ${sc.then}`,
+          storyPoints: 3,
+          difficulty: 'Medium',
+          tags: [spec.code, sc.feature || 'Gherkin'],
+          subtasks: [
+            `Implement preconditions: ${sc.given.slice(0, 40)}`,
+            `Implement action logic: ${sc.when.slice(0, 40)}`,
+            `Validate outcome: ${sc.then.slice(0, 40)}`
+          ]
+        });
+      });
+    } else {
+      cardsList.push({
+        title: `[${spec.code}] Implement ${spec.title}`,
+        description: spec.overview || 'Implementation card generated from specification.',
+        storyPoints: 5,
+        difficulty: 'Medium',
+        tags: [spec.code, 'SpecDev'],
+        subtasks: [
+          'Design database & API schema',
+          'Develop core feature components',
+          'Execute acceptance testing'
+        ]
+      });
+    }
+    return cardsList;
+  };
+
+  try {
+    let cardsDataList: any[] = [];
+
+    if (apiKey) {
+      try {
+        const systemInstruction = `You are an Agile Project Manager decomposing a technical specification into 3-5 actionable sprint Kanban cards in English.
+Return exclusively valid JSON in format:
+{
+  "cards": [
+    {
+      "title": "Card title",
+      "description": "Detailed implementation steps",
+      "storyPoints": 1 | 2 | 3 | 5 | 8,
+      "difficulty": "Easy" | "Medium" | "Hard",
+      "tags": ["Tag1", "Tag2"],
+      "subtasks": ["Subtask 1", "Subtask 2"]
+    }
+  ]
+}`;
+
+        const contents = `Decompose specification "${spec.title}" (${spec.code}):
+Overview: ${spec.overview}
+Technical Details: ${spec.technicalDetails}`;
+
+        const response = await ai.models.generateContent({
+          model: 'gemini-3.6-flash',
+          contents,
+          config: {
+            systemInstruction,
+            responseMimeType: 'application/json',
+            temperature: 0.3
+          }
+        });
+
+        const parsed = JSON.parse(response.text || '{}');
+        if (Array.isArray(parsed.cards) && parsed.cards.length > 0) {
+          cardsDataList = parsed.cards;
+        } else {
+          cardsDataList = buildFallbackCards();
+        }
+      } catch (geminiErr: any) {
+        console.log('[SmartPM Engine] Operating via fallback generator for spec-to-cards');
+        cardsDataList = buildFallbackCards();
+      }
+    } else {
+      cardsDataList = buildFallbackCards();
+    }
+
+    const createdCardIds: string[] = [];
+    cardsDataList.forEach((cardData: any, idx: number) => {
+      const newCardId = `card_spec_${Date.now()}_${idx}`;
+      const newCard: Card = {
+        id: newCardId,
+        columnId: firstColId,
+        title: cardData.title || `[${spec.code}] ${spec.title}`,
+        description: cardData.description || '',
+        storyPoints: cardData.storyPoints || 3,
+        difficulty: cardData.difficulty || 'Medium',
+        tags: Array.isArray(cardData.tags) ? [...cardData.tags, spec.code] : [spec.code],
+        dueDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        position: idx,
+        createdAt: new Date().toISOString(),
+        linkedSpecIds: [spec.id]
+      };
+
+      db.cards.push(newCard);
+      createdCardIds.push(newCardId);
+
+      if (Array.isArray(cardData.subtasks)) {
+        cardData.subtasks.forEach((stTitle: string, sIdx: number) => {
+          db.subtasks.push({
+            id: `sub_${newCardId}_${sIdx}`,
+            cardId: newCardId,
+            title: stTitle,
+            isCompleted: false,
+            createdAt: new Date().toISOString()
+          });
+        });
+      }
+    });
+
+    spec.linkedCardIds = Array.from(new Set([...(spec.linkedCardIds || []), ...createdCardIds]));
+    writeDb(db);
+
+    return res.json({
+      success: true,
+      createdCardsCount: createdCardIds.length,
+      linkedCardIds: createdCardIds,
+      spec
+    });
+  } catch (error: any) {
+    console.error('Spec to Cards Error:', error);
+    return res.status(500).json({ error: 'Error converting specification to cards: ' + error.message });
+  }
+});
+
+// P3 Integration Webhook Simulator Endpoint
+app.post('/api/integrations/webhook', (req, res) => {
+  try {
+    const { eventType, cardId, commitMessage, author, branch, targetColumnId } = req.body;
+    const db = readDb();
+    const card = db.cards.find(c => c.id === cardId);
+
+    if (!card) {
+      return res.status(404).json({ error: 'Target card not found.' });
+    }
+
+    const col = db.columns.find(c => c.id === card.columnId);
+    let targetCol = targetColumnId ? db.columns.find(c => c.id === targetColumnId) : null;
+
+    if (!targetCol) {
+      // Default auto-transition: move to Done or Review if PR merged / push
+      const doneCol = db.columns.filter(c => c.boardId === col?.boardId).pop();
+      if (doneCol) targetCol = doneCol;
+    }
+
+    if (targetCol) {
+      card.columnId = targetCol.id;
+    }
+
+    // Add webhook audit comment
+    const commentId = `cmt_wh_${Date.now()}`;
+    const commentText = `🤖 [P3 GitHub Integration] Event: ${eventType} | Branch: ${branch || 'main'} by ${author || 'CI/CD Bot'}\nCommit: "${commitMessage || 'Automated commit'}"`;
+
+    db.comments = db.comments || [];
+    db.comments.push({
+      id: commentId,
+      cardId: card.id,
+      author: 'GitHub Bot (P3)',
+      text: commentText,
+      createdAt: new Date().toISOString()
+    });
+
+    // Create system notification
+    db.notifications = db.notifications || [];
+    db.notifications.unshift({
+      id: `notif_${Date.now()}`,
+      message: `P3 Integration: Webhook triggered for "${card.title}". Card moved to ${targetCol?.name || 'updated column'}. ${commentText}`,
+      createdAt: new Date().toISOString(),
+      type: 'update',
+      read: false
+    });
+
+    writeDb(db);
+    res.json({ success: true, card, commentText, newColumnTitle: targetCol?.name });
+  } catch (err: any) {
+    console.error('Webhook Error:', err);
+    res.status(500).json({ error: err.message });
   }
 });
 
 
 // ============================================================================
-// VITE INTEGRACIJA I POKRETANJE SERVERA
+// VITE INTEGRATION & SERVER STARTUP
 // ============================================================================
 
 async function startServer() {
@@ -890,7 +1542,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`SmartPM server pokrenut na adresi http://localhost:${PORT}`);
+    console.log(`SmartPM server running at http://localhost:${PORT}`);
   });
 }
 

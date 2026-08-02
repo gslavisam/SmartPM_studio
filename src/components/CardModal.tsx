@@ -1,8 +1,171 @@
-import { useState, useEffect } from 'react';
-import { FormEvent } from 'react';
-import { Card, Subtask, AIExplanation, AIEvaluation, Comment, TeamMember } from '../types.js';
-import { X, CheckSquare, Plus, Trash2, Sparkles, AlertCircle, CheckCircle, Calendar, ShieldAlert, MessageSquare, Send, User } from 'lucide-react';
+import { useState, useEffect, FormEvent } from 'react';
+import { Card, Subtask, AIExplanation, AIEvaluation, Comment, TeamMember, Board } from '../types.js';
+import { X, CheckSquare, Plus, Trash2, Sparkles, AlertCircle, CheckCircle, Calendar, ShieldAlert, MessageSquare, Send, User, UserPlus, ArrowRightLeft, ChevronDown, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+
+interface RaciMultiSelectProps {
+  label: string;
+  badgeLabel: string;
+  badgeColor: string;
+  selectedIds: string[];
+  onChange: (newIds: string[]) => void;
+  members: TeamMember[];
+  placeholder?: string;
+}
+
+function RaciMultiSelectDropdown({
+  label,
+  badgeLabel,
+  badgeColor,
+  selectedIds,
+  onChange,
+  members,
+  placeholder = 'Select members...'
+}: RaciMultiSelectProps) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleMember = (memberId: string) => {
+    const isSelected = selectedIds.includes(memberId);
+    const newIds = isSelected
+      ? selectedIds.filter(id => id !== memberId)
+      : [...selectedIds, memberId];
+    onChange(newIds);
+  };
+
+  const selectedMembers = members.filter(m => selectedIds.includes(m.id));
+
+  return (
+    <div className="space-y-1 relative">
+      <div className="flex justify-between items-center">
+        <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">{label}</span>
+        <span className={`text-[9px] px-1.5 py-0.5 rounded font-mono font-bold ${badgeColor}`}>
+          {badgeLabel}
+        </span>
+      </div>
+
+      {/* Multiselect Trigger Button */}
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          className="w-full min-h-[38px] text-xs text-left bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-1.5 pr-8 flex flex-wrap items-center gap-1 focus:outline-none focus:ring-1 focus:ring-blue-500 hover:border-indigo-300 dark:hover:border-slate-600 transition-colors cursor-pointer"
+        >
+          {selectedMembers.length === 0 ? (
+            <span className="text-slate-400 dark:text-slate-500 italic text-[11px] px-1">
+              {placeholder}
+            </span>
+          ) : (
+            selectedMembers.map(m => (
+              <span
+                key={m.id}
+                className="inline-flex items-center gap-1 bg-indigo-50 dark:bg-indigo-950/80 text-indigo-900 dark:text-indigo-200 text-[10px] font-semibold px-2 py-0.5 rounded-md border border-indigo-200/80 dark:border-indigo-800"
+              >
+                <span>{m.name}</span>
+                <span
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleMember(m.id);
+                  }}
+                  className="hover:text-rose-600 dark:hover:text-rose-400 font-bold ml-0.5 cursor-pointer text-[12px]"
+                >
+                  ×
+                </span>
+              </span>
+            ))
+          )}
+
+          <div className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 flex items-center gap-1">
+            {selectedIds.length > 0 && (
+              <span className="text-[9px] font-mono font-bold bg-indigo-600 text-white px-1.5 py-0.5 rounded-full">
+                {selectedIds.length}
+              </span>
+            )}
+            <ChevronDown size={14} className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+          </div>
+        </button>
+
+        {/* Dropdown Menu Overlay */}
+        <AnimatePresence>
+          {isOpen && (
+            <>
+              {/* Backdrop for closing dropdown when clicking outside */}
+              <div 
+                className="fixed inset-0 z-20" 
+                onClick={() => setIsOpen(false)} 
+              />
+
+              <motion.div
+                initial={{ opacity: 0, y: -4, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -4, scale: 0.98 }}
+                className="absolute z-30 left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-indigo-100 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden max-h-52 overflow-y-auto p-1.5 space-y-0.5"
+              >
+                {/* Header with Quick Actions */}
+                <div className="flex justify-between items-center px-2 py-1 border-b border-slate-100 dark:border-slate-700 text-[10px] mb-1">
+                  <span className="font-bold text-slate-400 uppercase font-mono tracking-wider">Multiple Selection</span>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onChange(members.map(m => m.id))}
+                      className="text-indigo-600 dark:text-indigo-400 hover:underline font-bold"
+                    >
+                      Select all
+                    </button>
+                    <span className="text-slate-300">|</span>
+                    <button
+                      type="button"
+                      onClick={() => onChange([])}
+                      className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-semibold"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                </div>
+
+                {/* Member Items */}
+                {members.length === 0 ? (
+                  <div className="p-2 text-[10px] text-slate-400 italic text-center">No team members</div>
+                ) : (
+                  members.map((m) => {
+                    const checked = selectedIds.includes(m.id);
+                    return (
+                      <div
+                        key={m.id}
+                        onClick={() => toggleMember(m.id)}
+                        className={`flex items-center justify-between p-1.5 rounded-lg text-xs cursor-pointer select-none transition-colors ${
+                          checked 
+                            ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-900 dark:text-indigo-200 font-semibold' 
+                            : 'hover:bg-slate-50 dark:hover:bg-slate-700/50 text-slate-700 dark:text-slate-300'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 truncate">
+                          <div className={`w-5 h-5 rounded-full ${m.color || 'bg-slate-500'} text-white text-[8px] font-bold flex items-center justify-center shrink-0`}>
+                            {m.initials}
+                          </div>
+                          <span className="truncate">{m.name} <span className="text-[10px] text-slate-400 font-normal">({m.role})</span></span>
+                        </div>
+                        {checked && <Check size={14} className="text-indigo-600 dark:text-indigo-400 shrink-0 ml-1" />}
+                      </div>
+                    );
+                  })
+                )}
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+const DEFAULT_MEMBERS_FALLBACK: TeamMember[] = [
+  { id: 'm1', name: 'Slaviša G.', role: 'Project Manager', initials: 'SG', color: 'bg-indigo-600' },
+  { id: 'm2', name: 'Milica K.', role: 'Backend Developer', initials: 'MK', color: 'bg-emerald-500' },
+  { id: 'm3', name: 'Ana S.', role: 'UI/UX Designer', initials: 'AS', color: 'bg-amber-500' },
+  { id: 'm4', name: 'Marko P.', role: 'Tech Lead / Architect', initials: 'MP', color: 'bg-blue-600' },
+  { id: 'm5', name: 'Jelena N.', role: 'QA Engineer', initials: 'JN', color: 'bg-rose-500' },
+  { id: 'm6', name: 'Nikola I.', role: 'DevOps Engineer', initials: 'NI', color: 'bg-purple-600' }
+];
 
 interface CardModalProps {
   card: Card;
@@ -19,6 +182,10 @@ interface CardModalProps {
     onConfirm: () => void;
   }) => void;
   members?: TeamMember[];
+  phases?: any[];
+  projectBoards?: Board[];
+  currentBoardId?: string;
+  onMoveCardToBoard?: (cardId: string, targetBoardId: string, targetColumnId: string) => Promise<void>;
 }
 
 export default function CardModal({
@@ -28,7 +195,11 @@ export default function CardModal({
   onUpdateCard,
   onDeleteCard,
   triggerConfirm,
-  members = []
+  members = [],
+  phases = [],
+  projectBoards = [],
+  currentBoardId = '',
+  onMoveCardToBoard
 }: CardModalProps) {
   const [title, setTitle] = useState(card.title);
   const [description, setDescription] = useState(card.description);
@@ -37,12 +208,92 @@ export default function CardModal({
   const [dueDate, setDueDate] = useState(card.dueDate || '');
   const [tagInput, setTagInput] = useState('');
   const [tags, setTags] = useState<string[]>(card.tags);
+  const [phaseId, setPhaseId] = useState<string | null>(card.phaseId || null);
+  const [stream, setStream] = useState<string | null>(card.stream || null);
+
+  // Transfer card to another board states
+  const otherBoards = (projectBoards || []).filter(b => b.id !== currentBoardId);
+  const [targetBoardId, setTargetBoardId] = useState<string>(otherBoards[0]?.id || '');
+  const [targetColumnId, setTargetColumnId] = useState<string>('');
+  const [targetColumns, setTargetColumns] = useState<{ id: string; name: string }[]>([]);
+  const [isFetchingTargetCols, setIsFetchingTargetCols] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!targetBoardId) return;
+    const fetchTargetCols = async () => {
+      setIsFetchingTargetCols(true);
+      try {
+        const res = await fetch(`/api/boards/${targetBoardId}/columns`);
+        if (res.ok) {
+          const cols = await res.json();
+          setTargetColumns(cols);
+          if (cols.length > 0) {
+            setTargetColumnId(cols[0].id);
+          } else {
+            setTargetColumnId('');
+          }
+        }
+      } catch (err) {
+        console.error('Error fetching target board columns:', err);
+      } finally {
+        setIsFetchingTargetCols(false);
+      }
+    };
+    fetchTargetCols();
+  }, [targetBoardId]);
+
+  const handleExecuteTransfer = () => {
+    if (!targetBoardId || !targetColumnId) return;
+    const targetBoard = (projectBoards || []).find(b => b.id === targetBoardId);
+    const targetCol = targetColumns.find(c => c.id === targetColumnId);
+
+    triggerConfirm({
+      title: 'Transfer Card to Another Board',
+      message: `Do you want to transfer card "${title}" to board "${targetBoard?.name || ''}" in column "${targetCol?.name || ''}"?`,
+      confirmText: 'Transfer Card',
+      onConfirm: async () => {
+        if (onMoveCardToBoard) {
+          await onMoveCardToBoard(card.id, targetBoardId, targetColumnId);
+        }
+      }
+    });
+  };
 
   // RACI States
   const [responsibleId, setResponsibleId] = useState<string | null>(card.responsibleId || null);
   const [accountableId, setAccountableId] = useState<string | null>(card.accountableId || null);
   const [consultedIds, setConsultedIds] = useState<string[]>(card.consultedIds || []);
   const [informedIds, setInformedIds] = useState<string[]>(card.informedIds || []);
+
+  // Team Members State with Fallback
+  const [teamMembers, setTeamMembers] = useState<TeamMember[]>(
+    members && members.length > 0 ? members : DEFAULT_MEMBERS_FALLBACK
+  );
+  const [newMemberName, setNewMemberName] = useState('');
+  const [newMemberRole, setNewMemberRole] = useState('');
+  const [showAddMemberForm, setShowAddMemberForm] = useState(false);
+
+  useEffect(() => {
+    if (members && members.length > 0) {
+      setTeamMembers(members);
+    }
+  }, [members]);
+
+  const handleAddNewMember = () => {
+    if (!newMemberName.trim()) return;
+    const colors = ['bg-indigo-600', 'bg-emerald-500', 'bg-amber-500', 'bg-blue-600', 'bg-rose-500', 'bg-purple-600'];
+    const newM: TeamMember = {
+      id: `m_${Date.now()}`,
+      name: newMemberName.trim(),
+      role: newMemberRole.trim() || 'Team Member',
+      initials: newMemberName.trim().split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase(),
+      color: colors[teamMembers.length % colors.length]
+    };
+    setTeamMembers(prev => [...prev, newM]);
+    setNewMemberName('');
+    setNewMemberRole('');
+    setShowAddMemberForm(false);
+  };
 
   const [subtasks, setSubtasks] = useState<Subtask[]>([]);
   const [newSubtaskTitle, setNewSubtaskTitle] = useState('');
@@ -55,6 +306,7 @@ export default function CardModal({
 
   const [isAILoading, setIsAILoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
+  const [aiNotice, setAiNotice] = useState<string | null>(null);
 
   const [validationResult, setValidationResult] = useState<AIEvaluation | null>(null);
   const [isValidating, setIsValidating] = useState(false);
@@ -135,7 +387,9 @@ export default function CardModal({
       responsibleId,
       accountableId,
       consultedIds,
-      informedIds
+      informedIds,
+      phaseId,
+      stream
     });
   };
 
@@ -179,9 +433,9 @@ export default function CardModal({
   const handleDeleteSubtask = async (id: string) => {
     const sub = subtasks.find(s => s.id === id);
     triggerConfirm({
-      title: 'Obriši podzadatak',
-      message: `Da li ste sigurni da želite da trajno obrišete podzadatak "${sub?.title || ''}"?`,
-      confirmText: 'Obriši',
+      title: 'Delete Subtask',
+      message: `Are you sure you want to permanently delete subtask "${sub?.title || ''}"?`,
+      confirmText: 'Delete',
       isDestructive: true,
       onConfirm: async () => {
         try {
@@ -217,6 +471,7 @@ export default function CardModal({
   const handleAIBreakdown = async () => {
     setIsAILoading(true);
     setAiError(null);
+    setAiNotice(null);
     try {
       // First save what's currently written
       await handleSaveBasic();
@@ -229,10 +484,14 @@ export default function CardModal({
 
       if (!res.ok) {
         const errorData = await res.json();
-        throw new Error(errorData.error || 'Neuspešan AI zahtev.');
+        throw new Error(errorData.error || 'AI request failed.');
       }
 
       const data: AIExplanation = await res.json();
+
+      if (data.isFallback || data.notice) {
+        setAiNotice(data.notice || '⚠️ Response provided without AI service (Gemini AI unavailable). Subtasks generated via local rule engine.');
+      }
 
       // Update basic fields
       setStoryPoints(data.story_points);
@@ -267,7 +526,7 @@ export default function CardModal({
       setSubtasks(insertedSubtasks);
     } catch (err: any) {
       console.error('AI Breakdown Error:', err);
-      setAiError(err.message || 'Došlo je do greške prilikom analize zadatka.');
+      setAiError(err.message || 'An error occurred during task analysis.');
     } finally {
       setIsAILoading(false);
     }
@@ -287,7 +546,7 @@ export default function CardModal({
         const data = await res.json();
         setValidationResult(data);
       } else {
-        throw new Error('Validacija nije uspela.');
+        throw new Error('Validation failed.');
       }
     } catch (err) {
       console.error(err);
@@ -327,11 +586,11 @@ export default function CardModal({
           <div className="flex-1 min-w-0 mr-4">
             <div className="flex items-center gap-3">
               <span className="text-xs font-mono px-2 py-0.5 bg-slate-200/80 text-slate-700 rounded-md">
-                Kolona: {columnName}
+                Column: {columnName}
               </span>
               {difficulty && (
                 <span className={`text-xs font-medium border px-2 py-0.5 rounded-md ${getDifficultyBadgeColor(difficulty)}`}>
-                  {difficulty === 'Easy' ? 'Jednostavno' : difficulty === 'Medium' ? 'Srednje' : 'Kompleksno'}
+                  {difficulty === 'Easy' ? 'Easy' : difficulty === 'Medium' ? 'Medium' : 'Hard'}
                 </span>
               )}
               {storyPoints && (
@@ -346,7 +605,7 @@ export default function CardModal({
               onChange={(e) => setTitle(e.target.value)}
               onBlur={handleSaveBasic}
               className="text-xl font-display font-bold text-slate-800 mt-2 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-blue-500 focus:outline-none w-full py-1"
-              placeholder="Naslov kartice"
+              placeholder="Card Title"
             />
           </div>
           <button
@@ -359,19 +618,34 @@ export default function CardModal({
 
         {/* Modal Body (Scrollable) */}
         <div className="flex-1 overflow-y-auto p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+          {aiNotice && (
+            <div className="md:col-span-3 p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-xs flex items-center justify-between gap-2 shadow-2xs">
+              <div className="flex items-center gap-2">
+                <AlertCircle size={15} className="text-amber-600 shrink-0" />
+                <span className="font-medium">{aiNotice}</span>
+              </div>
+              <button
+                onClick={() => setAiNotice(null)}
+                className="text-amber-700 hover:text-amber-900 text-xs font-bold px-2 py-0.5 hover:bg-amber-100 rounded-lg transition-colors cursor-pointer"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+
           {/* Left Column: Details & Checklist */}
           <div className="md:col-span-2 space-y-6">
-            {/* Opis */}
+            {/* Description */}
             <div className="space-y-2">
               <div className="flex justify-between items-center">
-                <label className="text-sm font-semibold text-slate-700 font-display">Opis Zadatka</label>
+                <label className="text-sm font-semibold text-slate-700 font-display">Task Description</label>
                 <button
                   onClick={handleAIValidate}
                   disabled={isValidating}
-                  className="text-xs text-blue-600 hover:text-blue-800 flex items-center gap-1 font-medium transition-colors"
+                  className="text-xs text-blue-600 hover:text-blue-800 flex items-center gap-1 font-medium transition-colors cursor-pointer"
                 >
                   <Sparkles size={13} className={isValidating ? "animate-spin" : ""} />
-                  {isValidating ? 'Validacija...' : 'AI Validacija Opisa'}
+                  {isValidating ? 'Validating...' : 'AI Validate Description'}
                 </button>
               </div>
               <textarea
@@ -380,7 +654,7 @@ export default function CardModal({
                 onBlur={handleSaveBasic}
                 rows={4}
                 className="w-full text-sm text-slate-600 border border-slate-200 rounded-xl p-3 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:outline-none resize-none bg-slate-50/50 hover:bg-white transition-colors"
-                placeholder="Unesite detaljan opis zadatka na koji programer može da se osloni..."
+                placeholder="Enter a detailed task description for developers to rely on..."
               />
 
               {/* AI Validation Result Box */}
@@ -404,14 +678,14 @@ export default function CardModal({
                       )}
                       <div>
                         <span className="font-semibold block font-display">
-                          {validationResult.isValid ? 'Opis je dovoljno jasan' : 'Predlog za poboljšanje opisa'}
+                          {validationResult.isValid ? 'Description is clear' : 'Suggestions for description improvement'}
                         </span>
                         <p className="text-slate-600 text-xs mt-1 leading-relaxed">{validationResult.feedback}</p>
                       </div>
                     </div>
                     {validationResult.suggestedTags.length > 0 && (
                       <div className="pt-2 border-t border-slate-200 flex flex-wrap items-center gap-1.5">
-                        <span className="text-xs text-slate-500 mr-1">AI predlaže tagove:</span>
+                        <span className="text-xs text-slate-500 mr-1">AI suggested tags:</span>
                         {validationResult.suggestedTags.map(tag => (
                           <span key={tag} className="text-xs bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md font-mono">
                             {tag}
@@ -419,9 +693,9 @@ export default function CardModal({
                         ))}
                         <button
                           onClick={handleApplySuggestedTags}
-                          className="ml-auto text-xs bg-blue-600 hover:bg-blue-700 text-white font-medium px-2 py-1 rounded-md transition-all shrink-0"
+                          className="ml-auto text-xs bg-blue-600 hover:bg-blue-700 text-white font-medium px-2 py-1 rounded-md transition-all shrink-0 cursor-pointer"
                         >
-                          Primeni sve
+                          Apply all
                         </button>
                       </div>
                     )}
@@ -435,7 +709,7 @@ export default function CardModal({
               <div className="flex justify-between items-center border-b border-slate-100 pb-2">
                 <div className="flex items-center gap-2">
                   <CheckSquare size={16} className="text-slate-500" />
-                  <span className="text-sm font-semibold text-slate-700 font-display">Podzadaci / Checklist</span>
+                  <span className="text-sm font-semibold text-slate-700 font-display">Subtasks / Checklist</span>
                 </div>
                 {subtasks.length > 0 && (
                   <span className="text-xs font-mono font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
@@ -461,7 +735,7 @@ export default function CardModal({
                 {subtasks.map((sub) => (
                   <div
                     key={sub.id}
-                    className="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 transition-colors border border-slate-100/50"
+                    className="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 transition-colors border border-slate-100/50 group"
                   >
                     <label className="flex items-center gap-2.5 cursor-pointer flex-1 select-none">
                       <input
@@ -476,7 +750,7 @@ export default function CardModal({
                     </label>
                     <button
                       onClick={() => handleDeleteSubtask(sub.id)}
-                      className="p-1 rounded-md hover:bg-rose-50 text-slate-400 hover:text-rose-600 opacity-0 group-hover:opacity-100 hover:opacity-100 transition-all"
+                      className="p-1 rounded-md hover:bg-rose-50 text-slate-400 hover:text-rose-600 opacity-0 group-hover:opacity-100 hover:opacity-100 transition-all cursor-pointer"
                     >
                       <Trash2 size={14} />
                     </button>
@@ -485,7 +759,7 @@ export default function CardModal({
 
                 {subtasks.length === 0 && (
                   <p className="text-xs text-slate-400 italic text-center py-4">
-                    Nema kreiranih podzadataka. Iskoristite "AI Pomogni" za automatsko razbijanje posla.
+                    No subtasks created yet. Use "AI Assist" to decompose work automatically.
                   </p>
                 )}
               </div>
@@ -496,12 +770,12 @@ export default function CardModal({
                   type="text"
                   value={newSubtaskTitle}
                   onChange={(e) => setNewSubtaskTitle(e.target.value)}
-                  placeholder="Dodaj novu stavku..."
+                  placeholder="Add new item..."
                   className="flex-1 text-xs text-slate-600 border border-slate-200 rounded-lg px-3 py-2 bg-slate-50 hover:bg-white focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition-colors"
                 />
                 <button
                   type="submit"
-                  className="bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-600 rounded-lg p-2 transition-all flex items-center justify-center"
+                  className="bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-600 rounded-lg p-2 transition-all flex items-center justify-center cursor-pointer"
                 >
                   <Plus size={14} />
                 </button>
@@ -513,7 +787,7 @@ export default function CardModal({
               <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
                 <MessageSquare size={16} className="text-slate-500" />
                 <span className="text-sm font-semibold text-slate-700 font-display">
-                  Komentari i Prepiska ({comments.length})
+                  Comments & Discussion ({comments.length})
                 </span>
               </div>
 
@@ -522,7 +796,7 @@ export default function CardModal({
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono">
-                      Piši kao:
+                      Author:
                     </span>
                     <select
                       value={commentAuthor}
@@ -535,7 +809,7 @@ export default function CardModal({
                     </select>
                   </div>
                   <span className="text-[9px] text-slate-400 font-mono uppercase tracking-widest font-bold">
-                    Novi komentar
+                    New comment
                   </span>
                 </div>
 
@@ -543,14 +817,14 @@ export default function CardModal({
                   <textarea
                     value={newCommentText}
                     onChange={(e) => setNewCommentText(e.target.value)}
-                    placeholder="Unesite komentar ili napomenu..."
+                    placeholder="Enter comment or note..."
                     rows={2}
                     className="w-full text-xs text-slate-600 border border-slate-200 rounded-lg p-2.5 pr-10 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 focus:outline-none resize-none bg-white transition-colors"
                   />
                   <button
                     type="submit"
                     disabled={!newCommentText.trim()}
-                    className="absolute right-2 bottom-3 p-1.5 rounded-md bg-indigo-50 text-indigo-600 hover:bg-indigo-100 hover:text-indigo-700 disabled:opacity-40 disabled:hover:bg-indigo-50 disabled:hover:text-indigo-600 transition-colors"
+                    className="absolute right-2 bottom-3 p-1.5 rounded-md bg-indigo-50 text-indigo-600 hover:bg-indigo-100 hover:text-indigo-700 disabled:opacity-40 disabled:hover:bg-indigo-50 disabled:hover:text-indigo-600 transition-colors cursor-pointer"
                   >
                     <Send size={13} />
                   </button>
@@ -569,7 +843,7 @@ export default function CardModal({
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-bold text-slate-700">{comm.author}</span>
                           <span className="text-[10px] text-slate-400">
-                            {new Date(comm.createdAt).toLocaleDateString('sr-RS', {
+                            {new Date(comm.createdAt).toLocaleDateString('en-US', {
                               day: 'numeric',
                               month: 'short',
                               hour: '2-digit',
@@ -580,8 +854,8 @@ export default function CardModal({
                         <button
                           type="button"
                           onClick={() => handleDeleteComment(comm.id)}
-                          className="p-1 rounded text-slate-300 hover:text-rose-600 hover:bg-rose-50 opacity-0 group-hover:opacity-100 transition-all"
-                          title="Obriši komentar"
+                          className="p-1 rounded text-slate-300 hover:text-rose-600 hover:bg-rose-50 opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
+                          title="Delete comment"
                         >
                           <Trash2 size={12} />
                         </button>
@@ -595,7 +869,7 @@ export default function CardModal({
 
                 {comments.length === 0 && (
                   <div className="text-center py-6 text-slate-400 italic text-xs">
-                    Nema komentara na ovom zadatku. Započnite diskusiju sa timom iznad!
+                    No comments on this task. Start a discussion with the team above!
                   </div>
                 )}
               </div>
@@ -608,20 +882,20 @@ export default function CardModal({
             <div className="p-4 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 space-y-3 shadow-xs">
               <div className="flex items-center gap-1.5 text-blue-800">
                 <Sparkles size={16} className="text-blue-600" />
-                <span className="text-xs font-bold uppercase tracking-wider font-display">Pametni PM Asistent</span>
+                <span className="text-xs font-bold uppercase tracking-wider font-display">SmartPM Assistant</span>
               </div>
               <p className="text-slate-600 text-xs leading-relaxed">
-                Neka AI automatski dekomponuje ovaj zadatak na tehničke podzadatke, odredi adekvatan Story Points, proceni težinu i doda tagove.
+                Let AI automatically decompose this task into technical subtasks, estimate Story Points, evaluate difficulty, and add tags.
               </p>
               
               <button
                 type="button"
                 onClick={handleAIBreakdown}
                 disabled={isAILoading}
-                className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white text-xs font-medium py-2.5 px-4 rounded-lg flex items-center justify-center gap-1.5 shadow-sm transition-all animate-glow disabled:cursor-not-allowed"
+                className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white text-xs font-medium py-2.5 px-4 rounded-lg flex items-center justify-center gap-1.5 shadow-sm transition-all animate-glow disabled:cursor-not-allowed cursor-pointer"
               >
                 <Sparkles size={14} className={isAILoading ? "animate-spin" : ""} />
-                {isAILoading ? 'Analiziram i dekomponujem...' : 'AI Pomogni'}
+                {isAILoading ? 'Analyzing & decomposing...' : 'AI Assist'}
               </button>
 
               {aiError && (
@@ -634,7 +908,7 @@ export default function CardModal({
 
             {/* Properties Form */}
             <div className="space-y-4">
-              <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider font-display">Svojstva Kartice</h4>
+              <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider font-display">Card Properties</h4>
 
               {/* Story Points */}
               <div className="space-y-1">
@@ -648,18 +922,18 @@ export default function CardModal({
                   }}
                   className="w-full text-xs text-slate-600 border border-slate-200 rounded-lg p-2 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
                 >
-                  <option value="">Nedefinisano</option>
-                  <option value="1">1 SP (Veoma jednostavno)</option>
-                  <option value="2">2 SP (Jednostavno)</option>
-                  <option value="3">3 SP (Srednje)</option>
-                  <option value="5">5 SP (Kompleksno)</option>
-                  <option value="8">8 SP (Veoma kompleksno)</option>
+                  <option value="">Undefined</option>
+                  <option value="1">1 SP (Very Easy)</option>
+                  <option value="2">2 SP (Easy)</option>
+                  <option value="3">3 SP (Medium)</option>
+                  <option value="5">5 SP (Complex)</option>
+                  <option value="8">8 SP (Very Complex)</option>
                 </select>
               </div>
 
-              {/* Težina */}
+              {/* Difficulty */}
               <div className="space-y-1">
-                <label className="text-xs font-medium text-slate-600">Težina (Difficulty)</label>
+                <label className="text-xs font-medium text-slate-600">Difficulty</label>
                 <div className="flex gap-1">
                   {(['Easy', 'Medium', 'Hard'] as const).map((diff) => (
                     <button
@@ -670,7 +944,7 @@ export default function CardModal({
                         setDifficulty(newDiff);
                         onUpdateCard(card.id, { difficulty: newDiff });
                       }}
-                      className={`flex-1 text-[10px] font-semibold py-1.5 px-2 rounded-md border text-center transition-all ${
+                      className={`flex-1 text-[10px] font-semibold py-1.5 px-2 rounded-md border text-center transition-all cursor-pointer ${
                         difficulty === diff
                           ? diff === 'Easy'
                             ? 'bg-emerald-600 text-white border-emerald-600'
@@ -680,7 +954,7 @@ export default function CardModal({
                           : 'bg-white text-slate-500 hover:bg-slate-50 border-slate-200'
                       }`}
                     >
-                      {diff === 'Easy' ? 'Lako' : diff === 'Medium' ? 'Srednje' : 'Teško'}
+                      {diff === 'Easy' ? 'Easy' : diff === 'Medium' ? 'Medium' : 'Hard'}
                     </button>
                   ))}
                 </div>
@@ -689,7 +963,7 @@ export default function CardModal({
               {/* Due Date */}
               <div className="space-y-1">
                 <label className="text-xs font-medium text-slate-600 flex items-center gap-1.5">
-                  <Calendar size={13} /> Rok (Due Date)
+                  <Calendar size={13} /> Due Date
                 </label>
                 <input
                   type="date"
@@ -702,18 +976,112 @@ export default function CardModal({
                 />
               </div>
 
+              {/* Strategic Link (P2) */}
+              <div className="space-y-3 bg-indigo-50/50 border border-indigo-100 rounded-xl p-3.5 dark:bg-indigo-950/20 dark:border-indigo-900/40">
+                <div className="flex items-center gap-1.5 border-b border-indigo-200/50 pb-1.5 dark:border-indigo-800/50">
+                  <Sparkles size={13} className="text-indigo-600 dark:text-indigo-400" />
+                  <span className="text-xs font-bold text-indigo-900 dark:text-indigo-200 font-display">Strategic Link (P2)</span>
+                </div>
+
+                {/* Project Phase Link */}
+                <div className="space-y-1">
+                  <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Project Phase</label>
+                  <select
+                    value={phaseId || ''}
+                    onChange={(e) => {
+                      const val = e.target.value || null;
+                      setPhaseId(val);
+                      onUpdateCard(card.id, { phaseId: val });
+                    }}
+                    className="w-full text-xs text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-lg p-2 bg-white dark:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  >
+                    <option value="">No Phase (Unlinked)</option>
+                    <option value="p1">Faza 1: Istraživanje i Arhitektura (Discovery)</option>
+                    <option value="p2">Faza 2: Razvoj MVP Modula (Development)</option>
+                    <option value="p3">Faza 3: Integracija i Automatizacija (Integrations)</option>
+                    <option value="p4">Faza 4: QA, Testing i Launch (Deployment)</option>
+                  </select>
+                </div>
+
+                {/* Workstream Link */}
+                <div className="space-y-1">
+                  <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Workstream</label>
+                  <select
+                    value={stream || ''}
+                    onChange={(e) => {
+                      const val = e.target.value || null;
+                      setStream(val);
+                      onUpdateCard(card.id, { stream: val });
+                    }}
+                    className="w-full text-xs text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-lg p-2 bg-white dark:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  >
+                    <option value="">No Workstream</option>
+                    <option value="Design">🎨 Design & UX</option>
+                    <option value="Backend">⚙️ Backend & DB</option>
+                    <option value="Frontend">💻 Frontend Dev</option>
+                    <option value="DevOps">🚀 DevOps & Cloud</option>
+                  </select>
+                </div>
+              </div>
+
               {/* RACI Roles Section */}
               <div className="space-y-3 bg-slate-50 border border-slate-100 rounded-xl p-3.5 dark:bg-slate-800/50 dark:border-slate-700/50">
-                <div className="flex items-center gap-1.5 border-b border-slate-200/60 pb-1.5 dark:border-slate-700/60">
-                  <User size={13} className="text-slate-500" />
-                  <span className="text-xs font-bold text-slate-700 dark:text-slate-200 font-display">RACI Matrica</span>
+                <div className="flex items-center justify-between border-b border-slate-200/60 pb-1.5 dark:border-slate-700/60">
+                  <div className="flex items-center gap-1.5">
+                    <User size={13} className="text-slate-500" />
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-200 font-display">RACI Matrix</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowAddMemberForm(!showAddMemberForm)}
+                    className="text-[10px] font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 flex items-center gap-1 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded transition-all cursor-pointer"
+                  >
+                    <UserPlus size={11} />
+                    {showAddMemberForm ? 'Close' : '+ Add Member'}
+                  </button>
                 </div>
+
+                {/* Form for adding a new team member */}
+                {showAddMemberForm && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="p-2.5 bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-900 rounded-lg space-y-2 text-xs"
+                  >
+                    <span className="font-bold text-slate-700 dark:text-slate-300 text-[11px] block">New Team Member</span>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      <input
+                        type="text"
+                        placeholder="Full Name..."
+                        value={newMemberName}
+                        onChange={(e) => setNewMemberName(e.target.value)}
+                        className="p-1.5 text-xs border border-slate-200 dark:border-slate-700 rounded bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Role (e.g. QA)..."
+                        value={newMemberRole}
+                        onChange={(e) => setNewMemberRole(e.target.value)}
+                        className="p-1.5 text-xs border border-slate-200 dark:border-slate-700 rounded bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleAddNewMember}
+                      disabled={!newMemberName.trim()}
+                      className="w-full py-1 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-bold text-[11px] rounded transition-colors cursor-pointer"
+                    >
+                      Save Member
+                    </button>
+                  </motion.div>
+                )}
 
                 {/* Responsible (R) */}
                 <div className="space-y-1">
                   <div className="flex justify-between items-center">
-                    <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">R - Odgovoran (Responsible)</span>
-                    <span className="text-[9px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-400 px-1 rounded font-mono font-bold">Izvršava</span>
+                    <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">R - Responsible</span>
+                    <span className="text-[9px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-400 px-1 rounded font-mono font-bold">Executes</span>
                   </div>
                   <select
                     value={responsibleId || ''}
@@ -724,8 +1092,8 @@ export default function CardModal({
                     }}
                     className="w-full text-xs text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-lg p-2 bg-white dark:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   >
-                    <option value="">Niko (Nedodeljeno)</option>
-                    {(members || []).map((m) => (
+                    <option value="">None (Unassigned)</option>
+                    {teamMembers.map((m) => (
                       <option key={m.id} value={m.id}>
                         {m.name} ({m.role})
                       </option>
@@ -736,8 +1104,8 @@ export default function CardModal({
                 {/* Accountable (A) */}
                 <div className="space-y-1">
                   <div className="flex justify-between items-center">
-                    <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">A - Nosilac (Accountable)</span>
-                    <span className="text-[9px] bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-400 px-1 rounded font-mono font-bold">Odgovara</span>
+                    <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">A - Accountable</span>
+                    <span className="text-[9px] bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-400 px-1 rounded font-mono font-bold">Approves</span>
                   </div>
                   <select
                     value={accountableId || ''}
@@ -748,8 +1116,8 @@ export default function CardModal({
                     }}
                     className="w-full text-xs text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-lg p-2 bg-white dark:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   >
-                    <option value="">Niko (Nedodeljeno)</option>
-                    {(members || []).map((m) => (
+                    <option value="">None (Unassigned)</option>
+                    {teamMembers.map((m) => (
                       <option key={m.id} value={m.id}>
                         {m.name} ({m.role})
                       </option>
@@ -758,78 +1126,38 @@ export default function CardModal({
                 </div>
 
                 {/* Consulted (C) */}
-                <div className="space-y-1">
-                  <div className="flex justify-between items-center">
-                    <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">C - Konsultovan (Consulted)</span>
-                    <span className="text-[9px] bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-400 px-1 rounded font-mono font-bold">Savetuje</span>
-                  </div>
-                  <div className="max-h-24 overflow-y-auto border border-slate-200 dark:border-slate-700 rounded-lg p-1.5 space-y-1 bg-white dark:bg-slate-800">
-                    {(members || []).length === 0 ? (
-                      <span className="text-[10px] text-slate-400 italic">Nema članova na tabli</span>
-                    ) : (
-                      (members || []).map((m) => {
-                        const checked = consultedIds.includes(m.id);
-                        return (
-                          <label key={m.id} className="flex items-center gap-1.5 cursor-pointer text-slate-600 dark:text-slate-300 text-xs hover:bg-slate-50 dark:hover:bg-slate-700/50 p-1 rounded transition-colors select-none">
-                            <input
-                              type="checkbox"
-                              checked={checked}
-                              onChange={() => {
-                                const newVal = checked 
-                                  ? consultedIds.filter(id => id !== m.id)
-                                  : [...consultedIds, m.id];
-                                setConsultedIds(newVal);
-                                onUpdateCard(card.id, { consultedIds: newVal });
-                              }}
-                              className="w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
-                            />
-                            <span className="truncate">{m.name}</span>
-                          </label>
-                        );
-                      })
-                    )}
-                  </div>
-                </div>
+                <RaciMultiSelectDropdown
+                  label="C - Consulted"
+                  badgeLabel="Advises"
+                  badgeColor="bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-400"
+                  selectedIds={consultedIds}
+                  onChange={(newVal) => {
+                    setConsultedIds(newVal);
+                    onUpdateCard(card.id, { consultedIds: newVal });
+                  }}
+                  members={teamMembers}
+                  placeholder="Select consulted members..."
+                />
 
                 {/* Informed (I) */}
-                <div className="space-y-1">
-                  <div className="flex justify-between items-center">
-                    <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">I - Informisan (Informed)</span>
-                    <span className="text-[9px] bg-purple-100 text-purple-800 dark:bg-purple-950/80 dark:text-purple-400 px-1 rounded font-mono font-bold">Informiše se</span>
-                  </div>
-                  <div className="max-h-24 overflow-y-auto border border-slate-200 dark:border-slate-700 rounded-lg p-1.5 space-y-1 bg-white dark:bg-slate-800">
-                    {(members || []).length === 0 ? (
-                      <span className="text-[10px] text-slate-400 italic">Nema članova na tabli</span>
-                    ) : (
-                      (members || []).map((m) => {
-                        const checked = informedIds.includes(m.id);
-                        return (
-                          <label key={m.id} className="flex items-center gap-1.5 cursor-pointer text-slate-600 dark:text-slate-300 text-xs hover:bg-slate-50 dark:hover:bg-slate-700/50 p-1 rounded transition-colors select-none">
-                            <input
-                              type="checkbox"
-                              checked={checked}
-                              onChange={() => {
-                                const newVal = checked 
-                                  ? informedIds.filter(id => id !== m.id)
-                                  : [...informedIds, m.id];
-                                setInformedIds(newVal);
-                                onUpdateCard(card.id, { informedIds: newVal });
-                              }}
-                              className="w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
-                            />
-                            <span className="truncate">{m.name}</span>
-                          </label>
-                        );
-                      })
-                    )}
-                  </div>
-                </div>
+                <RaciMultiSelectDropdown
+                  label="I - Informed"
+                  badgeLabel="Informed"
+                  badgeColor="bg-purple-100 text-purple-800 dark:bg-purple-950/80 dark:text-purple-400"
+                  selectedIds={informedIds}
+                  onChange={(newVal) => {
+                    setInformedIds(newVal);
+                    onUpdateCard(card.id, { informedIds: newVal });
+                  }}
+                  members={teamMembers}
+                  placeholder="Select members to inform..."
+                />
               </div>
 
-              {/* Procenat Izvršenja */}
+              {/* Completion Percentage */}
               <div className="space-y-1.5 p-3 bg-slate-50 border border-slate-100 rounded-xl">
                 <div className="flex justify-between items-center">
-                  <label className="text-xs font-bold text-slate-700 font-display">Procenat izvršenja</label>
+                  <label className="text-xs font-bold text-slate-700 font-display">Completion Percentage</label>
                   <span className="text-xs font-bold text-indigo-600 font-mono">
                     {subtasks.length > 0 
                       ? `${Math.round((subtasks.filter(s => s.isCompleted).length / subtasks.length) * 100)}%`
@@ -847,7 +1175,7 @@ export default function CardModal({
                       />
                     </div>
                     <span className="text-[9px] text-slate-400 font-medium mt-1 block leading-tight">
-                      * Izračunato automatski na osnovu završenih podzadataka.
+                      * Calculated automatically based on completed subtasks.
                     </span>
                   </div>
                 ) : (
@@ -876,7 +1204,7 @@ export default function CardModal({
 
               {/* Tags Section */}
               <div className="space-y-2">
-                <label className="text-xs font-medium text-slate-600">Oznake (Tags)</label>
+                <label className="text-xs font-medium text-slate-600">Tags</label>
                 
                 {/* Current tags */}
                 <div className="flex flex-wrap gap-1">
@@ -890,7 +1218,7 @@ export default function CardModal({
                       <X size={8} className="text-slate-400 group-hover:text-slate-600 shrink-0" />
                     </span>
                   ))}
-                  {tags.length === 0 && <span className="text-[10px] text-slate-400 italic">Bez oznaka</span>}
+                  {tags.length === 0 && <span className="text-[10px] text-slate-400 italic">No tags</span>}
                 </div>
 
                 {/* Add Tag */}
@@ -899,16 +1227,95 @@ export default function CardModal({
                     type="text"
                     value={tagInput}
                     onChange={(e) => setTagInput(e.target.value)}
-                    placeholder="Novi tag..."
+                    placeholder="New tag..."
                     className="flex-1 text-xs text-slate-600 border border-slate-200 rounded-lg px-2 py-1.5 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 rounded-lg px-2.5 text-xs font-medium"
+                    className="bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 rounded-lg px-2.5 text-xs font-medium cursor-pointer"
                   >
-                    Dodaj
+                    Add
                   </button>
                 </form>
+              </div>
+
+              {/* Transfer Card to Another Board */}
+              <div className="space-y-3.5 bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-950 text-white border border-indigo-800/80 rounded-xl p-4 mt-4 shadow-lg relative overflow-hidden">
+                <div className="flex items-center justify-between border-b border-indigo-800/60 pb-2.5">
+                  <div className="flex items-center gap-2 text-white font-bold text-xs sm:text-sm font-display tracking-tight">
+                    <div className="w-6 h-6 rounded-md bg-indigo-600/90 flex items-center justify-center text-white shrink-0 shadow-xs">
+                      <ArrowRightLeft size={13} />
+                    </div>
+                    <span>Transfer to Another Board</span>
+                  </div>
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-200 bg-indigo-900/90 px-2 py-0.5 rounded border border-indigo-700/60">
+                    Project
+                  </span>
+                </div>
+
+                <p className="text-xs text-indigo-100/90 leading-relaxed font-normal">
+                  Transfer this card to another board within the project (e.g., from <strong className="text-white">Backlog</strong> to <strong className="text-white">Main Sprint Board</strong>).
+                </p>
+
+                {otherBoards.length === 0 ? (
+                  <div className="p-3 bg-indigo-900/40 border border-indigo-800/60 rounded-lg text-xs text-indigo-200 italic leading-relaxed">
+                    Currently you have only 1 board in this project. Create an additional board (e.g. "Backlog & Ideas") in the top project menu to transfer tasks.
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {/* Select Target Board */}
+                    <div className="space-y-1">
+                      <label className="text-[10px] font-bold text-indigo-200 uppercase tracking-wider block">Destination Board</label>
+                      <select
+                        value={targetBoardId}
+                        onChange={(e) => setTargetBoardId(e.target.value)}
+                        className="w-full text-xs font-semibold text-slate-100 bg-slate-900 border border-indigo-700/70 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-400 focus:outline-none cursor-pointer shadow-xs"
+                      >
+                        {otherBoards.map((b) => (
+                          <option key={b.id} value={b.id} className="bg-slate-900 text-white">
+                            📋 {b.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {/* Select Target Column */}
+                    <div className="space-y-1">
+                      <label className="text-[10px] font-bold text-indigo-200 uppercase tracking-wider block">Destination Column</label>
+                      {isFetchingTargetCols ? (
+                        <div className="text-xs text-indigo-300 py-2 font-mono flex items-center gap-2">
+                          <span className="w-2 h-2 rounded-full bg-indigo-400 animate-ping"></span>
+                          Loading columns...
+                        </div>
+                      ) : targetColumns.length === 0 ? (
+                        <div className="text-xs text-rose-300 py-1.5 font-medium">Selected board has no columns.</div>
+                      ) : (
+                        <select
+                          value={targetColumnId}
+                          onChange={(e) => setTargetColumnId(e.target.value)}
+                          className="w-full text-xs font-semibold text-slate-100 bg-slate-900 border border-indigo-700/70 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-400 focus:outline-none cursor-pointer shadow-xs"
+                        >
+                          {targetColumns.map((col) => (
+                            <option key={col.id} value={col.id} className="bg-slate-900 text-white">
+                              📌 {col.name}
+                            </option>
+                          ))}
+                        </select>
+                      )}
+                    </div>
+
+                    {/* Action Button */}
+                    <button
+                      type="button"
+                      onClick={handleExecuteTransfer}
+                      disabled={!targetBoardId || !targetColumnId || isFetchingTargetCols}
+                      className="w-full mt-2 bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs font-bold py-2.5 px-3 rounded-lg flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer disabled:cursor-not-allowed"
+                    >
+                      <ArrowRightLeft size={14} className="shrink-0" />
+                      <span>Transfer card to selected board</span>
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -918,19 +1325,19 @@ export default function CardModal({
                 type="button"
                 onClick={() => {
                   triggerConfirm({
-                    title: 'Obriši karticu',
-                    message: `Da li ste sigurni da želite da trajno obrišete karticu "${card.title}"? Ova akcija je nepovratna.`,
-                    confirmText: 'Obriši karticu',
+                    title: 'Delete Card',
+                    message: `Are you sure you want to permanently delete card "${card.title}"? This action cannot be undone.`,
+                    confirmText: 'Delete Card',
                     isDestructive: true,
                     onConfirm: () => {
                       onDeleteCard(card.id);
                     }
                   });
                 }}
-                className="w-full py-2 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-medium rounded-lg flex items-center justify-center gap-1.5 transition-all"
+                className="w-full py-2 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-medium rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer"
               >
                 <Trash2 size={14} />
-                Obriši Karticu
+                Delete Card
               </button>
             </div>
           </div>

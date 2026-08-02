@@ -151,7 +151,7 @@ export default function Column({
 
         {cards.length === 0 && !isAddingCard && (
           <div className="text-center py-8 text-xs text-slate-400 italic">
-            Prevucite kartice ovde
+            Drag cards here
           </div>
         )}
       </div>
@@ -164,7 +164,7 @@ export default function Column({
               type="text"
               value={newCardTitle}
               onChange={(e) => setNewCardTitle(e.target.value)}
-              placeholder="Unesite naslov kartice..."
+              placeholder="Enter card title..."
               className="w-full text-xs text-slate-700 bg-white border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-1 focus:ring-indigo-500"
               autoFocus
             />
@@ -174,13 +174,13 @@ export default function Column({
                 onClick={() => setIsAddingCard(false)}
                 className="text-xs font-semibold px-3 py-1.5 text-slate-500 hover:bg-slate-200 rounded-lg transition-colors"
               >
-                Otkaži
+                Cancel
               </button>
               <button
                 type="submit"
                 className="text-xs font-semibold px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors shadow-sm"
               >
-                Dodaj
+                Add
               </button>
             </div>
           </form>
@@ -190,7 +190,7 @@ export default function Column({
             className="w-full text-xs font-semibold text-slate-500 hover:text-slate-700 flex items-center justify-center gap-1 py-1.5 hover:bg-slate-200/50 rounded-lg transition-all border border-dashed border-slate-200 hover:border-slate-300"
           >
             <Plus size={14} />
-            Dodaj karticu
+            Add card
           </button>
         )}
       </div>

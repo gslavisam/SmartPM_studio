@@ -18,8 +18,16 @@ export interface ProjectPhase {
   streamsInvolved: string[];
 }
 
+export interface Project {
+  id: string;
+  name: string;
+  description?: string;
+  createdAt: string;
+}
+
 export interface Board {
   id: string;
+  projectId?: string;
   name: string;
   createdAt: string;
   sponsor?: string;
@@ -53,6 +61,46 @@ export interface Card {
   accountableId?: string | null;
   consultedIds?: string[];
   informedIds?: string[];
+  linkedSpecIds?: string[];
+  phaseId?: string | null;
+  stream?: string | null;
+}
+
+export interface SpecVersion {
+  version: string;
+  updatedAt: string;
+  author: string;
+  changelog: string;
+  overviewSummary?: string;
+}
+
+export interface SpecScenario {
+  id: string;
+  title: string;
+  feature: string;
+  given: string;
+  when: string;
+  then: string;
+  status: 'Passed' | 'Failed' | 'In Progress' | 'Pending';
+}
+
+export interface SpecDocument {
+  id: string;
+  projectId: string;
+  boardId?: string;
+  title: string;
+  code: string; // e.g. SPEC-01, SPEC-AUTH
+  category: 'Functional' | 'Technical' | 'Architecture' | 'API' | 'Security';
+  status: 'Nacrt' | 'U pregledu' | 'Odobreno' | 'U implementaciji' | 'Zastarelo';
+  currentVersion: string;
+  versions: SpecVersion[];
+  overview: string;
+  technicalDetails: string;
+  scenarios: SpecScenario[];
+  linkedCardIds: string[];
+  author: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface AppNotification {
@@ -86,12 +134,16 @@ export interface AIExplanation {
   difficulty: 'Easy' | 'Medium' | 'Hard';
   subtasks: { title: string; completed: boolean }[];
   tags?: string[];
+  isFallback?: boolean;
+  notice?: string;
 }
 
 export interface AIEvaluation {
   isValid: boolean;
   feedback: string;
   suggestedTags: string[];
+  isFallback?: boolean;
+  notice?: string;
 }
 
 export interface AIReport {
@@ -99,4 +151,6 @@ export interface AIReport {
   bottlenecks: string[];
   nextSteps: string[];
   summaryText: string;
+  isFallback?: boolean;
+  notice?: string;
 }

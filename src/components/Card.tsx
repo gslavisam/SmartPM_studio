@@ -1,6 +1,6 @@
 import { useState, useEffect, DragEvent } from 'react';
 import { Card as CardType, Subtask, TeamMember } from '../types.js';
-import { Calendar, CheckSquare, MessageSquare } from 'lucide-react';
+import { Calendar, CheckSquare, MessageSquare, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
 
 interface CardProps {
@@ -75,7 +75,7 @@ export default function Card({ card, columnId, onOpenDetails, members = [] }: Ca
   // Format Due Date beautifully
   const formatDueDate = (dateStr: string) => {
     const d = new Date(dateStr);
-    return d.toLocaleDateString('sr-RS', { day: 'numeric', month: 'short' });
+    return d.toLocaleDateString('en-US', { day: 'numeric', month: 'short' });
   };
 
   return (
@@ -94,7 +94,7 @@ export default function Card({ card, columnId, onOpenDetails, members = [] }: Ca
         <div className="flex gap-1.5 items-center">
           {card.difficulty && (
             <span className={`text-[10px] font-semibold border px-2 py-0.5 rounded-md ${getDifficultyColor(card.difficulty)}`}>
-              {card.difficulty === 'Easy' ? 'Lako' : card.difficulty === 'Medium' ? 'Srednje' : 'Teško'}
+              {card.difficulty === 'Easy' ? 'Easy' : card.difficulty === 'Medium' ? 'Medium' : 'Hard'}
             </span>
           )}
           {card.storyPoints !== null && (
@@ -104,35 +104,50 @@ export default function Card({ card, columnId, onOpenDetails, members = [] }: Ca
           )}
         </div>
 
-        {/* RACI Avatars */}
-        <div className="flex -space-x-1 items-center">
-          {(() => {
-            const rMember = members.find(m => m.id === card.responsibleId);
-            const aMember = members.find(m => m.id === card.accountableId);
-            const rInitials = rMember ? rMember.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() : null;
-            const aInitials = aMember ? aMember.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() : null;
-            
-            return (
-              <>
-                {rMember && (
-                  <div 
-                    title={`Odgovoran (Responsible): ${rMember.name}`}
-                    className="w-5 h-5 rounded-full bg-emerald-500 text-white text-[8px] font-bold border border-white flex items-center justify-center cursor-help select-none"
-                  >
-                    {rInitials}
-                  </div>
-                )}
-                {aMember && (
-                  <div 
-                    title={`Nosilac (Accountable): ${aMember.name}`}
-                    className="w-5 h-5 rounded-full bg-blue-500 text-white text-[8px] font-bold border border-white flex items-center justify-center cursor-help select-none"
-                  >
-                    {aInitials}
-                  </div>
-                )}
-              </>
-            );
-          })()}
+        {/* RACI Avatars & AI Assist Quick Button */}
+        <div className="flex items-center gap-1.5">
+          <div className="flex -space-x-1 items-center">
+            {(() => {
+              const rMember = members.find(m => m.id === card.responsibleId);
+              const aMember = members.find(m => m.id === card.accountableId);
+              const rInitials = rMember ? rMember.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() : null;
+              const aInitials = aMember ? aMember.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() : null;
+              
+              return (
+                <>
+                  {rMember && (
+                    <div 
+                      title={`Responsible (R): ${rMember.name}`}
+                      className="w-5 h-5 rounded-full bg-emerald-500 text-white text-[8px] font-bold border border-white flex items-center justify-center cursor-help select-none"
+                    >
+                      {rInitials}
+                    </div>
+                  )}
+                  {aMember && (
+                    <div 
+                      title={`Accountable (A): ${aMember.name}`}
+                      className="w-5 h-5 rounded-full bg-blue-500 text-white text-[8px] font-bold border border-white flex items-center justify-center cursor-help select-none"
+                    >
+                      {aInitials}
+                    </div>
+                  )}
+                </>
+              );
+            })()}
+          </div>
+
+          {/* AI Assist Quick Indicator/Button */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenDetails();
+            }}
+            title="AI Assist: Click to decompose task into subtasks using Gemini AI"
+            className="p-1 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-600 hover:text-indigo-700 transition-all opacity-80 hover:opacity-100 flex items-center gap-0.5 text-[9px] font-bold font-mono"
+          >
+            <Sparkles size={11} />
+            <span className="hidden group-hover:inline">AI Assist</span>
+          </button>
         </div>
       </div>
 
@@ -148,9 +163,19 @@ export default function Card({ card, columnId, onOpenDetails, members = [] }: Ca
         </p>
       )}
 
-      {/* Tags Section */}
-      {card.tags.length > 0 && (
+      {/* Tags & Strategic Badges Section */}
+      {(card.tags.length > 0 || card.phaseId || card.stream) && (
         <div className="flex flex-wrap gap-1.5 mb-3.5">
+          {card.phaseId && (
+            <span className="text-[9px] font-mono font-bold bg-indigo-50 border border-indigo-200/80 text-indigo-700 px-1.5 py-0.5 rounded-sm flex items-center gap-0.5">
+              <span>Faza {card.phaseId.replace('p', '')}</span>
+            </span>
+          )}
+          {card.stream && (
+            <span className="text-[9px] font-mono font-semibold bg-violet-50 border border-violet-200/80 text-violet-700 px-1.5 py-0.5 rounded-sm">
+              {card.stream}
+            </span>
+          )}
           {card.tags.slice(0, 3).map((tag) => (
             <span
               key={tag}

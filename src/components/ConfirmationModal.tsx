@@ -16,8 +16,8 @@ export default function ConfirmationModal({
   isOpen,
   title,
   message,
-  confirmText = 'Potvrdi',
-  cancelText = 'Otkaži',
+  confirmText = 'Confirm',
+  cancelText = 'Cancel',
   isDestructive = true,
   onConfirm,
   onCancel

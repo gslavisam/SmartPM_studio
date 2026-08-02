@@ -1,6 +1,6 @@
 {
   "name": "SmartPM",
-  "description": "Napredni Kanban sistem za upravljanje projektima sa pametnim AI asistentom za dekompoziciju zadataka, generisanje izveštaja i automatsko tagovanje.",
+  "description": "Advanced Kanban project management system with smart AI assistant for task decomposition, report generation, RACI matrices, and SpecDev specification management.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
