@@ -4,7 +4,14 @@ import dotenv from 'dotenv';
 import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI, Type } from '@google/genai';
 import { readDb, writeDb, DEFAULT_TEAM_MEMBERS } from './src/server/db.js';
-import { Project, Board, Column, Card, Subtask, AppNotification } from './src/types.js';
+import { Project, Board, Column, Card, Subtask, AppNotification, SpecDocument } from './src/types.js';
+import {
+  parseMeetingMinutes,
+  generateProjectPlan,
+  generateSor,
+  generateStatusReport,
+  compileProjectDocument
+} from './src/server/services/pmoAiService.js';
 
 dotenv.config();
 
@@ -1463,6 +1470,281 @@ Technical Details: ${spec.technicalDetails}`;
   } catch (error: any) {
     console.error('Spec to Cards Error:', error);
     return res.status(500).json({ error: 'Error converting specification to cards: ' + error.message });
+  }
+});
+
+// ============================================================================
+// PMO AI USE CASES API ENDPOINTS (PM_AI_UC Toolkit)
+// ============================================================================
+
+// 1. Meeting Minutes to Tasks
+app.post('/api/ai/meeting-minutes', async (req, res) => {
+  try {
+    const { transcript, teamMembers } = req.body;
+    if (!transcript || typeof transcript !== 'string') {
+      return res.status(400).json({ error: 'Transcript string is required.' });
+    }
+    const result = await parseMeetingMinutes(transcript, teamMembers || []);
+    res.json(result);
+  } catch (err: any) {
+    console.error('Meeting minutes AI Error:', err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Approve & Create Cards from Meeting Minutes
+app.post('/api/ai/meeting-minutes/approve', (req, res) => {
+  try {
+    const { tasks, boardId, columnId } = req.body;
+    if (!Array.isArray(tasks) || tasks.length === 0) {
+      return res.status(400).json({ error: 'Tasks array is required.' });
+    }
+    const db = readDb();
+    let targetColId = columnId;
+
+    if (!targetColId && boardId) {
+      const cols = db.columns.filter(c => c.boardId === boardId);
+      const backlogCol = cols.find(c => c.name.toLowerCase().includes('backlog')) || cols.find(c => c.name.toLowerCase().includes('to do')) || cols[0];
+      targetColId = backlogCol?.id;
+    }
+
+    if (!targetColId) {
+      const defaultCol = db.columns[0];
+      targetColId = defaultCol?.id;
+    }
+
+    const createdCards: Card[] = [];
+    tasks.forEach((item: any, idx: number) => {
+      const cardId = generateId('card_mmo');
+      const newCard: Card = {
+        id: cardId,
+        columnId: targetColId,
+        title: item.title || 'Untitled Action Item',
+        description: item.description || '',
+        storyPoints: typeof item.storyPoints === 'number' ? item.storyPoints : 3,
+        difficulty: item.priority === 'High' ? 'Hard' : item.priority === 'Low' ? 'Easy' : 'Medium',
+        tags: ['PMO-AI', 'Meeting-Action'],
+        dueDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        position: idx,
+        createdAt: new Date().toISOString()
+      };
+
+      // Assign member if matched
+      if (item.assigneeName) {
+        const matchedMember = DEFAULT_TEAM_MEMBERS.find(m => m.name.toLowerCase().includes(item.assigneeName.toLowerCase()));
+        if (matchedMember) {
+          newCard.responsibleId = matchedMember.id;
+        }
+      }
+
+      db.cards.push(newCard);
+      createdCards.push(newCard);
+
+      if (Array.isArray(item.subtasks)) {
+        item.subtasks.forEach((stTitle: string, sIdx: number) => {
+          db.subtasks.push({
+            id: generateId('sub_mmo'),
+            cardId,
+            title: stTitle,
+            isCompleted: false,
+            createdAt: new Date().toISOString()
+          });
+        });
+      }
+    });
+
+    writeDb(db);
+    logNotification(`Imported ${createdCards.length} action items from meeting minutes into Kanban board`, 'create', boardId);
+    res.json({ success: true, count: createdCards.length, cards: createdCards });
+  } catch (err: any) {
+    console.error('Approve Meeting Minutes Error:', err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// 2. Project Plan & WBS Generator
+app.post('/api/ai/generate-plan', async (req, res) => {
+  try {
+    const { scope, projectType } = req.body;
+    if (!scope || typeof scope !== 'string') {
+      return res.status(400).json({ error: 'Project scope is required.' });
+    }
+    const result = await generateProjectPlan(scope, projectType || 'Software Engineering');
+    res.json(result);
+  } catch (err: any) {
+    console.error('Generate Plan AI Error:', err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Import Plan into Board as Tasks and Phases
+app.post('/api/ai/generate-plan/import', (req, res) => {
+  try {
+    const { plan, boardId } = req.body;
+    if (!plan || !Array.isArray(plan.phases)) {
+      return res.status(400).json({ error: 'Valid plan with phases is required.' });
+    }
+    const db = readDb();
+    const board = db.boards.find(b => b.id === boardId) || db.boards[0];
+    const cols = db.columns.filter(c => c.boardId === board?.id);
+    const firstColId = cols[0]?.id || db.columns[0]?.id;
+
+    let totalCardsCreated = 0;
+    plan.phases.forEach((phase: any, pIdx: number) => {
+      if (Array.isArray(phase.tasks)) {
+        phase.tasks.forEach((t: any, tIdx: number) => {
+          const cardId = generateId('card_wbs');
+          const newCard: Card = {
+            id: cardId,
+            columnId: firstColId,
+            title: `[${phase.phaseName.slice(0, 15)}] ${t.title}`,
+            description: `${t.description}\n\nStream: ${phase.stream}\nPhase: ${phase.phaseName}`,
+            storyPoints: t.storyPoints || 3,
+            difficulty: t.priority === 'High' ? 'Hard' : 'Medium',
+            tags: ['WBS-Plan', phase.stream || 'PMO'],
+            dueDate: new Date(Date.now() + (pIdx + 1) * 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            position: tIdx,
+            createdAt: new Date().toISOString()
+          };
+          db.cards.push(newCard);
+          totalCardsCreated++;
+        });
+      }
+    });
+
+    writeDb(db);
+    logNotification(`Imported WBS Plan "${plan.projectName}" (${totalCardsCreated} cards created)`, 'create', board?.id);
+    res.json({ success: true, count: totalCardsCreated });
+  } catch (err: any) {
+    console.error('Import Plan Error:', err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// 3. SOR Creation
+app.post('/api/ai/generate-sor', async (req, res) => {
+  try {
+    const { promptInput, domain } = req.body;
+    if (!promptInput || typeof promptInput !== 'string') {
+      return res.status(400).json({ error: 'Prompt input is required.' });
+    }
+    const result = await generateSor(promptInput, domain || 'Software Engineering');
+    res.json(result);
+  } catch (err: any) {
+    console.error('Generate SOR AI Error:', err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Import SOR into SpecDev Specifications
+app.post('/api/ai/generate-sor/import-spec', (req, res) => {
+  try {
+    const { sor, projectId, boardId } = req.body;
+    if (!sor || !sor.documentTitle) {
+      return res.status(400).json({ error: 'Valid SOR object is required.' });
+    }
+    const db = readDb();
+    const newSpecId = generateId('spec_sor');
+
+    const scenarios = (sor.requirements || []).map((req: any, idx: number) => ({
+      id: `sc_sor_${idx}`,
+      title: req.title,
+      feature: req.type || 'Functional',
+      given: `Given the project requirement ${req.id} is specified`,
+      when: `When the team implements and verifies "${req.title}"`,
+      then: `Then ${req.acceptanceCriteria?.[0] || 'the requirement is fulfilled according to acceptance criteria.'}`,
+      status: 'Pending' as const
+    }));
+
+    const newSpec: SpecDocument = {
+      id: newSpecId,
+      projectId: projectId || db.projects[0]?.id || 'p_default',
+      boardId,
+      title: sor.documentTitle,
+      code: sor.suggestedSpecCode || `SPEC-SOR-${Date.now().toString().slice(-4)}`,
+      category: 'Functional',
+      status: 'Nacrt',
+      currentVersion: sor.version || 'v1.0.0',
+      versions: [
+        {
+          version: sor.version || 'v1.0.0',
+          updatedAt: new Date().toISOString(),
+          author: 'SmartPM PMO AI',
+          changelog: 'Initial SOR requirement compilation'
+        }
+      ],
+      overview: `${sor.businessContext}\n\nScope Overview: ${sor.scopeOverview}`,
+      technicalDetails: (sor.requirements || [])
+        .map((r: any) => `[${r.id}] ${r.title} (${r.type} - ${r.priority})\nDescription: ${r.description}`)
+        .join('\n\n'),
+      scenarios,
+      linkedCardIds: [],
+      author: 'SmartPM PMO AI',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+
+    db.specs = db.specs || [];
+    db.specs.push(newSpec);
+    writeDb(db);
+    logNotification(`Created SpecDev Specification "${newSpec.code}: ${newSpec.title}" from SOR AI Generator`, 'create', boardId);
+
+    res.json({ success: true, spec: newSpec });
+  } catch (err: any) {
+    console.error('Import SOR Spec Error:', err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// 4. Status Reporting Optimization
+app.post('/api/ai/status-report', async (req, res) => {
+  try {
+    const { boardId } = req.body;
+    const db = readDb();
+    const board = db.boards.find(b => b.id === boardId) || db.boards[0];
+    const columns = db.columns.filter(c => c.boardId === board?.id);
+    const cards = db.cards.filter(card => columns.some(col => col.id === card.columnId));
+    const specs = (db.specs || []).filter(s => s.boardId === board?.id || s.projectId === board?.projectId);
+
+    const result = await generateStatusReport({
+      name: board?.name || 'SmartPM Board',
+      cards,
+      columns,
+      specs
+    });
+
+    res.json(result);
+  } catch (err: any) {
+    console.error('Status Report AI Error:', err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// 5. Project Document Compiler
+app.post('/api/ai/compile-doc', async (req, res) => {
+  try {
+    const { boardId, notes } = req.body;
+    const db = readDb();
+    const board = db.boards.find(b => b.id === boardId) || db.boards[0];
+    const columns = db.columns.filter(c => c.boardId === board?.id);
+    const cards = db.cards.filter(card => columns.some(col => col.id === card.columnId));
+    const specs = (db.specs || []).filter(s => s.boardId === board?.id || s.projectId === board?.projectId);
+
+    const result = await compileProjectDocument(
+      {
+        name: board?.name || 'SmartPM Project',
+        cards,
+        columns,
+        specs,
+        phases: board?.phases || []
+      },
+      notes || ''
+    );
+
+    res.json(result);
+  } catch (err: any) {
+    console.error('Compile Doc AI Error:', err);
+    res.status(500).json({ error: err.message });
   }
 });
 

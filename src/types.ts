@@ -128,6 +128,95 @@ export interface Comment {
   createdAt: string;
 }
 
+// PMO AI UC Types
+export interface PmoExtractedTask {
+  id?: string;
+  title: string;
+  description: string;
+  priority: 'High' | 'Medium' | 'Low';
+  assigneeName?: string;
+  storyPoints: number;
+  suggestedColumn: string; // 'Backlog' | 'To Do' | 'In Progress' | 'Done'
+  subtasks: string[];
+}
+
+export interface PmoMeetingMinutesResult {
+  summary: string;
+  decisions: string[];
+  keyTopics: string[];
+  actionItems: PmoExtractedTask[];
+  isFallback?: boolean;
+}
+
+export interface PmoPlanPhase {
+  phaseName: string;
+  durationWeeks: number;
+  stream: string;
+  deliverables: string[];
+  tasks: {
+    title: string;
+    description: string;
+    storyPoints: number;
+    priority: 'High' | 'Medium' | 'Low';
+  }[];
+}
+
+export interface PmoProjectPlanResult {
+  projectName: string;
+  execSummary: string;
+  totalEstimatedWeeks: number;
+  phases: PmoPlanPhase[];
+  isFallback?: boolean;
+}
+
+export interface PmoRequirementItem {
+  id: string; // e.g. FR-01, NFR-01
+  title: string;
+  description: string;
+  type: 'Functional' | 'Non-Functional' | 'Constraint' | 'Security';
+  priority: 'Must Have' | 'Should Have' | 'Could Have' | 'Nice to Have';
+  acceptanceCriteria: string[];
+}
+
+export interface PmoSorResult {
+  documentTitle: string;
+  version: string;
+  businessContext: string;
+  scopeOverview: string;
+  requirements: PmoRequirementItem[];
+  suggestedSpecCode: string;
+  isFallback?: boolean;
+}
+
+export interface PmoStatusReportResult {
+  reportDate: string;
+  executiveSummary: string;
+  healthStatus: 'On Track' | 'At Risk' | 'Delayed' | 'Critical';
+  velocityMetrics: {
+    totalCards: number;
+    completedCards: number;
+    completionPercentage: number;
+    totalPoints: number;
+    completedPoints: number;
+  };
+  keyAchievements: string[];
+  activeRisksAndBlockers: {
+    risk: string;
+    impact: 'High' | 'Medium' | 'Low';
+    mitigation: string;
+  }[];
+  nextSprintOutlook: string[];
+  isFallback?: boolean;
+}
+
+export interface PmoCompiledDocResult {
+  documentTitle: string;
+  compiledAt: string;
+  markdownContent: string;
+  sectionsCount: number;
+  isFallback?: boolean;
+}
+
 // Responses from Gemini API
 export interface AIExplanation {
   story_points: number;

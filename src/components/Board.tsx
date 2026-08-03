@@ -9,6 +9,7 @@ import SmartPMCopilot from './SmartPMCopilot.tsx';
 import SpecDevModal from './SpecDevModal.tsx';
 import { HelpModal } from './HelpModal.tsx';
 import { ProgramOverview } from './ProgramOverview.tsx';
+import { PmoAiToolkitModal } from './PmoAiToolkitModal.tsx';
 import { Sparkles, Plus, Layers, AlertCircle, RefreshCw, FolderPlus, Trash2, X, LayoutGrid, Trello, TrendingUp, Users, CheckCircle2, Calendar, Clock, Activity, Briefcase, Database, Milestone, ArrowRight, Sliders, Check, Sun, Moon, Bell, Bot, FileCode2, ChevronDown, MoreVertical, Wrench, ChevronLeft, ChevronRight, PanelRightClose, PanelRightOpen, BarChart3, PieChart, UserCheck, Webhook, GitPullRequest, Zap, Code2, CheckSquare, HelpCircle, Building2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -30,6 +31,7 @@ export default function Board() {
   // Dark/Light Mode Theme State
   const [isCopilotOpen, setIsCopilotOpen] = useState(false);
   const [isSpecDevOpen, setIsSpecDevOpen] = useState(false);
+  const [isPmoAiOpen, setIsPmoAiOpen] = useState(false);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
   const [isQuickAddMenuOpen, setIsQuickAddMenuOpen] = useState(false);
   const [isToolsMenuOpen, setIsToolsMenuOpen] = useState(false);
@@ -1121,6 +1123,19 @@ export default function Board() {
 
         {/* MIDDLE GROUP: AI & SpecDev Suite */}
         <div className="flex items-center gap-1.5 bg-slate-900 dark:bg-slate-950 p-1 rounded-2xl border border-indigo-900/60 shadow-inner shrink-0">
+          {/* PMO AI Use Cases Button */}
+          <button
+            onClick={() => setIsPmoAiOpen(true)}
+            className="bg-gradient-to-r from-indigo-700 to-indigo-900 hover:from-indigo-600 hover:to-indigo-800 text-white text-xs font-extrabold py-1.5 px-3 rounded-xl flex items-center gap-1.5 transition-all cursor-pointer shadow-md border border-indigo-400/40"
+            title="Otvori PMO AI Use Cases Studio (Meeting Minutes, WBS, SOR, Status Report, Master Compiler)"
+          >
+            <Sparkles size={14} className="text-amber-300 animate-pulse" />
+            <span className="hidden sm:inline font-display">PM_AI_UC</span>
+            <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-amber-400/20 text-amber-200 border border-amber-300/30 uppercase font-black">
+              AI
+            </span>
+          </button>
+
           {/* SpecDev Center Button */}
           <button
             onClick={() => setIsSpecDevOpen(true)}
@@ -1225,6 +1240,17 @@ export default function Board() {
                         <span>Import Tasks to Backlog</span>
                       </button>
                     )}
+
+                    <button
+                      onClick={() => {
+                        setIsPmoAiOpen(true);
+                        setIsToolsMenuOpen(false);
+                      }}
+                      className="w-full text-left px-3 py-2 text-indigo-700 dark:text-indigo-300 font-extrabold hover:bg-indigo-50 dark:hover:bg-slate-700/80 flex items-center gap-2 cursor-pointer border-t border-slate-100 dark:border-slate-700/50"
+                    >
+                      <Sparkles size={13} className="text-amber-500" />
+                      <span>PM_AI_UC Studio</span>
+                    </button>
 
                     <button
                       onClick={() => {
@@ -3994,6 +4020,15 @@ export default function Board() {
         columnNames={columns.map(c => c.name)}
         externalOpenState={isCopilotOpen}
         onCloseExternal={() => setIsCopilotOpen(false)}
+      />
+
+      {/* PMO AI Use Cases Studio Modal */}
+      <PmoAiToolkitModal
+        isOpen={isPmoAiOpen}
+        onClose={() => setIsPmoAiOpen(false)}
+        activeBoard={activeBoard || null}
+        teamMembers={currentStrategicData.members || []}
+        onRefreshBoard={() => selectedBoardId && fetchBoardDetails(selectedBoardId, false)}
       />
     </div>
   );
