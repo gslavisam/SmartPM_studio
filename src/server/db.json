@@ -21,31 +21,53 @@
   ],
   "boards": [
     {
-      "id": "b1",
-      "projectId": "p3",
-      "name": "Personal 🏠",
-      "createdAt": "2026-07-31T10:00:00.000Z",
-      "members": [
-        { "id": "m1", "name": "Slaviša G.", "role": "Project Manager", "initials": "SG", "color": "bg-indigo-600" },
-        { "id": "m2", "name": "Milica K.", "role": "Backend Developer", "initials": "MK", "color": "bg-emerald-500" },
-        { "id": "m3", "name": "Ana S.", "role": "UI/UX Designer", "initials": "AS", "color": "bg-amber-500" },
-        { "id": "m4", "name": "Marko P.", "role": "Tech Lead / Architect", "initials": "MP", "color": "bg-blue-600" },
-        { "id": "m5", "name": "Jelena N.", "role": "QA Engineer", "initials": "JN", "color": "bg-rose-500" },
-        { "id": "m6", "name": "Nikola I.", "role": "DevOps Engineer", "initials": "NI", "color": "bg-purple-600" }
-      ]
-    },
-    {
       "id": "b2",
       "projectId": "p2",
       "name": "Work 💼",
       "createdAt": "2026-07-31T10:00:00.000Z",
       "members": [
-        { "id": "m1", "name": "Slaviša G.", "role": "Project Manager", "initials": "SG", "color": "bg-indigo-600" },
-        { "id": "m2", "name": "Milica K.", "role": "Backend Developer", "initials": "MK", "color": "bg-emerald-500" },
-        { "id": "m3", "name": "Ana S.", "role": "UI/UX Designer", "initials": "AS", "color": "bg-amber-500" },
-        { "id": "m4", "name": "Marko P.", "role": "Tech Lead / Architect", "initials": "MP", "color": "bg-blue-600" },
-        { "id": "m5", "name": "Jelena N.", "role": "QA Engineer", "initials": "JN", "color": "bg-rose-500" },
-        { "id": "m6", "name": "Nikola I.", "role": "DevOps Engineer", "initials": "NI", "color": "bg-purple-600" }
+        {
+          "id": "m1",
+          "name": "Slaviša G.",
+          "role": "Project Manager",
+          "initials": "SG",
+          "color": "bg-indigo-600"
+        },
+        {
+          "id": "m2",
+          "name": "Milica K.",
+          "role": "Backend Developer",
+          "initials": "MK",
+          "color": "bg-emerald-500"
+        },
+        {
+          "id": "m3",
+          "name": "Ana S.",
+          "role": "UI/UX Designer",
+          "initials": "AS",
+          "color": "bg-amber-500"
+        },
+        {
+          "id": "m4",
+          "name": "Marko P.",
+          "role": "Tech Lead / Architect",
+          "initials": "MP",
+          "color": "bg-blue-600"
+        },
+        {
+          "id": "m5",
+          "name": "Jelena N.",
+          "role": "QA Engineer",
+          "initials": "JN",
+          "color": "bg-rose-500"
+        },
+        {
+          "id": "m6",
+          "name": "Nikola I.",
+          "role": "DevOps Engineer",
+          "initials": "NI",
+          "color": "bg-purple-600"
+        }
       ]
     },
     {
@@ -54,12 +76,48 @@
       "name": "📋 Sprint & Tasks",
       "createdAt": "2026-07-31T10:00:00.000Z",
       "members": [
-        { "id": "m1", "name": "Slaviša G.", "role": "Project Manager", "initials": "SG", "color": "bg-indigo-600" },
-        { "id": "m2", "name": "Milica K.", "role": "Backend Developer", "initials": "MK", "color": "bg-emerald-500" },
-        { "id": "m3", "name": "Ana S.", "role": "UI/UX Designer", "initials": "AS", "color": "bg-amber-500" },
-        { "id": "m4", "name": "Marko P.", "role": "Tech Lead / Architect", "initials": "MP", "color": "bg-blue-600" },
-        { "id": "m5", "name": "Jelena N.", "role": "QA Engineer", "initials": "JN", "color": "bg-rose-500" },
-        { "id": "m6", "name": "Nikola I.", "role": "DevOps Engineer", "initials": "NI", "color": "bg-purple-600" }
+        {
+          "id": "m1",
+          "name": "Slaviša G.",
+          "role": "Project Manager",
+          "initials": "SG",
+          "color": "bg-indigo-600"
+        },
+        {
+          "id": "m2",
+          "name": "Milica K.",
+          "role": "Backend Developer",
+          "initials": "MK",
+          "color": "bg-emerald-500"
+        },
+        {
+          "id": "m3",
+          "name": "Ana S.",
+          "role": "UI/UX Designer",
+          "initials": "AS",
+          "color": "bg-amber-500"
+        },
+        {
+          "id": "m4",
+          "name": "Marko P.",
+          "role": "Tech Lead / Architect",
+          "initials": "MP",
+          "color": "bg-blue-600"
+        },
+        {
+          "id": "m5",
+          "name": "Jelena N.",
+          "role": "QA Engineer",
+          "initials": "JN",
+          "color": "bg-rose-500"
+        },
+        {
+          "id": "m6",
+          "name": "Nikola I.",
+          "role": "DevOps Engineer",
+          "initials": "NI",
+          "color": "bg-purple-600"
+        }
       ]
     },
     {
@@ -68,12 +126,48 @@
       "name": "💡 Backlog & Ideas",
       "createdAt": "2026-07-31T10:00:00.000Z",
       "members": [
-        { "id": "m1", "name": "Slaviša G.", "role": "Project Manager", "initials": "SG", "color": "bg-indigo-600" },
-        { "id": "m2", "name": "Milica K.", "role": "Backend Developer", "initials": "MK", "color": "bg-emerald-500" },
-        { "id": "m3", "name": "Ana S.", "role": "UI/UX Designer", "initials": "AS", "color": "bg-amber-500" },
-        { "id": "m4", "name": "Marko P.", "role": "Tech Lead / Architect", "initials": "MP", "color": "bg-blue-600" },
-        { "id": "m5", "name": "Jelena N.", "role": "QA Engineer", "initials": "JN", "color": "bg-rose-500" },
-        { "id": "m6", "name": "Nikola I.", "role": "DevOps Engineer", "initials": "NI", "color": "bg-purple-600" }
+        {
+          "id": "m1",
+          "name": "Slaviša G.",
+          "role": "Project Manager",
+          "initials": "SG",
+          "color": "bg-indigo-600"
+        },
+        {
+          "id": "m2",
+          "name": "Milica K.",
+          "role": "Backend Developer",
+          "initials": "MK",
+          "color": "bg-emerald-500"
+        },
+        {
+          "id": "m3",
+          "name": "Ana S.",
+          "role": "UI/UX Designer",
+          "initials": "AS",
+          "color": "bg-amber-500"
+        },
+        {
+          "id": "m4",
+          "name": "Marko P.",
+          "role": "Tech Lead / Architect",
+          "initials": "MP",
+          "color": "bg-blue-600"
+        },
+        {
+          "id": "m5",
+          "name": "Jelena N.",
+          "role": "QA Engineer",
+          "initials": "JN",
+          "color": "bg-rose-500"
+        },
+        {
+          "id": "m6",
+          "name": "Nikola I.",
+          "role": "DevOps Engineer",
+          "initials": "NI",
+          "color": "bg-purple-600"
+        }
       ]
     },
     {
@@ -82,12 +176,48 @@
       "name": "🐛 Bug Tracking",
       "createdAt": "2026-07-31T10:00:00.000Z",
       "members": [
-        { "id": "m1", "name": "Slaviša G.", "role": "Project Manager", "initials": "SG", "color": "bg-indigo-600" },
-        { "id": "m2", "name": "Milica K.", "role": "Backend Developer", "initials": "MK", "color": "bg-emerald-500" },
-        { "id": "m3", "name": "Ana S.", "role": "UI/UX Designer", "initials": "AS", "color": "bg-amber-500" },
-        { "id": "m4", "name": "Marko P.", "role": "Tech Lead / Architect", "initials": "MP", "color": "bg-blue-600" },
-        { "id": "m5", "name": "Jelena N.", "role": "QA Engineer", "initials": "JN", "color": "bg-rose-500" },
-        { "id": "m6", "name": "Nikola I.", "role": "DevOps Engineer", "initials": "NI", "color": "bg-purple-600" }
+        {
+          "id": "m1",
+          "name": "Slaviša G.",
+          "role": "Project Manager",
+          "initials": "SG",
+          "color": "bg-indigo-600"
+        },
+        {
+          "id": "m2",
+          "name": "Milica K.",
+          "role": "Backend Developer",
+          "initials": "MK",
+          "color": "bg-emerald-500"
+        },
+        {
+          "id": "m3",
+          "name": "Ana S.",
+          "role": "UI/UX Designer",
+          "initials": "AS",
+          "color": "bg-amber-500"
+        },
+        {
+          "id": "m4",
+          "name": "Marko P.",
+          "role": "Tech Lead / Architect",
+          "initials": "MP",
+          "color": "bg-blue-600"
+        },
+        {
+          "id": "m5",
+          "name": "Jelena N.",
+          "role": "QA Engineer",
+          "initials": "JN",
+          "color": "bg-rose-500"
+        },
+        {
+          "id": "m6",
+          "name": "Nikola I.",
+          "role": "DevOps Engineer",
+          "initials": "NI",
+          "color": "bg-purple-600"
+        }
       ]
     },
     {
@@ -96,163 +226,3242 @@
       "name": "👥 RACI & Organization",
       "createdAt": "2026-07-31T10:00:00.000Z",
       "members": [
-        { "id": "m1", "name": "Slaviša G.", "role": "Project Manager", "initials": "SG", "color": "bg-indigo-600" },
-        { "id": "m2", "name": "Milica K.", "role": "Backend Developer", "initials": "MK", "color": "bg-emerald-500" },
-        { "id": "m3", "name": "Ana S.", "role": "UI/UX Designer", "initials": "AS", "color": "bg-amber-500" },
-        { "id": "m4", "name": "Marko P.", "role": "Tech Lead / Architect", "initials": "MP", "color": "bg-blue-600" },
-        { "id": "m5", "name": "Jelena N.", "role": "QA Engineer", "initials": "JN", "color": "bg-rose-500" },
-        { "id": "m6", "name": "Nikola I.", "role": "DevOps Engineer", "initials": "NI", "color": "bg-purple-600" }
+        {
+          "id": "m1",
+          "name": "Slaviša G.",
+          "role": "Project Manager",
+          "initials": "SG",
+          "color": "bg-indigo-600"
+        },
+        {
+          "id": "m2",
+          "name": "Milica K.",
+          "role": "Backend Developer",
+          "initials": "MK",
+          "color": "bg-emerald-500"
+        },
+        {
+          "id": "m3",
+          "name": "Ana S.",
+          "role": "UI/UX Designer",
+          "initials": "AS",
+          "color": "bg-amber-500"
+        },
+        {
+          "id": "m4",
+          "name": "Marko P.",
+          "role": "Tech Lead / Architect",
+          "initials": "MP",
+          "color": "bg-blue-600"
+        },
+        {
+          "id": "m5",
+          "name": "Jelena N.",
+          "role": "QA Engineer",
+          "initials": "JN",
+          "color": "bg-rose-500"
+        },
+        {
+          "id": "m6",
+          "name": "Nikola I.",
+          "role": "DevOps Engineer",
+          "initials": "NI",
+          "color": "bg-purple-600"
+        }
+      ]
+    },
+    {
+      "id": "b_startup_roadmap",
+      "projectId": "p3",
+      "name": "🎯 Startup Master Roadmap",
+      "createdAt": "2026-08-27T19:17:27.718Z",
+      "members": [
+        {
+          "id": "m1",
+          "name": "Slaviša G.",
+          "role": "Founder / Lead",
+          "initials": "SG",
+          "color": "bg-indigo-600"
+        },
+        {
+          "id": "m2",
+          "name": "Legal / Advisor",
+          "role": "Legal Counsel",
+          "initials": "LA",
+          "color": "bg-emerald-500"
+        },
+        {
+          "id": "m3",
+          "name": "Engineering",
+          "role": "Tech Lead",
+          "initials": "EN",
+          "color": "bg-blue-600"
+        },
+        {
+          "id": "m4",
+          "name": "Business",
+          "role": "Growth / GTM",
+          "initials": "BI",
+          "color": "bg-amber-500"
+        }
       ]
     }
   ],
   "columns": [
-    { "id": "col1", "boardId": "b3", "name": "Backlog", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "col2", "boardId": "b3", "name": "To Do", "position": 1, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "col3", "boardId": "b3", "name": "In Progress", "position": 2, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "col4", "boardId": "b3", "name": "Done", "position": 3, "createdAt": "2026-07-31T10:00:00.000Z" },
-
-    { "id": "col_b1", "boardId": "b4", "name": "💡 Raw Ideas", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "col_b2", "boardId": "b4", "name": "🔍 Analysis & Triage", "position": 1, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "col_b3", "boardId": "b4", "name": "📌 Approved Requirements", "position": 2, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "col_b4", "boardId": "b4", "name": "🚀 Ready for Sprint", "position": 3, "createdAt": "2026-07-31T10:00:00.000Z" },
-
-    { "id": "col_g1", "boardId": "b5", "name": "🚨 Reported Bugs", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "col_g2", "boardId": "b5", "name": "🔬 Diagnostics", "position": 1, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "col_g3", "boardId": "b5", "name": "🛠️ In Progress (Fix)", "position": 2, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "col_g4", "boardId": "b5", "name": "✅ QA Verification", "position": 3, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "col_g5", "boardId": "b5", "name": "🎉 Resolved", "position": 4, "createdAt": "2026-07-31T10:00:00.000Z" },
-
-    { "id": "col_r1", "boardId": "b6", "name": "👤 R - Responsible (Executors)", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "col_r2", "boardId": "b6", "name": "👑 A - Accountable (Owners)", "position": 1, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "col_r3", "boardId": "b6", "name": "💬 C - Consulted", "position": 2, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "col_r4", "boardId": "b6", "name": "📢 I - Informed", "position": 3, "createdAt": "2026-07-31T10:00:00.000Z" },
-
-    { "id": "col5", "boardId": "b2", "name": "To Do", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "col6", "boardId": "b2", "name": "In Progress", "position": 1, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "col7", "boardId": "b2", "name": "Done", "position": 2, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "col8", "boardId": "b1", "name": "To Do", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "col9", "boardId": "b1", "name": "Done", "position": 1, "createdAt": "2026-07-31T10:00:00.000Z" }
+    {
+      "id": "col1",
+      "boardId": "b3",
+      "name": "Backlog",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col2",
+      "boardId": "b3",
+      "name": "To Do",
+      "position": 1,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col3",
+      "boardId": "b3",
+      "name": "In Progress",
+      "position": 2,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col4",
+      "boardId": "b3",
+      "name": "Done",
+      "position": 3,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col_b1",
+      "boardId": "b4",
+      "name": "💡 Raw Ideas",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col_b2",
+      "boardId": "b4",
+      "name": "🔍 Analysis & Triage",
+      "position": 1,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col_b3",
+      "boardId": "b4",
+      "name": "📌 Approved Requirements",
+      "position": 2,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col_b4",
+      "boardId": "b4",
+      "name": "🚀 Ready for Sprint",
+      "position": 3,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col_g1",
+      "boardId": "b5",
+      "name": "🚨 Reported Bugs",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col_g2",
+      "boardId": "b5",
+      "name": "🔬 Diagnostics",
+      "position": 1,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col_g3",
+      "boardId": "b5",
+      "name": "🛠️ In Progress (Fix)",
+      "position": 2,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col_g4",
+      "boardId": "b5",
+      "name": "✅ QA Verification",
+      "position": 3,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col_g5",
+      "boardId": "b5",
+      "name": "🎉 Resolved",
+      "position": 4,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col_r1",
+      "boardId": "b6",
+      "name": "👤 R - Responsible (Executors)",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col_r2",
+      "boardId": "b6",
+      "name": "👑 A - Accountable (Owners)",
+      "position": 1,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col_r3",
+      "boardId": "b6",
+      "name": "💬 C - Consulted",
+      "position": 2,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col_r4",
+      "boardId": "b6",
+      "name": "📢 I - Informed",
+      "position": 3,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col5",
+      "boardId": "b2",
+      "name": "To Do",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col6",
+      "boardId": "b2",
+      "name": "In Progress",
+      "position": 1,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col7",
+      "boardId": "b2",
+      "name": "Done",
+      "position": 2,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "col_btd67j8g2",
+      "boardId": "b_5xlhcsp2n",
+      "name": "💡 Raw Ideas",
+      "position": 0,
+      "createdAt": "2026-08-27T18:48:19.215Z"
+    },
+    {
+      "id": "col_mwkggtpe9",
+      "boardId": "b_5xlhcsp2n",
+      "name": "🔍 Analysis & Triage",
+      "position": 1,
+      "createdAt": "2026-08-27T18:48:19.215Z"
+    },
+    {
+      "id": "col_b1l7pm9md",
+      "boardId": "b_5xlhcsp2n",
+      "name": "📌 Approved Requirements",
+      "position": 2,
+      "createdAt": "2026-08-27T18:48:19.215Z"
+    },
+    {
+      "id": "col_fyngiac28",
+      "boardId": "b_5xlhcsp2n",
+      "name": "🚀 Ready for Sprint",
+      "position": 3,
+      "createdAt": "2026-08-27T18:48:19.215Z"
+    },
+    {
+      "id": "col_p_todo",
+      "boardId": "b_personal_tasks",
+      "name": "📋 To Do",
+      "order": 0
+    },
+    {
+      "id": "col_p_in_prog",
+      "boardId": "b_personal_tasks",
+      "name": "⚡ In Progress",
+      "order": 1
+    },
+    {
+      "id": "col_p_done",
+      "boardId": "b_personal_tasks",
+      "name": "✅ Done",
+      "order": 2
+    },
+    {
+      "id": "col_s_backlog",
+      "boardId": "b_startup_roadmap",
+      "name": "📋 Backlog (S00–S17)",
+      "position": 0,
+      "createdAt": "2026-08-27T19:17:27.718Z"
+    },
+    {
+      "id": "col_s_todo",
+      "boardId": "b_startup_roadmap",
+      "name": "📌 To Do",
+      "position": 1,
+      "createdAt": "2026-08-27T19:17:27.718Z"
+    },
+    {
+      "id": "col_s_inprog",
+      "boardId": "b_startup_roadmap",
+      "name": "⚡ In Progress",
+      "position": 2,
+      "createdAt": "2026-08-27T19:17:27.718Z"
+    },
+    {
+      "id": "col_s_done",
+      "boardId": "b_startup_roadmap",
+      "name": "✅ Done",
+      "position": 3,
+      "createdAt": "2026-08-27T19:17:27.718Z"
+    },
+    {
+      "id": "col_p_blocked",
+      "boardId": "b1",
+      "name": "🚫 Blocked",
+      "position": 0,
+      "createdAt": "2026-08-27T19:18:49.665Z"
+    },
+    {
+      "id": "col8",
+      "boardId": "b1",
+      "name": "📋 Backlog & To Do",
+      "position": 1,
+      "createdAt": "2026-08-27T19:18:49.665Z"
+    },
+    {
+      "id": "col_p_inprog",
+      "boardId": "b1",
+      "name": "⚡ In Progress",
+      "position": 2,
+      "createdAt": "2026-08-27T19:18:49.665Z"
+    },
+    {
+      "id": "col9",
+      "boardId": "b1",
+      "name": "✅ Done",
+      "position": 3,
+      "createdAt": "2026-08-27T19:18:49.665Z"
+    }
   ],
   "cards": [
     {
-      "id": "card1", "columnId": "col1", "title": "Design database schema",
+      "id": "card1",
+      "columnId": "col1",
+      "title": "Design database schema",
       "description": "Define SQL schemas for boards, columns, cards, and subtasks tables with foreign keys and indexes.",
-      "storyPoints": 2, "difficulty": "Easy", "tags": ["Database", "Design"], "dueDate": "2026-08-01", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z"
+      "storyPoints": 2,
+      "difficulty": "Easy",
+      "tags": [
+        "Database",
+        "Design"
+      ],
+      "dueDate": "2026-08-01",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z"
     },
     {
-      "id": "card2", "columnId": "col1", "title": "Implement Google OAuth login",
+      "id": "card2",
+      "columnId": "col1",
+      "title": "Implement Google OAuth login",
       "description": "Configure Google Cloud Console, obtain Client ID, and setup Google authentication.",
-      "storyPoints": null, "difficulty": null, "tags": ["Auth", "Security"], "dueDate": "2026-08-10", "position": 1, "createdAt": "2026-07-31T10:00:00.000Z"
+      "storyPoints": null,
+      "difficulty": null,
+      "tags": [
+        "Auth",
+        "Security"
+      ],
+      "dueDate": "2026-08-10",
+      "position": 1,
+      "createdAt": "2026-07-31T10:00:00.000Z"
     },
     {
-      "id": "card3", "columnId": "col2", "title": "Build router system for Express API",
+      "id": "card3",
+      "columnId": "col2",
+      "title": "Build router system for Express API",
       "description": "Set up all Express routes for managing boards, columns, cards, and subtasks.",
-      "storyPoints": 3, "difficulty": "Medium", "tags": ["Backend", "Express"], "dueDate": "2026-07-25", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z"
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "Backend",
+        "Express"
+      ],
+      "dueDate": "2026-07-25",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z",
+      "priority": "P1"
     },
     {
-      "id": "card4", "columnId": "col3", "title": "Develop Kanban interface with Drag & Drop",
+      "id": "card4",
+      "columnId": "col3",
+      "title": "Develop Kanban interface with Drag & Drop",
       "description": "Create frontend components (Board, Column, Card) supporting card drag-and-drop reordering.",
-      "storyPoints": 5, "difficulty": "Hard", "tags": ["Frontend", "UI", "Drag-and-Drop"], "dueDate": "2026-07-22", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z"
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "Frontend",
+        "UI",
+        "Drag-and-Drop"
+      ],
+      "dueDate": "2026-07-22",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z",
+      "priority": "P0"
     },
     {
-      "id": "card5", "columnId": "col4", "title": "Project configuration and Vite setup",
+      "id": "card5",
+      "columnId": "col4",
+      "title": "Project configuration and Vite setup",
       "description": "Initialize Vite app, configure TypeScript, and install Tailwind CSS.",
-      "storyPoints": 1, "difficulty": "Easy", "tags": ["DevOps", "Vite"], "dueDate": "2026-07-18", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z"
+      "storyPoints": 1,
+      "difficulty": "Easy",
+      "tags": [
+        "DevOps",
+        "Vite"
+      ],
+      "dueDate": "2026-07-18",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z"
     },
     {
-      "id": "card_b1", "columnId": "col_b1", "title": "AI Assistant for automatic RACI report generation",
+      "id": "card_b1",
+      "columnId": "col_b1",
+      "title": "AI Assistant for automatic RACI report generation",
       "description": "Research Gemini AI model application for RACI matrix coverage analysis and proactive alerts.",
-      "storyPoints": 5, "difficulty": "Hard", "tags": ["AI", "Automation", "RACI"], "dueDate": "2026-09-01", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z",
-      "responsibleId": "m1", "accountableId": "m4"
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "AI",
+        "Automation",
+        "RACI"
+      ],
+      "dueDate": "2026-09-01",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z",
+      "responsibleId": "m1",
+      "accountableId": "m4",
+      "priority": "P0"
     },
     {
-      "id": "card_b2", "columnId": "col_b2", "title": "Slack & Teams Notifications",
+      "id": "card_b2",
+      "columnId": "col_b2",
+      "title": "Slack & Teams Notifications",
       "description": "Automated channel notifications on card status change or new assignee assignment.",
-      "storyPoints": 3, "difficulty": "Medium", "tags": ["Integration", "Notifications"], "dueDate": "2026-08-20", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z",
-      "responsibleId": "m6", "accountableId": "m1"
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "Integration",
+        "Notifications"
+      ],
+      "dueDate": "2026-08-20",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z",
+      "responsibleId": "m6",
+      "accountableId": "m1",
+      "priority": "P1"
     },
     {
-      "id": "card_b3", "columnId": "col_b3", "title": "Mobile PWA version with offline support",
+      "id": "card_b3",
+      "columnId": "col_b3",
+      "title": "Mobile PWA version with offline support",
       "description": "Optimize drag-and-drop and touch gestures for mobile devices and tablets.",
-      "storyPoints": 8, "difficulty": "Hard", "tags": ["Mobile", "PWA", "UI/UX"], "dueDate": "2026-08-15", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z",
-      "responsibleId": "m3", "accountableId": "m1"
+      "storyPoints": 8,
+      "difficulty": "Hard",
+      "tags": [
+        "Mobile",
+        "PWA",
+        "UI/UX"
+      ],
+      "dueDate": "2026-08-15",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z",
+      "responsibleId": "m3",
+      "accountableId": "m1",
+      "priority": "P0"
     },
     {
-      "id": "card_b4", "columnId": "col_b4", "title": "Report export in PDF and Excel formats",
+      "id": "card_b4",
+      "columnId": "col_b4",
+      "title": "Report export in PDF and Excel formats",
       "description": "Generate PDF report with team workload chart and tabular RACI matrix.",
-      "storyPoints": 3, "difficulty": "Easy", "tags": ["Export", "Reports"], "dueDate": "2026-08-05", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z",
-      "responsibleId": "m2", "accountableId": "m4"
+      "storyPoints": 3,
+      "difficulty": "Easy",
+      "tags": [
+        "Export",
+        "Reports"
+      ],
+      "dueDate": "2026-08-05",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z",
+      "responsibleId": "m2",
+      "accountableId": "m4"
     },
     {
-      "id": "card_g1", "columnId": "col_g1", "title": "[BUG-101] Drag & Drop bounces on touchscreens",
+      "id": "card_g1",
+      "columnId": "col_g1",
+      "title": "[BUG-101] Drag & Drop bounces on touchscreens",
       "description": "Dragging a card on a touchscreen causes unintended page scrolling.",
-      "storyPoints": 3, "difficulty": "Hard", "tags": ["UI", "Mobile", "Critical"], "dueDate": "2026-07-28", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z",
-      "responsibleId": "m3", "accountableId": "m4", "consultedIds": ["m5"]
+      "storyPoints": 3,
+      "difficulty": "Hard",
+      "tags": [
+        "UI",
+        "Mobile",
+        "Critical"
+      ],
+      "dueDate": "2026-07-28",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z",
+      "responsibleId": "m3",
+      "accountableId": "m4",
+      "consultedIds": [
+        "m5"
+      ],
+      "taskId": "BUG-101",
+      "priority": "P0"
     },
     {
-      "id": "card_g2", "columnId": "col_g2", "title": "[BUG-102] Sponsor in header does not update dynamically",
+      "id": "card_g2",
+      "columnId": "col_g2",
+      "title": "[BUG-102] Sponsor in header does not update dynamically",
       "description": "Modifying the sponsor in the modal requires a full page reload to reflect in the header.",
-      "storyPoints": 1, "difficulty": "Easy", "tags": ["Frontend", "Low"], "dueDate": "2026-07-29", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z",
-      "responsibleId": "m2", "accountableId": "m1"
+      "storyPoints": 1,
+      "difficulty": "Easy",
+      "tags": [
+        "Frontend",
+        "Low"
+      ],
+      "dueDate": "2026-07-29",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z",
+      "responsibleId": "m2",
+      "accountableId": "m1",
+      "taskId": "BUG-102"
     },
     {
-      "id": "card_g3", "columnId": "col_g3", "title": "[BUG-103] Filter by team members resets after modal close",
+      "id": "card_g3",
+      "columnId": "col_g3",
+      "title": "[BUG-103] Filter by team members resets after modal close",
       "description": "After closing the card detail modal, search and selected RACI filters reset.",
-      "storyPoints": 2, "difficulty": "Medium", "tags": ["State", "High"], "dueDate": "2026-07-26", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z",
-      "responsibleId": "m2", "accountableId": "m4"
+      "storyPoints": 2,
+      "difficulty": "Medium",
+      "tags": [
+        "State",
+        "High"
+      ],
+      "dueDate": "2026-07-26",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z",
+      "responsibleId": "m2",
+      "accountableId": "m4",
+      "taskId": "BUG-103",
+      "priority": "P1"
     },
     {
-      "id": "card_g4", "columnId": "col_g4", "title": "[BUG-104] Slow AI report generation under load",
+      "id": "card_g4",
+      "columnId": "col_g4",
+      "title": "[BUG-104] Slow AI report generation under load",
       "description": "Optimize Gemini API response time and add a visual loading indicator.",
-      "storyPoints": 5, "difficulty": "Hard", "tags": ["AI", "Performance"], "dueDate": "2026-07-30", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z",
-      "responsibleId": "m4", "accountableId": "m1", "consultedIds": ["m6"]
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "AI",
+        "Performance"
+      ],
+      "dueDate": "2026-07-30",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z",
+      "responsibleId": "m4",
+      "accountableId": "m1",
+      "consultedIds": [
+        "m6"
+      ],
+      "taskId": "BUG-104",
+      "priority": "P0"
     },
     {
-      "id": "card_g5", "columnId": "col_g5", "title": "[BUG-100] Full interface reload on modal close",
+      "id": "card_g5",
+      "columnId": "col_g5",
+      "title": "[BUG-100] Full interface reload on modal close",
       "description": "Resolved: Replaced full board refresh with silent background refresh without loading indicators.",
-      "storyPoints": 2, "difficulty": "Easy", "tags": ["Fix", "UX"], "dueDate": "2026-07-24", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z",
-      "responsibleId": "m1", "accountableId": "m4"
+      "storyPoints": 2,
+      "difficulty": "Easy",
+      "tags": [
+        "Fix",
+        "UX"
+      ],
+      "dueDate": "2026-07-24",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z",
+      "responsibleId": "m1",
+      "accountableId": "m4",
+      "taskId": "BUG-100"
     },
     {
-      "id": "card_r1", "columnId": "col_r1", "title": "Database Design & Architecture",
+      "id": "card_r1",
+      "columnId": "col_r1",
+      "title": "Database Design & Architecture",
       "description": "Defining schemas, tables, and relationships in the database for all app modules.",
-      "storyPoints": 5, "difficulty": "Hard", "tags": ["Database", "Architecture"], "dueDate": "2026-08-01", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z",
-      "responsibleId": "m2", "accountableId": "m4", "consultedIds": ["m1"], "informedIds": ["m5", "m6"]
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "Database",
+        "Architecture"
+      ],
+      "dueDate": "2026-08-01",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z",
+      "responsibleId": "m2",
+      "accountableId": "m4",
+      "consultedIds": [
+        "m1"
+      ],
+      "informedIds": [
+        "m5",
+        "m6"
+      ],
+      "priority": "P0"
     },
     {
-      "id": "card_r2", "columnId": "col_r2", "title": "UX/UI Interface & Design System",
+      "id": "card_r2",
+      "columnId": "col_r2",
+      "title": "UX/UI Interface & Design System",
       "description": "Creating Tailwind components, color palette, and typography for brand identity.",
-      "storyPoints": 3, "difficulty": "Medium", "tags": ["UI/UX", "Design"], "dueDate": "2026-08-05", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z",
-      "responsibleId": "m3", "accountableId": "m1", "consultedIds": ["m5"], "informedIds": ["m2", "m4"]
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "UI/UX",
+        "Design"
+      ],
+      "dueDate": "2026-08-05",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z",
+      "responsibleId": "m3",
+      "accountableId": "m1",
+      "consultedIds": [
+        "m5"
+      ],
+      "informedIds": [
+        "m2",
+        "m4"
+      ],
+      "priority": "P1"
     },
     {
-      "id": "card_r3", "columnId": "col_r3", "title": "CI/CD Pipeline and Cloud Run Deployment",
+      "id": "card_r3",
+      "columnId": "col_r3",
+      "title": "CI/CD Pipeline and Cloud Run Deployment",
       "description": "Setting up automated build and deployment pipelines for Cloud Run infrastructure.",
-      "storyPoints": 5, "difficulty": "Hard", "tags": ["DevOps", "Cloud"], "dueDate": "2026-08-10", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z",
-      "responsibleId": "m6", "accountableId": "m4", "consultedIds": ["m2"], "informedIds": ["m1"]
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "DevOps",
+        "Cloud"
+      ],
+      "dueDate": "2026-08-10",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z",
+      "responsibleId": "m6",
+      "accountableId": "m4",
+      "consultedIds": [
+        "m2"
+      ],
+      "informedIds": [
+        "m1"
+      ],
+      "priority": "P0"
     },
     {
-      "id": "card_r4", "columnId": "col_r4", "title": "User Documentation & Team Training",
+      "id": "card_r4",
+      "columnId": "col_r4",
+      "title": "User Documentation & Team Training",
       "description": "Preparing user guides for RACI matrix usage and sprint organization.",
-      "storyPoints": 2, "difficulty": "Easy", "tags": ["Docs", "Training"], "dueDate": "2026-08-12", "position": 0, "createdAt": "2026-07-31T10:00:00.000Z",
-      "responsibleId": "m5", "accountableId": "m1", "consultedIds": ["m3"], "informedIds": ["m1", "m2", "m3", "m4", "m5", "m6"]
+      "storyPoints": 2,
+      "difficulty": "Easy",
+      "tags": [
+        "Docs",
+        "Training"
+      ],
+      "dueDate": "2026-08-12",
+      "position": 0,
+      "createdAt": "2026-07-31T10:00:00.000Z",
+      "responsibleId": "m5",
+      "accountableId": "m1",
+      "consultedIds": [
+        "m3"
+      ],
+      "informedIds": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6"
+      ]
+    },
+    {
+      "id": "card_pers_1",
+      "columnId": "col_p_todo",
+      "title": "Zakaži redovni godišnji sistematski pregled",
+      "description": "Pozvati kliniku i rezervisati termin za laboratoriju i pregled.",
+      "difficulty": "Easy",
+      "priority": "P2",
+      "sprint": "Personal",
+      "epic": "Health",
+      "tags": [
+        "Health",
+        "Personal"
+      ],
+      "createdAt": "2026-08-27T19:08:41.217Z"
+    },
+    {
+      "id": "card_pers_2",
+      "columnId": "col_p_in_prog",
+      "title": "Organizacija i servis automobila",
+      "description": "Zamena ulja, filtera i provera kočnica pre puta.",
+      "difficulty": "Medium",
+      "priority": "P1",
+      "sprint": "Personal",
+      "epic": "Home",
+      "tags": [
+        "Car",
+        "Personal"
+      ],
+      "createdAt": "2026-08-27T19:08:41.217Z"
+    },
+    {
+      "id": "card_smr_gov_003",
+      "columnId": "col_s_backlog",
+      "title": "[GOV-003] Registracija DOO u Srbiji",
+      "description": "**Sprint:** S00 (26–31 Aug 2026)\n**Epic:** GOV | **Initiative:** Osnivanje firme\n**Owner:** Founder/Legal | **Priority:** P0\n**Definition of Done:** Firma registrovana i aktivna, izvod dostupan\n**Dependency / Note:** Preduslov za fakturisanje i potpisivanje ugovora",
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "S00",
+        "GOV",
+        "P0",
+        "Osnivanje firme",
+        "Founder/Legal"
+      ],
+      "dueDate": "2026-08-31",
+      "position": 0,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "GOV-003",
+      "sprint": "S00",
+      "epic": "GOV",
+      "priority": "P0",
+      "initiative": "Osnivanje firme",
+      "dod": "Firma registrovana i aktivna, izvod dostupan",
+      "dependencyNote": "Preduslov za fakturisanje i potpisivanje ugovora"
+    },
+    {
+      "id": "card_smr_gov_004",
+      "columnId": "col_s_backlog",
+      "title": "[GOV-004] Provera dostupnosti i prijava žiga \"Semantra\"",
+      "description": "**Sprint:** S00 (26–31 Aug 2026)\n**Epic:** GOV | **Initiative:** IP i brend\n**Owner:** Founder/Legal | **Priority:** P0\n**Definition of Done:** Prijava podneta nadležnom zavodu za IS\n**Dependency / Note:** Uraditi pre javnog GTM-a (Faza 3)",
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "S00",
+        "GOV",
+        "P0",
+        "IP i brend",
+        "Founder/Legal"
+      ],
+      "dueDate": "2026-08-31",
+      "position": 1,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "GOV-004",
+      "sprint": "S00",
+      "epic": "GOV",
+      "priority": "P0",
+      "initiative": "IP i brend",
+      "dod": "Prijava podneta nadležnom zavodu za IS",
+      "dependencyNote": "Uraditi pre javnog GTM-a (Faza 3)"
+    },
+    {
+      "id": "card_smr_gov_005",
+      "columnId": "col_s_backlog",
+      "title": "[GOV-005] Definisati vlasničku strukturu (cap table)",
+      "description": "**Sprint:** S00 (26–31 Aug 2026)\n**Epic:** GOV | **Initiative:** Osnivanje firme\n**Owner:** Founder | **Priority:** P1\n**Definition of Done:** Cap table dokument usvojen\n**Dependency / Note:** Zavisi od GOV-003",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S00",
+        "GOV",
+        "P1",
+        "Osnivanje firme",
+        "Founder"
+      ],
+      "dueDate": "2026-08-31",
+      "position": 2,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "GOV-005",
+      "sprint": "S00",
+      "epic": "GOV",
+      "priority": "P1",
+      "initiative": "Osnivanje firme",
+      "dod": "Cap table dokument usvojen",
+      "dependencyNote": "Zavisi od GOV-003"
+    },
+    {
+      "id": "card_smr_gov_006",
+      "columnId": "col_s_backlog",
+      "title": "[GOV-006] IP Assignment ugovor za buduće saradnike/freelancere",
+      "description": "**Sprint:** S05 (28 Sep–04 Oct 2026)\n**Epic:** GOV | **Initiative:** IP i brend\n**Owner:** Founder/Legal | **Priority:** P1\n**Definition of Done:** Šablon ugovora spreman i pravno proveren\n**Dependency / Note:** Mora postojati pre uključivanja bilo koga van osnivača",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S05",
+        "GOV",
+        "P1",
+        "IP i brend",
+        "Founder/Legal"
+      ],
+      "dueDate": "2026-10-04",
+      "position": 3,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "GOV-006",
+      "sprint": "S05",
+      "epic": "GOV",
+      "priority": "P1",
+      "initiative": "IP i brend",
+      "dod": "Šablon ugovora spreman i pravno proveren",
+      "dependencyNote": "Mora postojati pre uključivanja bilo koga van osnivača"
+    },
+    {
+      "id": "card_smr_gov_007",
+      "columnId": "col_s_backlog",
+      "title": "[GOV-007] Interna politika o korišćenju AI alata (Gemini) u razvoju",
+      "description": "**Sprint:** S05 (28 Sep–04 Oct 2026)\n**Epic:** GOV | **Initiative:** IP i brend\n**Owner:** Founder | **Priority:** P2\n**Definition of Done:** Politika dokumentovana i arhivirana\n**Dependency / Note:** Bitno za investitorski due diligence",
+      "storyPoints": 2,
+      "difficulty": "Easy",
+      "tags": [
+        "S05",
+        "GOV",
+        "P2",
+        "IP i brend",
+        "Founder"
+      ],
+      "dueDate": "2026-10-04",
+      "position": 4,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "GOV-007",
+      "sprint": "S05",
+      "epic": "GOV",
+      "priority": "P2",
+      "initiative": "IP i brend",
+      "dod": "Politika dokumentovana i arhivirana",
+      "dependencyNote": "Bitno za investitorski due diligence"
+    },
+    {
+      "id": "card_smr_gov_008",
+      "columnId": "col_s_backlog",
+      "title": "[GOV-008] Razmotriti osnivanje stranog entiteta (Delaware C-Corp / Estonia)",
+      "description": "**Sprint:** Backlog (TBD)\n**Epic:** GOV | **Initiative:** Osnivanje firme\n**Owner:** Founder/Legal | **Priority:** P2\n**Definition of Done:** Odluka doneta i dokumentovana\n**Dependency / Note:** Ne raditi pre nego što postoji trakcija; relevantno pred Seed rundu",
+      "storyPoints": 2,
+      "difficulty": "Medium",
+      "tags": [
+        "Backlog",
+        "GOV",
+        "P2",
+        "Osnivanje firme",
+        "Founder/Legal",
+        "Governance",
+        "SmartPM"
+      ],
+      "dueDate": null,
+      "position": 5,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "GOV-008",
+      "sprint": "Backlog",
+      "epic": "GOV",
+      "priority": "P2",
+      "initiative": "Osnivanje firme",
+      "dod": "Odluka doneta i dokumentovana",
+      "dependencyNote": "Ne raditi pre nego što postoji trakcija; relevantno pred Seed rundu"
+    },
+    {
+      "id": "card_smr_gov_009",
+      "columnId": "col_s_backlog",
+      "title": "[GOV-009] Šablon NDA za rane razgovore",
+      "description": "**Sprint:** S00 (26–31 Aug 2026)\n**Epic:** GOV | **Initiative:** Ugovori sa klijentima\n**Owner:** Founder/Legal | **Priority:** P0\n**Definition of Done:** Šablon pravno proveren i spreman za upotrebu\n**Dependency / Note:** Potreban pre INV-001 razgovora",
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "S00",
+        "GOV",
+        "P0",
+        "Ugovori sa klijentima",
+        "Founder/Legal"
+      ],
+      "dueDate": "2026-08-31",
+      "position": 6,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "GOV-009",
+      "sprint": "S00",
+      "epic": "GOV",
+      "priority": "P0",
+      "initiative": "Ugovori sa klijentima",
+      "dod": "Šablon pravno proveren i spreman za upotrebu",
+      "dependencyNote": "Potreban pre INV-001 razgovora"
+    },
+    {
+      "id": "card_smr_gov_010",
+      "columnId": "col_s_backlog",
+      "title": "[GOV-010] Šablon MSA (Master Service Agreement)",
+      "description": "**Sprint:** S01 (31 Aug–06 Sep 2026)\n**Epic:** GOV | **Initiative:** Ugovori sa klijentima\n**Owner:** Founder/Legal | **Priority:** P0\n**Definition of Done:** Šablon pravno proveren\n**Dependency / Note:** Potreban pre prvog pilota",
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "S01",
+        "GOV",
+        "P0",
+        "Ugovori sa klijentima",
+        "Founder/Legal"
+      ],
+      "dueDate": "2026-09-06",
+      "position": 7,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "GOV-010",
+      "sprint": "S01",
+      "epic": "GOV",
+      "priority": "P0",
+      "initiative": "Ugovori sa klijentima",
+      "dod": "Šablon pravno proveren",
+      "dependencyNote": "Potreban pre prvog pilota"
+    },
+    {
+      "id": "card_smr_gov_011",
+      "columnId": "col_s_backlog",
+      "title": "[GOV-011] DPA šablon usklađen sa GDPR/HIPAA",
+      "description": "**Sprint:** S01 (31 Aug–06 Sep 2026)\n**Epic:** GOV | **Initiative:** Ugovori sa klijentima\n**Owner:** Founder/Legal | **Priority:** P0\n**Definition of Done:** Šablon pravno proveren i usklađen sa PII obradom\n**Dependency / Note:** Kritično s obzirom da Semantra obrađuje PII",
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "S01",
+        "GOV",
+        "P0",
+        "Ugovori sa klijentima",
+        "Founder/Legal"
+      ],
+      "dueDate": "2026-09-06",
+      "position": 8,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "GOV-011",
+      "sprint": "S01",
+      "epic": "GOV",
+      "priority": "P0",
+      "initiative": "Ugovori sa klijentima",
+      "dod": "Šablon pravno proveren i usklađen sa PII obradom",
+      "dependencyNote": "Kritično s obzirom da Semantra obrađuje PII"
+    },
+    {
+      "id": "card_smr_gov_012",
+      "columnId": "col_s_backlog",
+      "title": "[GOV-012] SLA definicije po tier-u (Starter/Business/Enterprise)",
+      "description": "**Sprint:** S05 (28 Sep–04 Oct 2026)\n**Epic:** GOV | **Initiative:** Ugovori sa klijentima\n**Owner:** Founder/Business | **Priority:** P1\n**Definition of Done:** SLA tabela sa kaznama definisana po tier-u",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S05",
+        "GOV",
+        "P1",
+        "Ugovori sa klijentima",
+        "Founder/Business"
+      ],
+      "dueDate": "2026-10-04",
+      "position": 9,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "GOV-012",
+      "sprint": "S05",
+      "epic": "GOV",
+      "priority": "P1",
+      "initiative": "Ugovori sa klijentima",
+      "dod": "SLA tabela sa kaznama definisana po tier-u",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_gov_013",
+      "columnId": "col_s_backlog",
+      "title": "[GOV-013] Uslovi korišćenja i politika privatnosti (developer tier)",
+      "description": "**Sprint:** S17 (21 Dec–27 Dec 2026)\n**Epic:** GOV | **Initiative:** Ugovori sa klijentima\n**Owner:** Founder/Legal | **Priority:** P2\n**Definition of Done:** Dokumenti objavljeni pre javnog lansiranja\n**Dependency / Note:** Vezano za Fazu 3 GTM (developer tier)",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S17",
+        "GOV",
+        "P2",
+        "Ugovori sa klijentima",
+        "Founder/Legal",
+        "Development",
+        "Feature",
+        "SmartPM"
+      ],
+      "dueDate": "2026-12-27",
+      "position": 10,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "GOV-013",
+      "sprint": "S17",
+      "epic": "GOV",
+      "priority": "P2",
+      "initiative": "Ugovori sa klijentima",
+      "dod": "Dokumenti objavljeni pre javnog lansiranja",
+      "dependencyNote": "Vezano za Fazu 3 GTM (developer tier)"
+    },
+    {
+      "id": "card_smr_gov_014",
+      "columnId": "col_s_backlog",
+      "title": "[GOV-014] Angažovati knjigovođu/knjigovodstvenu agenciju",
+      "description": "**Sprint:** S00 (26–31 Aug 2026)\n**Epic:** GOV | **Initiative:** Finansije i računovodstvo\n**Owner:** Founder | **Priority:** P0\n**Definition of Done:** Ugovor sa agencijom potpisan",
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "S00",
+        "GOV",
+        "P0",
+        "Finansije i računovodstvo",
+        "Founder"
+      ],
+      "dueDate": "2026-08-31",
+      "position": 11,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "GOV-014",
+      "sprint": "S00",
+      "epic": "GOV",
+      "priority": "P0",
+      "initiative": "Finansije i računovodstvo",
+      "dod": "Ugovor sa agencijom potpisan",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_gov_015",
+      "columnId": "col_s_backlog",
+      "title": "[GOV-015] Otvoriti poslovni račun (RSD i devizni)",
+      "description": "**Sprint:** S01 (31 Aug–06 Sep 2026)\n**Epic:** GOV | **Initiative:** Finansije i računovodstvo\n**Owner:** Founder | **Priority:** P0\n**Definition of Done:** Računi aktivni i spremni za uplate\n**Dependency / Note:** Zavisi od GOV-003",
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "S01",
+        "GOV",
+        "P0",
+        "Finansije i računovodstvo",
+        "Founder"
+      ],
+      "dueDate": "2026-09-06",
+      "position": 12,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "GOV-015",
+      "sprint": "S01",
+      "epic": "GOV",
+      "priority": "P0",
+      "initiative": "Finansije i računovodstvo",
+      "dod": "Računi aktivni i spremni za uplate",
+      "dependencyNote": "Zavisi od GOV-003"
+    },
+    {
+      "id": "card_smr_gov_016",
+      "columnId": "col_s_backlog",
+      "title": "[GOV-016] Uspostaviti fakturisanje i ARR praćenje po klijentu/tier-u",
+      "description": "**Sprint:** S05 (28 Sep–04 Oct 2026)\n**Epic:** GOV | **Initiative:** Finansije i računovodstvo\n**Owner:** Founder/Business | **Priority:** P1\n**Definition of Done:** Sistem fakturisanja operativan, ARR se prati po klijentu",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S05",
+        "GOV",
+        "P1",
+        "Finansije i računovodstvo",
+        "Founder/Business"
+      ],
+      "dueDate": "2026-10-04",
+      "position": 13,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "GOV-016",
+      "sprint": "S05",
+      "epic": "GOV",
+      "priority": "P1",
+      "initiative": "Finansije i računovodstvo",
+      "dod": "Sistem fakturisanja operativan, ARR se prati po klijentu",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_gov_017",
+      "columnId": "col_s_backlog",
+      "title": "[GOV-017] Priprema finansijske dokumentacije za prijavu na fond",
+      "description": "**Sprint:** S01 (31 Aug–06 Sep 2026)\n**Epic:** GOV | **Initiative:** Finansije i računovodstvo\n**Owner:** Founder/Business | **Priority:** P1\n**Definition of Done:** Budžet projekta i finansijski plan spremni\n**Dependency / Note:** Uz INV-002/003",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S01",
+        "GOV",
+        "P1",
+        "Finansije i računovodstvo",
+        "Founder/Business"
+      ],
+      "dueDate": "2026-09-06",
+      "position": 14,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "GOV-017",
+      "sprint": "S01",
+      "epic": "GOV",
+      "priority": "P1",
+      "initiative": "Finansije i računovodstvo",
+      "dod": "Budžet projekta i finansijski plan spremni",
+      "dependencyNote": "Uz INV-002/003"
+    },
+    {
+      "id": "card_smr_gov_018",
+      "columnId": "col_s_backlog",
+      "title": "[GOV-018] Interna bezbednosna politika za rukovanje PII podacima",
+      "description": "**Sprint:** S05 (28 Sep–04 Oct 2026)\n**Epic:** GOV | **Initiative:** Bezbednost i usklađenost\n**Owner:** Founder/Engineering | **Priority:** P1\n**Definition of Done:** Politika dokumentovana i usklađena sa GTM USP-om (Zero-Trust)",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S05",
+        "GOV",
+        "P1",
+        "Bezbednost i usklađenost",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-10-04",
+      "position": 15,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "GOV-018",
+      "sprint": "S05",
+      "epic": "GOV",
+      "priority": "P1",
+      "initiative": "Bezbednost i usklađenost",
+      "dod": "Politika dokumentovana i usklađena sa GTM USP-om (Zero-Trust)",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_gov_019",
+      "columnId": "col_s_backlog",
+      "title": "[GOV-019] Priprema za SOC 2 Type I sertifikaciju",
+      "description": "**Sprint:** S17 (21 Dec–27 Dec 2026)\n**Epic:** GOV | **Initiative:** Bezbednost i usklađenost\n**Owner:** Founder | **Priority:** P2\n**Definition of Done:** Gap-analiza urađena, plan kontrola definisan\n**Dependency / Note:** Potrebno pred veće Enterprise/On-Prem ugovore",
+      "storyPoints": 2,
+      "difficulty": "Easy",
+      "tags": [
+        "S17",
+        "GOV",
+        "P2",
+        "Bezbednost i usklađenost",
+        "Founder"
+      ],
+      "dueDate": "2026-12-27",
+      "position": 16,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "GOV-019",
+      "sprint": "S17",
+      "epic": "GOV",
+      "priority": "P2",
+      "initiative": "Bezbednost i usklađenost",
+      "dod": "Gap-analiza urađena, plan kontrola definisan",
+      "dependencyNote": "Potrebno pred veće Enterprise/On-Prem ugovore"
+    },
+    {
+      "id": "card_smr_gov_020",
+      "columnId": "col_s_backlog",
+      "title": "[GOV-020] Osiguranje: E&O i cyber liability polisa",
+      "description": "**Sprint:** Backlog (TBD)\n**Epic:** GOV | **Initiative:** Bezbednost i usklađenost\n**Owner:** Founder | **Priority:** P2\n**Definition of Done:** Polisa ugovorena\n**Dependency / Note:** Pre potpisivanja prvog Enterprise ugovora",
+      "storyPoints": 2,
+      "difficulty": "Easy",
+      "tags": [
+        "Backlog",
+        "GOV",
+        "P2",
+        "Bezbednost i usklađenost",
+        "Founder"
+      ],
+      "dueDate": null,
+      "position": 17,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "GOV-020",
+      "sprint": "Backlog",
+      "epic": "GOV",
+      "priority": "P2",
+      "initiative": "Bezbednost i usklađenost",
+      "dod": "Polisa ugovorena",
+      "dependencyNote": "Pre potpisivanja prvog Enterprise ugovora"
+    },
+    {
+      "id": "card_smr_prod_002",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-002] Normalizovati WEIGHTS koeficijente u mapping_service.py (zbir = 1.0)",
+      "description": "**Sprint:** S00 (26–31 Aug 2026)\n**Epic:** PROD | **Initiative:** Faza 0 - Stabilizacija\n**Owner:** Founder/Engineering | **Priority:** P0\n**Definition of Done:** Unit test potvrđuje zbir težina = 1.0\n**Dependency / Note:** Blokira scope freeze (PROD-001) za pilot",
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "S00",
+        "PROD",
+        "P0",
+        "Faza 0 - Stabilizacija",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-08-31",
+      "position": 18,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-002",
+      "sprint": "S00",
+      "epic": "PROD",
+      "priority": "P0",
+      "initiative": "Faza 0 - Stabilizacija",
+      "dod": "Unit test potvrđuje zbir težina = 1.0",
+      "dependencyNote": "Blokira scope freeze (PROD-001) za pilot"
+    },
+    {
+      "id": "card_smr_prod_003",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-003] Ukloniti race condition u in-memory store-ovima",
+      "description": "**Sprint:** S00 (26–31 Aug 2026)\n**Epic:** PROD | **Initiative:** Faza 0 - Stabilizacija\n**Owner:** Founder/Engineering | **Priority:** P0\n**Definition of Done:** Test konkurentnog pristupa prolazi bez greške",
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "S00",
+        "PROD",
+        "P0",
+        "Faza 0 - Stabilizacija",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-08-31",
+      "position": 19,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-003",
+      "sprint": "S00",
+      "epic": "PROD",
+      "priority": "P0",
+      "initiative": "Faza 0 - Stabilizacija",
+      "dod": "Test konkurentnog pristupa prolazi bez greške",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_prod_004",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-004] Ograničiti/sandbox-ovati exec() trust boundary u transformation_service.py",
+      "description": "**Sprint:** S00 (26–31 Aug 2026)\n**Epic:** PROD | **Initiative:** Faza 0 - Stabilizacija\n**Owner:** Founder/Engineering | **Priority:** P0\n**Definition of Done:** Generisani kod se izvršava izolovano, bez pristupa host sistemu\n**Dependency / Note:** Bezbednosni rizik pre bilo kog pilota",
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "S00",
+        "PROD",
+        "P0",
+        "Faza 0 - Stabilizacija",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-08-31",
+      "position": 20,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-004",
+      "sprint": "S00",
+      "epic": "PROD",
+      "priority": "P0",
+      "initiative": "Faza 0 - Stabilizacija",
+      "dod": "Generisani kod se izvršava izolovano, bez pristupa host sistemu",
+      "dependencyNote": "Bezbednosni rizik pre bilo kog pilota"
+    },
+    {
+      "id": "card_smr_prod_005",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-005] Ispraviti akumulaciju upozorenja u build_preview funkciji",
+      "description": "**Sprint:** S00 (26–31 Aug 2026)\n**Epic:** PROD | **Initiative:** Faza 0 - Stabilizacija\n**Owner:** Founder/Engineering | **Priority:** P1\n**Definition of Done:** Preview ne akumulira zastarela upozorenja između poziva",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S00",
+        "PROD",
+        "P1",
+        "Faza 0 - Stabilizacija",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-08-31",
+      "position": 21,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-005",
+      "sprint": "S00",
+      "epic": "PROD",
+      "priority": "P1",
+      "initiative": "Faza 0 - Stabilizacija",
+      "dod": "Preview ne akumulira zastarela upozorenja između poziva",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_prod_006",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-006] Ograničiti neograničene negativne korekcione signale u correction_service.py",
+      "description": "**Sprint:** S00 (26–31 Aug 2026)\n**Epic:** PROD | **Initiative:** Faza 0 - Stabilizacija\n**Owner:** Founder/Engineering | **Priority:** P1\n**Definition of Done:** Skor ne može ići u negativnu beskonačnost, definisan donji prag",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S00",
+        "PROD",
+        "P1",
+        "Faza 0 - Stabilizacija",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-08-31",
+      "position": 22,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-006",
+      "sprint": "S00",
+      "epic": "PROD",
+      "priority": "P1",
+      "initiative": "Faza 0 - Stabilizacija",
+      "dod": "Skor ne može ići u negativnu beskonačnost, definisan donji prag",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_prod_007",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-007] Prelazak na perzistentnu bazu (Postgres/SQLite) umesto in-memory",
+      "description": "**Sprint:** S01 (31 Aug–06 Sep 2026)\n**Epic:** PROD | **Initiative:** Faza 1 - Pilot-Ready MVP\n**Owner:** Founder/Engineering | **Priority:** P0\n**Definition of Done:** Podaci opstaju nakon restarta servisa\n**Dependency / Note:** Preduslov za prvog Design Partnera (INV-001)",
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "S01",
+        "PROD",
+        "P0",
+        "Faza 1 - Pilot-Ready MVP",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-09-06",
+      "position": 23,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-007",
+      "sprint": "S01",
+      "epic": "PROD",
+      "priority": "P0",
+      "initiative": "Faza 1 - Pilot-Ready MVP",
+      "dod": "Podaci opstaju nakon restarta servisa",
+      "dependencyNote": "Preduslov za prvog Design Partnera (INV-001)"
+    },
+    {
+      "id": "card_smr_prod_008",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-008] Osnovna autentifikacija i multi-tenant izolacija podataka",
+      "description": "**Sprint:** S01 (31 Aug–06 Sep 2026)\n**Epic:** PROD | **Initiative:** Faza 1 - Pilot-Ready MVP\n**Owner:** Founder/Engineering | **Priority:** P0\n**Definition of Done:** Dva tenant-a ne mogu videti međusobne podatke (testirano)",
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "S01",
+        "PROD",
+        "P0",
+        "Faza 1 - Pilot-Ready MVP",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-09-06",
+      "position": 24,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-008",
+      "sprint": "S01",
+      "epic": "PROD",
+      "priority": "P0",
+      "initiative": "Faza 1 - Pilot-Ready MVP",
+      "dod": "Dva tenant-a ne mogu videti međusobne podatke (testirano)",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_prod_009",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-009] Live Connectors: unos šeme preko REST/OpenAPI/GraphQL",
+      "description": "**Sprint:** S01 (31 Aug–06 Sep 2026)\n**Epic:** PROD | **Initiative:** Faza 1 - Pilot-Ready MVP\n**Owner:** Founder/Engineering | **Priority:** P1\n**Definition of Done:** Šema se učitava sa live endpoint-a bez upload-a fajla",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S01",
+        "PROD",
+        "P1",
+        "Faza 1 - Pilot-Ready MVP",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-09-06",
+      "position": 25,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-009",
+      "sprint": "S01",
+      "epic": "PROD",
+      "priority": "P1",
+      "initiative": "Faza 1 - Pilot-Ready MVP",
+      "dod": "Šema se učitava sa live endpoint-a bez upload-a fajla",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_prod_010",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-010] Bulk operacije u Review tabeli (Accept All High Confidence ≥0.85)",
+      "description": "**Sprint:** S05 (28 Sep–04 Oct 2026)\n**Epic:** PROD | **Initiative:** Faza 1 - Pilot-Ready MVP\n**Owner:** Founder/Engineering | **Priority:** P1\n**Definition of Done:** Klik odobrava sva High Confidence mapiranja odjednom",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S05",
+        "PROD",
+        "P1",
+        "Faza 1 - Pilot-Ready MVP",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-10-04",
+      "position": 26,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-010",
+      "sprint": "S05",
+      "epic": "PROD",
+      "priority": "P1",
+      "initiative": "Faza 1 - Pilot-Ready MVP",
+      "dod": "Klik odobrava sva High Confidence mapiranja odjednom",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_prod_011",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-011] Project Bundle Export (.zip: kod, testovi, izveštaj)",
+      "description": "**Sprint:** S05 (28 Sep–04 Oct 2026)\n**Epic:** PROD | **Initiative:** Faza 1 - Pilot-Ready MVP\n**Owner:** Founder/Engineering | **Priority:** P1\n**Definition of Done:** Export sadrži schema_contract.json, transformation kod, test_suite.py, architecture_report.md",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S05",
+        "PROD",
+        "P1",
+        "Faza 1 - Pilot-Ready MVP",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-10-04",
+      "position": 27,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-011",
+      "sprint": "S05",
+      "epic": "PROD",
+      "priority": "P1",
+      "initiative": "Faza 1 - Pilot-Ready MVP",
+      "dod": "Export sadrži schema_contract.json, transformation kod, test_suite.py, architecture_report.md",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_prod_012",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-012] Osnovni monitoring/logovanje grešaka za pilot okruženje",
+      "description": "**Sprint:** S05 (28 Sep–04 Oct 2026)\n**Epic:** PROD | **Initiative:** Faza 1 - Pilot-Ready MVP\n**Owner:** Founder/Engineering | **Priority:** P1\n**Definition of Done:** Greške se loguju i mogu se pregledati bez pristupa serveru",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S05",
+        "PROD",
+        "P1",
+        "Faza 1 - Pilot-Ready MVP",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-10-04",
+      "position": 28,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-012",
+      "sprint": "S05",
+      "epic": "PROD",
+      "priority": "P1",
+      "initiative": "Faza 1 - Pilot-Ready MVP",
+      "dod": "Greške se loguju i mogu se pregledati bez pristupa serveru",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_prod_013",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-013] Direktna GitHub/GitLab sinhronizacija generisanog koda",
+      "description": "**Sprint:** S05 (28 Sep–04 Oct 2026)\n**Epic:** PROD | **Initiative:** Faza 2 - Team & Git Sync\n**Owner:** Founder/Engineering | **Priority:** P1\n**Definition of Done:** Push generisanog koda u repo radi iz UI-ja",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S05",
+        "PROD",
+        "P1",
+        "Faza 2 - Team & Git Sync",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-10-04",
+      "position": 29,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-013",
+      "sprint": "S05",
+      "epic": "PROD",
+      "priority": "P1",
+      "initiative": "Faza 2 - Team & Git Sync",
+      "dod": "Push generisanog koda u repo radi iz UI-ja",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_prod_014",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-014] Multi-user RBAC (Analyst/Steward/Viewer)",
+      "description": "**Sprint:** S05 (28 Sep–04 Oct 2026)\n**Epic:** PROD | **Initiative:** Faza 2 - Team & Git Sync\n**Owner:** Founder/Engineering | **Priority:** P1\n**Definition of Done:** Tri role sa različitim nivoima pristupa funkcionišu",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S05",
+        "PROD",
+        "P1",
+        "Faza 2 - Team & Git Sync",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-10-04",
+      "position": 30,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-014",
+      "sprint": "S05",
+      "epic": "PROD",
+      "priority": "P1",
+      "initiative": "Faza 2 - Team & Git Sync",
+      "dod": "Tri role sa različitim nivoima pristupa funkcionišu",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_prod_015",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-015] CI/CD pipeline i staging okruženje",
+      "description": "**Sprint:** S09 (26 Oct–01 Nov 2026)\n**Epic:** PROD | **Initiative:** Faza 2 - Team & Git Sync\n**Owner:** Founder/Engineering | **Priority:** P1\n**Definition of Done:** Automatski testovi i deploy na staging pri svakom push-u",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S09",
+        "PROD",
+        "P1",
+        "Faza 2 - Team & Git Sync",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-11-01",
+      "position": 31,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-015",
+      "sprint": "S09",
+      "epic": "PROD",
+      "priority": "P1",
+      "initiative": "Faza 2 - Team & Git Sync",
+      "dod": "Automatski testovi i deploy na staging pri svakom push-u",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_prod_016",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-016] Kontejnerizacija (Docker) i priprema Helm chart-a",
+      "description": "**Sprint:** S09 (26 Oct–01 Nov 2026)\n**Epic:** PROD | **Initiative:** Faza 2 - Team & Git Sync\n**Owner:** Founder/Engineering | **Priority:** P1\n**Definition of Done:** Aplikacija se pokreće iz Docker image-a; Helm chart draft postoji\n**Dependency / Note:** Priprema za On-Prem (PROD-019)",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S09",
+        "PROD",
+        "P1",
+        "Faza 2 - Team & Git Sync",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-11-01",
+      "position": 32,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-016",
+      "sprint": "S09",
+      "epic": "PROD",
+      "priority": "P1",
+      "initiative": "Faza 2 - Team & Git Sync",
+      "dod": "Aplikacija se pokreće iz Docker image-a; Helm chart draft postoji",
+      "dependencyNote": "Priprema za On-Prem (PROD-019)"
+    },
+    {
+      "id": "card_smr_prod_017",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-017] Proširiti OpenTelemetry tracing end-to-end",
+      "description": "**Sprint:** S09 (26 Oct–01 Nov 2026)\n**Epic:** PROD | **Initiative:** Faza 2 - Team & Git Sync\n**Owner:** Founder/Engineering | **Priority:** P2\n**Definition of Done:** Trace pokriva ceo tok od unosa šeme do generisanog koda",
+      "storyPoints": 2,
+      "difficulty": "Easy",
+      "tags": [
+        "S09",
+        "PROD",
+        "P2",
+        "Faza 2 - Team & Git Sync",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-11-01",
+      "position": 33,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-017",
+      "sprint": "S09",
+      "epic": "PROD",
+      "priority": "P2",
+      "initiative": "Faza 2 - Team & Git Sync",
+      "dod": "Trace pokriva ceo tok od unosa šeme do generisanog koda",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_prod_018",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-018] Podrška za Apache Avro i Protobuf",
+      "description": "**Sprint:** S13 (23 Nov–29 Nov 2026)\n**Epic:** PROD | **Initiative:** Faza 3 - Enterprise Platform\n**Owner:** Founder/Engineering | **Priority:** P2\n**Definition of Done:** Šema u Avro/Protobuf formatu se ispravno parsira\n**Dependency / Note:** Za klijente sa Kafka infrastrukturom",
+      "storyPoints": 2,
+      "difficulty": "Easy",
+      "tags": [
+        "S13",
+        "PROD",
+        "P2",
+        "Faza 3 - Enterprise Platform",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-11-29",
+      "position": 34,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-018",
+      "sprint": "S13",
+      "epic": "PROD",
+      "priority": "P2",
+      "initiative": "Faza 3 - Enterprise Platform",
+      "dod": "Šema u Avro/Protobuf formatu se ispravno parsira",
+      "dependencyNote": "Za klijente sa Kafka infrastrukturom"
+    },
+    {
+      "id": "card_smr_prod_019",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-019] On-Prem/Private Cloud deployment paket (K8s, Helm)",
+      "description": "**Sprint:** S13 (23 Nov–29 Nov 2026)\n**Epic:** PROD | **Initiative:** Faza 3 - Enterprise Platform\n**Owner:** Founder/Engineering | **Priority:** P1\n**Definition of Done:** Uspešan deploy na test K8s klasteru preko Helm chart-a\n**Dependency / Note:** Zavisi od PROD-016",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S13",
+        "PROD",
+        "P1",
+        "Faza 3 - Enterprise Platform",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-11-29",
+      "position": 35,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-019",
+      "sprint": "S13",
+      "epic": "PROD",
+      "priority": "P1",
+      "initiative": "Faza 3 - Enterprise Platform",
+      "dod": "Uspešan deploy na test K8s klasteru preko Helm chart-a",
+      "dependencyNote": "Zavisi od PROD-016"
+    },
+    {
+      "id": "card_smr_prod_020",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-020] KMS Envelope Encryption i Immutable Audit Log (EU AI Act)",
+      "description": "**Sprint:** S13 (23 Nov–29 Nov 2026)\n**Epic:** PROD | **Initiative:** Faza 3 - Enterprise Platform\n**Owner:** Founder/Engineering | **Priority:** P1\n**Definition of Done:** Svi zapisi enkriptovani, audit log nepromenljiv i proverljiv\n**Dependency / Note:** Preduslov za regulisane industrije",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S13",
+        "PROD",
+        "P1",
+        "Faza 3 - Enterprise Platform",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-11-29",
+      "position": 36,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-020",
+      "sprint": "S13",
+      "epic": "PROD",
+      "priority": "P1",
+      "initiative": "Faza 3 - Enterprise Platform",
+      "dod": "Svi zapisi enkriptovani, audit log nepromenljiv i proverljiv",
+      "dependencyNote": "Preduslov za regulisane industrije"
+    },
+    {
+      "id": "card_smr_prod_021",
+      "columnId": "col_s_backlog",
+      "title": "[PROD-021] Direct ERP konektori (SAP, Workday, Acumatica)",
+      "description": "**Sprint:** S17 (21 Dec–27 Dec 2026)\n**Epic:** PROD | **Initiative:** Faza 3 - Enterprise Platform\n**Owner:** Founder/Engineering | **Priority:** P2\n**Definition of Done:** Bar jedan konektor uspešno povlači šemu iz test ERP instance",
+      "storyPoints": 2,
+      "difficulty": "Easy",
+      "tags": [
+        "S17",
+        "PROD",
+        "P2",
+        "Faza 3 - Enterprise Platform",
+        "Founder/Engineering"
+      ],
+      "dueDate": "2026-12-27",
+      "position": 37,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "PROD-021",
+      "sprint": "S17",
+      "epic": "PROD",
+      "priority": "P2",
+      "initiative": "Faza 3 - Enterprise Platform",
+      "dod": "Bar jedan konektor uspešno povlači šemu iz test ERP instance",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_inv_001",
+      "columnId": "col_s_backlog",
+      "title": "[INV-001] Identifikovati 2-3 kandidata za Design Partnership",
+      "description": "**Sprint:** S00 (26–31 Aug 2026)\n**Epic:** INV | **Initiative:** Korak 1 - Design Partneri i grantovi\n**Owner:** Founder/Business | **Priority:** P0\n**Definition of Done:** Lista kandidata sa kontaktima potvrđena",
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "S00",
+        "INV",
+        "P0",
+        "Korak 1 - Design Partneri i grantovi",
+        "Founder/Business"
+      ],
+      "dueDate": "2026-08-31",
+      "position": 38,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "INV-001",
+      "sprint": "S00",
+      "epic": "INV",
+      "priority": "P0",
+      "initiative": "Korak 1 - Design Partneri i grantovi",
+      "dod": "Lista kandidata sa kontaktima potvrđena",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_inv_002",
+      "columnId": "col_s_backlog",
+      "title": "[INV-002] Prijava za Fond za inovacionu delatnost (Mini Grants/Smart Start)",
+      "description": "**Sprint:** S01 (31 Aug–06 Sep 2026)\n**Epic:** INV | **Initiative:** Korak 1 - Design Partneri i grantovi\n**Owner:** Founder/Business | **Priority:** P0\n**Definition of Done:** Prijava podneta pre roka konkursa\n**Dependency / Note:** Bespovratna sredstva, bez udela",
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "S01",
+        "INV",
+        "P0",
+        "Korak 1 - Design Partneri i grantovi",
+        "Founder/Business"
+      ],
+      "dueDate": "2026-09-06",
+      "position": 39,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "INV-002",
+      "sprint": "S01",
+      "epic": "INV",
+      "priority": "P0",
+      "initiative": "Korak 1 - Design Partneri i grantovi",
+      "dod": "Prijava podneta pre roka konkursa",
+      "dependencyNote": "Bespovratna sredstva, bez udela"
+    },
+    {
+      "id": "card_smr_inv_003",
+      "columnId": "col_s_backlog",
+      "title": "[INV-003] Priprema tehno-ekonomske analize za prijavu na fond",
+      "description": "**Sprint:** S01 (31 Aug–06 Sep 2026)\n**Epic:** INV | **Initiative:** Korak 1 - Design Partneri i grantovi\n**Owner:** Founder/Business | **Priority:** P1\n**Definition of Done:** Dokument spreman i priložen uz prijavu\n**Dependency / Note:** Zavisi od INV-002",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S01",
+        "INV",
+        "P1",
+        "Korak 1 - Design Partneri i grantovi",
+        "Founder/Business"
+      ],
+      "dueDate": "2026-09-06",
+      "position": 40,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "INV-003",
+      "sprint": "S01",
+      "epic": "INV",
+      "priority": "P1",
+      "initiative": "Korak 1 - Design Partneri i grantovi",
+      "dod": "Dokument spreman i priložen uz prijavu",
+      "dependencyNote": "Zavisi od INV-002"
+    },
+    {
+      "id": "card_smr_inv_004",
+      "columnId": "col_s_backlog",
+      "title": "[INV-004] Istražiti EIC Accelerator i Horizon pozive",
+      "description": "**Sprint:** S09 (26 Oct–01 Nov 2026)\n**Epic:** INV | **Initiative:** Korak 2 - EU fondovi\n**Owner:** Founder/Business | **Priority:** P2\n**Definition of Done:** Relevantni pozivi i rokovi identifikovani\n**Dependency / Note:** Nakon prvog pilot rezultata",
+      "storyPoints": 2,
+      "difficulty": "Easy",
+      "tags": [
+        "S09",
+        "INV",
+        "P2",
+        "Korak 2 - EU fondovi",
+        "Founder/Business"
+      ],
+      "dueDate": "2026-11-01",
+      "position": 41,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "INV-004",
+      "sprint": "S09",
+      "epic": "INV",
+      "priority": "P2",
+      "initiative": "Korak 2 - EU fondovi",
+      "dod": "Relevantni pozivi i rokovi identifikovani",
+      "dependencyNote": "Nakon prvog pilot rezultata"
+    },
+    {
+      "id": "card_smr_inv_005",
+      "columnId": "col_s_backlog",
+      "title": "[INV-005] Definisati evropski tržišni ugao (Data Sovereignty/EU AI Act)",
+      "description": "**Sprint:** S09 (26 Oct–01 Nov 2026)\n**Epic:** INV | **Initiative:** Korak 2 - EU fondovi\n**Owner:** Founder/Business | **Priority:** P2\n**Definition of Done:** Pozicioni pasus spreman za EU prijave",
+      "storyPoints": 2,
+      "difficulty": "Easy",
+      "tags": [
+        "S09",
+        "INV",
+        "P2",
+        "Korak 2 - EU fondovi",
+        "Founder/Business"
+      ],
+      "dueDate": "2026-11-01",
+      "position": 42,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "INV-005",
+      "sprint": "S09",
+      "epic": "INV",
+      "priority": "P2",
+      "initiative": "Korak 2 - EU fondovi",
+      "dod": "Pozicioni pasus spreman za EU prijave",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_inv_006",
+      "columnId": "col_s_backlog",
+      "title": "[INV-006] Mapirati listu angela (bivši CTO/osnivači ERP firmi)",
+      "description": "**Sprint:** S01 (31 Aug–06 Sep 2026)\n**Epic:** INV | **Initiative:** Korak 3 - Angel investitori\n**Owner:** Founder/Business | **Priority:** P0\n**Definition of Done:** Lista od bar 10 kontakata sa napomenama",
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "S01",
+        "INV",
+        "P0",
+        "Korak 3 - Angel investitori",
+        "Founder/Business"
+      ],
+      "dueDate": "2026-09-06",
+      "position": 43,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "INV-006",
+      "sprint": "S01",
+      "epic": "INV",
+      "priority": "P0",
+      "initiative": "Korak 3 - Angel investitori",
+      "dod": "Lista od bar 10 kontakata sa napomenama",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_inv_007",
+      "columnId": "col_s_backlog",
+      "title": "[INV-007] Pripremiti Executive One-Pager (PDF)",
+      "description": "**Sprint:** S00 (26–31 Aug 2026)\n**Epic:** INV | **Initiative:** Korak 3 - Angel investitori\n**Owner:** Founder/Business | **Priority:** P0\n**Definition of Done:** PDF spreman za slanje investitorima i partnerima\n**Dependency / Note:** Koristi se i za INV-001",
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "S00",
+        "INV",
+        "P0",
+        "Korak 3 - Angel investitori",
+        "Founder/Business"
+      ],
+      "dueDate": "2026-08-31",
+      "position": 44,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "INV-007",
+      "sprint": "S00",
+      "epic": "INV",
+      "priority": "P0",
+      "initiative": "Korak 3 - Angel investitori",
+      "dod": "PDF spreman za slanje investitorima i partnerima",
+      "dependencyNote": "Koristi se i za INV-001"
+    },
+    {
+      "id": "card_smr_inv_008",
+      "columnId": "col_s_backlog",
+      "title": "[INV-008] Pripremiti živi demo za investitorske sastanke",
+      "description": "**Sprint:** S00 (26–31 Aug 2026)\n**Epic:** INV | **Initiative:** Korak 3 - Angel investitori\n**Owner:** Founder/Product | **Priority:** P0\n**Definition of Done:** Demo radi bez grešaka u punom ekranu, 3-minutni tok\n**Dependency / Note:** Koristi postojeću React aplikaciju",
+      "storyPoints": 5,
+      "difficulty": "Hard",
+      "tags": [
+        "S00",
+        "INV",
+        "P0",
+        "Korak 3 - Angel investitori",
+        "Founder/Product"
+      ],
+      "dueDate": "2026-08-31",
+      "position": 45,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "INV-008",
+      "sprint": "S00",
+      "epic": "INV",
+      "priority": "P0",
+      "initiative": "Korak 3 - Angel investitori",
+      "dod": "Demo radi bez grešaka u punom ekranu, 3-minutni tok",
+      "dependencyNote": "Koristi postojeću React aplikaciju"
+    },
+    {
+      "id": "card_smr_inv_009",
+      "columnId": "col_s_backlog",
+      "title": "[INV-009] Pripremiti Pitch Deck (Team-Market Fit, Traction, Scalability)",
+      "description": "**Sprint:** S09 (26 Oct–01 Nov 2026)\n**Epic:** INV | **Initiative:** Korak 4 - VC fondovi\n**Owner:** Founder/Business | **Priority:** P1\n**Definition of Done:** Deck od 10-12 slajdova spreman za review",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S09",
+        "INV",
+        "P1",
+        "Korak 4 - VC fondovi",
+        "Founder/Business"
+      ],
+      "dueDate": "2026-11-01",
+      "position": 46,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "INV-009",
+      "sprint": "S09",
+      "epic": "INV",
+      "priority": "P1",
+      "initiative": "Korak 4 - VC fondovi",
+      "dod": "Deck od 10-12 slajdova spreman za review",
+      "dependencyNote": null
+    },
+    {
+      "id": "card_smr_inv_010",
+      "columnId": "col_s_backlog",
+      "title": "[INV-010] Prikupiti LOI od pilot klijenata",
+      "description": "**Sprint:** S05 (28 Sep–04 Oct 2026)\n**Epic:** INV | **Initiative:** Korak 4 - VC fondovi\n**Owner:** Founder/Business | **Priority:** P1\n**Definition of Done:** Bar jedan potpisan LOI pribavljen\n**Dependency / Note:** Zavisi od uspeha INV-001 pilota",
+      "storyPoints": 3,
+      "difficulty": "Medium",
+      "tags": [
+        "S05",
+        "INV",
+        "P1",
+        "Korak 4 - VC fondovi",
+        "Founder/Business"
+      ],
+      "dueDate": "2026-10-04",
+      "position": 47,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "INV-010",
+      "sprint": "S05",
+      "epic": "INV",
+      "priority": "P1",
+      "initiative": "Korak 4 - VC fondovi",
+      "dod": "Bar jedan potpisan LOI pribavljen",
+      "dependencyNote": "Zavisi od uspeha INV-001 pilota"
+    },
+    {
+      "id": "card_smr_inv_011",
+      "columnId": "col_s_backlog",
+      "title": "[INV-011] Kontaktirati regionalne VC fondove",
+      "description": "**Sprint:** S13 (23 Nov–29 Nov 2026)\n**Epic:** INV | **Initiative:** Korak 4 - VC fondovi\n**Owner:** Founder/Business | **Priority:** P2\n**Definition of Done:** Prvi sastanci zakazani\n**Dependency / Note:** Tek nakon prvog plaćenog ugovora",
+      "storyPoints": 2,
+      "difficulty": "Easy",
+      "tags": [
+        "S13",
+        "INV",
+        "P2",
+        "Korak 4 - VC fondovi",
+        "Founder/Business"
+      ],
+      "dueDate": "2026-11-29",
+      "position": 48,
+      "createdAt": "2026-08-27T19:17:27.719Z",
+      "responsibleId": "m1",
+      "accountableId": "m1",
+      "consultedIds": [],
+      "informedIds": [],
+      "progress": 0,
+      "phaseId": null,
+      "stream": null,
+      "taskId": "INV-011",
+      "sprint": "S13",
+      "epic": "INV",
+      "priority": "P2",
+      "initiative": "Korak 4 - VC fondovi",
+      "dod": "Prvi sastanci zakazani",
+      "dependencyNote": "Tek nakon prvog plaćenog ugovora"
     }
   ],
   "subtasks": [
-    { "id": "s1", "cardId": "card1", "title": "Define primary and foreign keys", "isCompleted": true, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "s2", "cardId": "card1", "title": "Create indexes for search optimization", "isCompleted": false, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "s3", "cardId": "card3", "title": "Configure JSON and CORS middleware", "isCompleted": true, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "s4", "cardId": "card3", "title": "Write card routes", "isCompleted": false, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "s5", "cardId": "card3", "title": "Write subtask routes", "isCompleted": false, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "s6", "cardId": "card4", "title": "Build Board.tsx component", "isCompleted": true, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "s7", "cardId": "card4", "title": "Implement HTML5 Drag and Drop", "isCompleted": false, "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "s8", "cardId": "card5", "title": "Configure tailwind.config or index.css", "isCompleted": true, "createdAt": "2026-07-31T10:00:00.000Z" }
+    {
+      "id": "s1",
+      "cardId": "card1",
+      "title": "Define primary and foreign keys",
+      "isCompleted": true,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "s2",
+      "cardId": "card1",
+      "title": "Create indexes for search optimization",
+      "isCompleted": false,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "s3",
+      "cardId": "card3",
+      "title": "Configure JSON and CORS middleware",
+      "isCompleted": true,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "s4",
+      "cardId": "card3",
+      "title": "Write card routes",
+      "isCompleted": false,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "s5",
+      "cardId": "card3",
+      "title": "Write subtask routes",
+      "isCompleted": false,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "s6",
+      "cardId": "card4",
+      "title": "Build Board.tsx component",
+      "isCompleted": true,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "s7",
+      "cardId": "card4",
+      "title": "Implement HTML5 Drag and Drop",
+      "isCompleted": false,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "s8",
+      "cardId": "card5",
+      "title": "Configure tailwind.config or index.css",
+      "isCompleted": true,
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "sub_card_pers_gov_002_dod",
+      "cardId": "card_pers_gov_002",
+      "title": "DoD: Legal/IP review",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_gov_002_note",
+      "cardId": "card_pers_gov_002",
+      "title": "Note: Pre komercijalizacije",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_prod_001_dod",
+      "cardId": "card_pers_prod_001",
+      "title": "DoD: Scope freeze",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_prod_001_note",
+      "cardId": "card_pers_prod_001",
+      "title": "Note: Osnova svih sprintova",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_bus_001_dod",
+      "cardId": "card_pers_bus_001",
+      "title": "DoD: ICP v1",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_bus_001_note",
+      "cardId": "card_pers_bus_001",
+      "title": "Note: SI, ERP/integration, regulated enterprise",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_bus_002_dod",
+      "cardId": "card_pers_bus_002",
+      "title": "DoD: 20 target accounts",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_fund_001_dod",
+      "cardId": "card_pers_fund_001",
+      "title": "DoD: Funding calendar",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_ops_001_dod",
+      "cardId": "card_pers_ops_001",
+      "title": "DoD: Company decision",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_bus_003_dod",
+      "cardId": "card_pers_bus_003",
+      "title": "DoD: Messaging v1",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_tech_001_dod",
+      "cardId": "card_pers_tech_001",
+      "title": "DoD: Architecture v1",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_tech_002_dod",
+      "cardId": "card_pers_tech_002",
+      "title": "DoD: Environment baseline",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_tech_003_dod",
+      "cardId": "card_pers_tech_003",
+      "title": "DoD: CI green",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_prod_002_dod",
+      "cardId": "card_pers_prod_002",
+      "title": "DoD: Data model approved",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_bus_004_dod",
+      "cardId": "card_pers_bus_004",
+      "title": "DoD: 5 interviews",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_prod_003_dod",
+      "cardId": "card_pers_prod_003",
+      "title": "DoD: User can create project",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_prod_004_dod",
+      "cardId": "card_pers_prod_004",
+      "title": "DoD: Schema profiling works",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_prod_005_dod",
+      "cardId": "card_pers_prod_005",
+      "title": "DoD: Benchmark baseline",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_prod_006_dod",
+      "cardId": "card_pers_prod_006",
+      "title": "DoD: Explainable mapping",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_bus_005_dod",
+      "cardId": "card_pers_bus_005",
+      "title": "DoD: 10 interviews",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_prod_007_dod",
+      "cardId": "card_pers_prod_007",
+      "title": "DoD: Mapping review complete",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_prod_008_dod",
+      "cardId": "card_pers_prod_008",
+      "title": "DoD: Bulk action works",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_prod_009_dod",
+      "cardId": "card_pers_prod_009",
+      "title": "DoD: 4 generators pass smoke tests",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_prod_010_dod",
+      "cardId": "card_pers_prod_010",
+      "title": "DoD: Generated tests run",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_bus_006_dod",
+      "cardId": "card_pers_bus_006",
+      "title": "DoD: 3 validated use cases",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_tech_004_dod",
+      "cardId": "card_pers_tech_004",
+      "title": "DoD: Core tests green",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_tech_005_dod",
+      "cardId": "card_pers_tech_005",
+      "title": "DoD: Baseline metrics",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_prod_011_dod",
+      "cardId": "card_pers_prod_011",
+      "title": "DoD: Export/import validation",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_bus_007_dod",
+      "cardId": "card_pers_bus_007",
+      "title": "DoD: Sales pack v1",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_bus_008_dod",
+      "cardId": "card_pers_bus_008",
+      "title": "DoD: 2 demos",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_tech_006_dod",
+      "cardId": "card_pers_tech_006",
+      "title": "DoD: Pilot environment live",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_tech_007_dod",
+      "cardId": "card_pers_tech_007",
+      "title": "DoD: Restore proven",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_sec_001_dod",
+      "cardId": "card_pers_sec_001",
+      "title": "DoD: Security overview",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_comm_001_dod",
+      "cardId": "card_pers_comm_001",
+      "title": "DoD: Pilot offer ready",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_fund_002_dod",
+      "cardId": "card_pers_fund_002",
+      "title": "DoD: Application draft",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_bus_009_dod",
+      "cardId": "card_pers_bus_009",
+      "title": "DoD: 10 outreaches",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_bus_010_dod",
+      "cardId": "card_pers_bus_010",
+      "title": "DoD: 2 demos",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_prod_012_dod",
+      "cardId": "card_pers_prod_012",
+      "title": "DoD: Release candidate",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_ops_002_dod",
+      "cardId": "card_pers_ops_002",
+      "title": "DoD: Operational accounts",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_fund_003_dod",
+      "cardId": "card_pers_fund_003",
+      "title": "DoD: Submitted",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_fund_003_note",
+      "cardId": "card_pers_fund_003",
+      "title": "Note: Deadline 13 Oct 2026",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_tech_008_dod",
+      "cardId": "card_pers_tech_008",
+      "title": "DoD: Pilot RC approved",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_legal_001_dod",
+      "cardId": "card_pers_legal_001",
+      "title": "DoD: Contract ready",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_bus_011_dod",
+      "cardId": "card_pers_bus_011",
+      "title": "DoD: Qualified opportunity",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_cus_001_dod",
+      "cardId": "card_pers_cus_001",
+      "title": "DoD: Real customer data processed",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_cus_002_dod",
+      "cardId": "card_pers_cus_002",
+      "title": "DoD: Approved mappings",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_met_001_dod",
+      "cardId": "card_pers_met_001",
+      "title": "DoD: Metrics dashboard/log",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_prod_013_dod",
+      "cardId": "card_pers_prod_013",
+      "title": "DoD: Issue-to-product log",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_cus_003_dod",
+      "cardId": "card_pers_cus_003",
+      "title": "DoD: End-to-end result",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_prod_014_dod",
+      "cardId": "card_pers_prod_014",
+      "title": "DoD: Artifacts accepted",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_met_002_dod",
+      "cardId": "card_pers_met_002",
+      "title": "DoD: ROI evidence",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_sales_001_dod",
+      "cardId": "card_pers_sales_001",
+      "title": "DoD: Commercial proposal",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_cus_004_dod",
+      "cardId": "card_pers_cus_004",
+      "title": "DoD: Pilot acceptance",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_met_003_dod",
+      "cardId": "card_pers_met_003",
+      "title": "DoD: Customer report",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_sales_002_dod",
+      "cardId": "card_pers_sales_002",
+      "title": "DoD: Proposal sent",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.983Z"
+    },
+    {
+      "id": "sub_card_pers_bus_012_dod",
+      "cardId": "card_pers_bus_012",
+      "title": "DoD: Published/approved case study",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_fund_004_dod",
+      "cardId": "card_pers_fund_004",
+      "title": "DoD: Data room v1",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_fin_001_dod",
+      "cardId": "card_pers_fin_001",
+      "title": "DoD: Model v1",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_prod_015_dod",
+      "cardId": "card_pers_prod_015",
+      "title": "DoD: Production V1",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_ops_003_dod",
+      "cardId": "card_pers_ops_003",
+      "title": "DoD: Operational finance",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_sales_003_dod",
+      "cardId": "card_pers_sales_003",
+      "title": "DoD: Funnel dashboard",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_gate_001_dod",
+      "cardId": "card_pers_gate_001",
+      "title": "DoD: 90-day decision memo",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_gate_002_dod",
+      "cardId": "card_pers_gate_002",
+      "title": "DoD: Go/Pivot decision",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_dec_001_dod",
+      "cardId": "card_pers_dec_001",
+      "title": "DoD: V1.1",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_dec_002_dod",
+      "cardId": "card_pers_dec_002",
+      "title": "DoD: 2–3 paying customers",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_dec_003_dod",
+      "cardId": "card_pers_dec_003",
+      "title": "DoD: Reference asset",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_jan_001_dod",
+      "cardId": "card_pers_jan_001",
+      "title": "DoD: Sales playbook",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_jan_002_dod",
+      "cardId": "card_pers_jan_002",
+      "title": "DoD: Funnel KPI baseline",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_jan_003_dod",
+      "cardId": "card_pers_jan_003",
+      "title": "DoD: Productized backlog",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_feb_001_dod",
+      "cardId": "card_pers_feb_001",
+      "title": "DoD: Enterprise baseline",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_feb_002_dod",
+      "cardId": "card_pers_feb_002",
+      "title": "DoD: Connector live",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_feb_003_dod",
+      "cardId": "card_pers_feb_003",
+      "title": "DoD: Security pack",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_mar_001_dod",
+      "cardId": "card_pers_mar_001",
+      "title": "DoD: Investor ready",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_mar_002_dod",
+      "cardId": "card_pers_mar_002",
+      "title": "DoD: Traction gate",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_mar_003_dod",
+      "cardId": "card_pers_mar_003",
+      "title": "DoD: Funding ask",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_apr_001_dod",
+      "cardId": "card_pers_apr_001",
+      "title": "DoD: 60 investors mapped",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_apr_002_dod",
+      "cardId": "card_pers_apr_002",
+      "title": "DoD: Investor pipeline",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_may_001_dod",
+      "cardId": "card_pers_may_001",
+      "title": "DoD: Active round",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "sub_card_pers_jun_001_dod",
+      "cardId": "card_pers_jun_001",
+      "title": "DoD: Round closed",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:08:40.984Z"
+    },
+    {
+      "id": "s_7yfubwhwy",
+      "cardId": "card_pers_gov_001",
+      "title": "Analyze technical scope for \"[GOV-001] Proveriti ownership source code-a, dokumentacije i postojećih ideja\"",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:11:08.971Z"
+    },
+    {
+      "id": "s_fh8oxgwjf",
+      "cardId": "card_pers_gov_001",
+      "title": "Implement feature components & data handlers",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:11:09.093Z"
+    },
+    {
+      "id": "s_h9vhhtmxk",
+      "cardId": "card_pers_gov_001",
+      "title": "Execute unit testing & QA validation",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:11:09.175Z"
+    },
+    {
+      "id": "s_cd3mlaetp",
+      "cardId": "card_pers_gov_001",
+      "title": "Update SpecDev documentation and merge code",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T17:11:09.254Z"
+    },
+    {
+      "id": "s_iy8ui5qhy",
+      "cardId": "card_smr_gov_013",
+      "title": "Analyze technical scope for \"[GOV-013] Uslovi korišćenja i politika privatnosti (developer tier)\"",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T19:24:45.536Z"
+    },
+    {
+      "id": "s_cbjb8urab",
+      "cardId": "card_smr_gov_013",
+      "title": "Implement feature components & data handlers",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T19:24:45.612Z"
+    },
+    {
+      "id": "s_a221scrmr",
+      "cardId": "card_smr_gov_013",
+      "title": "Execute unit testing & QA validation",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T19:24:45.689Z"
+    },
+    {
+      "id": "s_r5u9yng80",
+      "cardId": "card_smr_gov_013",
+      "title": "Update SpecDev documentation and merge code",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T19:24:45.771Z"
+    },
+    {
+      "id": "s_52hf3ltn7",
+      "cardId": "card_smr_gov_008",
+      "title": "Pripremiti pravnu/administrativnu dokumentaciju",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T19:32:41.087Z"
+    },
+    {
+      "id": "s_5klk8h1pw",
+      "cardId": "card_smr_gov_008",
+      "title": "Uskladiti sa zakonodavnim zahtevima i savetnikom",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T19:32:41.167Z"
+    },
+    {
+      "id": "s_oxxar2r6t",
+      "cardId": "card_smr_gov_008",
+      "title": "Podneti zahtev / potpisati ugovor",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T19:32:41.248Z"
+    },
+    {
+      "id": "s_thkz6wtn2",
+      "cardId": "card_smr_gov_008",
+      "title": "Arhivirati potvrdu i ažurirati governance log",
+      "isCompleted": false,
+      "createdAt": "2026-08-27T19:32:41.331Z"
+    }
   ],
   "comments": [
-    { "id": "c1", "cardId": "card4", "author": "Slaviša", "text": "Drag and Drop works great on desktop! Need to test mobile devices as well.", "createdAt": "2026-07-31T10:00:00.000Z" },
-    { "id": "c2", "cardId": "card1", "author": "Ana", "text": "Finished defining schema for SQLite. Everything is ready for migrations.", "createdAt": "2026-07-31T10:00:00.000Z" }
+    {
+      "id": "c1",
+      "cardId": "card4",
+      "author": "Slaviša",
+      "text": "Drag and Drop works great on desktop! Need to test mobile devices as well.",
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    },
+    {
+      "id": "c2",
+      "cardId": "card1",
+      "author": "Ana",
+      "text": "Finished defining schema for SQLite. Everything is ready for migrations.",
+      "createdAt": "2026-07-31T10:00:00.000Z"
+    }
   ],
-  "notifications": [],
+  "notifications": [
+    {
+      "id": "notif_aci593er4",
+      "message": "Added subtask \"Arhivirati potvrdu i ažurirati governance log\" to card \"[GOV-008] Razmotriti osnivanje stranog entiteta (Delaware C-Corp / Estonia)\"",
+      "createdAt": "2026-08-27T19:32:41.334Z",
+      "type": "create",
+      "boardId": "b_startup_roadmap",
+      "read": false
+    },
+    {
+      "id": "notif_cvekubyyb",
+      "message": "Added subtask \"Podneti zahtev / potpisati ugovor\" to card \"[GOV-008] Razmotriti osnivanje stranog entiteta (Delaware C-Corp / Estonia)\"",
+      "createdAt": "2026-08-27T19:32:41.251Z",
+      "type": "create",
+      "boardId": "b_startup_roadmap",
+      "read": false
+    },
+    {
+      "id": "notif_oux1mrhfx",
+      "message": "Added subtask \"Uskladiti sa zakonodavnim zahtevima i savetnikom\" to card \"[GOV-008] Razmotriti osnivanje stranog entiteta (Delaware C-Corp / Estonia)\"",
+      "createdAt": "2026-08-27T19:32:41.170Z",
+      "type": "create",
+      "boardId": "b_startup_roadmap",
+      "read": false
+    },
+    {
+      "id": "notif_2hpss6lj6",
+      "message": "Added subtask \"Pripremiti pravnu/administrativnu dokumentaciju\" to card \"[GOV-008] Razmotriti osnivanje stranog entiteta (Delaware C-Corp / Estonia)\"",
+      "createdAt": "2026-08-27T19:32:41.090Z",
+      "type": "create",
+      "boardId": "b_startup_roadmap",
+      "read": false
+    },
+    {
+      "id": "notif_03bpvw4dj",
+      "message": "Updated card \"[GOV-008] Razmotriti osnivanje stranog entiteta (Delaware C-Corp / Estonia)\"",
+      "createdAt": "2026-08-27T19:32:41.006Z",
+      "type": "update",
+      "boardId": "b_startup_roadmap",
+      "read": false
+    },
+    {
+      "id": "notif_xgvrznmx8",
+      "message": "Updated card \"[GOV-008] Razmotriti osnivanje stranog entiteta (Delaware C-Corp / Estonia)\"",
+      "createdAt": "2026-08-27T19:32:40.232Z",
+      "type": "update",
+      "boardId": "b_startup_roadmap",
+      "read": false
+    },
+    {
+      "id": "notif_wc6buu50m",
+      "message": "Added subtask \"Update SpecDev documentation and merge code\" to card \"[GOV-013] Uslovi korišćenja i politika privatnosti (developer tier)\"",
+      "createdAt": "2026-08-27T19:24:45.774Z",
+      "type": "create",
+      "boardId": "b_startup_roadmap",
+      "read": false
+    },
+    {
+      "id": "notif_lmnksb1fi",
+      "message": "Added subtask \"Execute unit testing & QA validation\" to card \"[GOV-013] Uslovi korišćenja i politika privatnosti (developer tier)\"",
+      "createdAt": "2026-08-27T19:24:45.692Z",
+      "type": "create",
+      "boardId": "b_startup_roadmap",
+      "read": false
+    },
+    {
+      "id": "notif_utp5u34lq",
+      "message": "Added subtask \"Implement feature components & data handlers\" to card \"[GOV-013] Uslovi korišćenja i politika privatnosti (developer tier)\"",
+      "createdAt": "2026-08-27T19:24:45.615Z",
+      "type": "create",
+      "boardId": "b_startup_roadmap",
+      "read": false
+    },
+    {
+      "id": "notif_9ub7ux5em",
+      "message": "Added subtask \"Analyze technical scope for \"[GOV-013] Uslovi korišćenja i politika privatnosti (developer tier)\"\" to card \"[GOV-013] Uslovi korišćenja i politika privatnosti (developer tier)\"",
+      "createdAt": "2026-08-27T19:24:45.539Z",
+      "type": "create",
+      "boardId": "b_startup_roadmap",
+      "read": false
+    },
+    {
+      "id": "notif_0dy7s55zx",
+      "message": "Updated card \"[GOV-013] Uslovi korišćenja i politika privatnosti (developer tier)\"",
+      "createdAt": "2026-08-27T19:24:45.457Z",
+      "type": "update",
+      "boardId": "b_startup_roadmap",
+      "read": false
+    },
+    {
+      "id": "notif_qx59sizcj",
+      "message": "Updated card \"[GOV-013] Uslovi korišćenja i politika privatnosti (developer tier)\"",
+      "createdAt": "2026-08-27T19:24:44.975Z",
+      "type": "update",
+      "boardId": "b_startup_roadmap",
+      "read": false
+    },
+    {
+      "id": "notif_9gi0te8ha",
+      "message": "Created new board \"startup\"",
+      "createdAt": "2026-08-27T18:48:19.218Z",
+      "type": "create",
+      "boardId": "b_5xlhcsp2n",
+      "read": false
+    },
+    {
+      "id": "notif_av0kzt0n1",
+      "message": "Created new column \"Canceled\"",
+      "createdAt": "2026-08-27T18:21:32.566Z",
+      "type": "create",
+      "boardId": "b1",
+      "read": false
+    },
+    {
+      "id": "notif_nx9nh9iwu",
+      "message": "Created new column \"Verified\"",
+      "createdAt": "2026-08-27T18:20:33.456Z",
+      "type": "create",
+      "boardId": "b1",
+      "read": false
+    },
+    {
+      "id": "notif_59e1ofdmc",
+      "message": "Updated card \"[PROD-001] Zaključati Pilot V1 scope: MUST / SHOULD / LATER\"",
+      "createdAt": "2026-08-27T18:19:44.995Z",
+      "type": "update",
+      "boardId": "b1",
+      "read": false
+    },
+    {
+      "id": "notif_39awnxao0",
+      "message": "Updated card \"[GOV-001] Proveriti ownership source code-a, dokumentacije i postojećih ideja\"",
+      "createdAt": "2026-08-27T18:19:40.028Z",
+      "type": "update",
+      "boardId": "b1",
+      "read": false
+    },
+    {
+      "id": "notif_11fkljwwf",
+      "message": "Updated card \"[GOV-002] Proveriti obaveze prema sadašnjem poslodavcu i eventualni konflikt interesa\"",
+      "createdAt": "2026-08-27T18:19:36.351Z",
+      "type": "update",
+      "boardId": "b1",
+      "read": false
+    },
+    {
+      "id": "notif_xmgryrhf3",
+      "message": "Updated card \"[GOV-002] Proveriti obaveze prema sadašnjem poslodavcu i eventualni konflikt interesa\"",
+      "createdAt": "2026-08-27T18:19:34.423Z",
+      "type": "update",
+      "boardId": "b1",
+      "read": false
+    },
+    {
+      "id": "notif_i9vfh3lv2",
+      "message": "Updated card \"[GOV-001] Proveriti ownership source code-a, dokumentacije i postojećih ideja\"",
+      "createdAt": "2026-08-27T18:19:29.004Z",
+      "type": "update",
+      "boardId": "b1",
+      "read": false
+    },
+    {
+      "id": "notif_3scsv4owh",
+      "message": "Added subtask \"Update SpecDev documentation and merge code\" to card \"[GOV-001] Proveriti ownership source code-a, dokumentacije i postojećih ideja\"",
+      "createdAt": "2026-08-27T17:11:09.257Z",
+      "type": "create",
+      "boardId": "b1",
+      "read": false
+    },
+    {
+      "id": "notif_y59d8j8fw",
+      "message": "Added subtask \"Execute unit testing & QA validation\" to card \"[GOV-001] Proveriti ownership source code-a, dokumentacije i postojećih ideja\"",
+      "createdAt": "2026-08-27T17:11:09.177Z",
+      "type": "create",
+      "boardId": "b1",
+      "read": false
+    },
+    {
+      "id": "notif_hrrzxhhgt",
+      "message": "Added subtask \"Implement feature components & data handlers\" to card \"[GOV-001] Proveriti ownership source code-a, dokumentacije i postojećih ideja\"",
+      "createdAt": "2026-08-27T17:11:09.095Z",
+      "type": "create",
+      "boardId": "b1",
+      "read": false
+    },
+    {
+      "id": "notif_olgkucf70",
+      "message": "Added subtask \"Analyze technical scope for \"[GOV-001] Proveriti ownership source code-a, dokumentacije i postojećih ideja\"\" to card \"[GOV-001] Proveriti ownership source code-a, dokumentacije i postojećih ideja\"",
+      "createdAt": "2026-08-27T17:11:08.975Z",
+      "type": "create",
+      "boardId": "b1",
+      "read": false
+    },
+    {
+      "id": "notif_dhsly44ua",
+      "message": "Updated card \"[GOV-001] Proveriti ownership source code-a, dokumentacije i postojećih ideja\"",
+      "createdAt": "2026-08-27T17:11:08.695Z",
+      "type": "update",
+      "boardId": "b1",
+      "read": false
+    },
+    {
+      "id": "notif_zmva70z1b",
+      "message": "Updated card \"[GOV-001] Proveriti ownership source code-a, dokumentacije i postojećih ideja\"",
+      "createdAt": "2026-08-27T17:11:08.163Z",
+      "type": "update",
+      "boardId": "b1",
+      "read": false
+    },
+    {
+      "id": "notif_mfj24vto4",
+      "message": "Updated card \"[GOV-001] Proveriti ownership source code-a, dokumentacije i postojećih ideja\"",
+      "createdAt": "2026-08-27T17:11:03.590Z",
+      "type": "update",
+      "boardId": "b1",
+      "read": false
+    },
+    {
+      "id": "notif_kcv147hl0",
+      "message": "Updated card \"[GOV-001] Proveriti ownership source code-a, dokumentacije i postojećih ideja\"",
+      "createdAt": "2026-08-27T17:10:59.953Z",
+      "type": "update",
+      "boardId": "b1",
+      "read": false
+    },
+    {
+      "id": "notif_p83jrvxwh",
+      "message": "Updated card \"[GOV-001] Proveriti ownership source code-a, dokumentacije i postojećih ideja\"",
+      "createdAt": "2026-08-27T17:10:51.140Z",
+      "type": "update",
+      "boardId": "b1",
+      "read": false
+    },
+    {
+      "id": "notif_gxrayp76c",
+      "message": "Updated card \"[GOV-001] Proveriti ownership source code-a, dokumentacije i postojećih ideja\"",
+      "createdAt": "2026-08-27T17:10:45.886Z",
+      "type": "update",
+      "boardId": "b1",
+      "read": false
+    }
+  ],
   "specs": [
     {
       "id": "spec_1",
@@ -301,7 +3510,10 @@
           "status": "In Progress"
         }
       ],
-      "linkedCardIds": ["card1", "card3"],
+      "linkedCardIds": [
+        "card1",
+        "card3"
+      ],
       "author": "Marko P.",
       "createdAt": "2026-07-20T10:00:00.000Z",
       "updatedAt": "2026-07-25T14:30:00.000Z"
@@ -337,7 +3549,10 @@
           "status": "Passed"
         }
       ],
-      "linkedCardIds": ["card_r1", "card_r4"],
+      "linkedCardIds": [
+        "card_r1",
+        "card_r4"
+      ],
       "author": "Ana S.",
       "createdAt": "2026-07-28T09:00:00.000Z",
       "updatedAt": "2026-07-28T09:00:00.000Z"

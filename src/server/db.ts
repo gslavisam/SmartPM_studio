@@ -158,8 +158,10 @@ const SPECIALIZED_COLUMNS: Column[] = [
   { id: 'col5', boardId: 'b2', name: 'To Do', position: 0, createdAt: new Date().toISOString() },
   { id: 'col6', boardId: 'b2', name: 'In Progress', position: 1, createdAt: new Date().toISOString() },
   { id: 'col7', boardId: 'b2', name: 'Done', position: 2, createdAt: new Date().toISOString() },
-  { id: 'col8', boardId: 'b1', name: 'To Do', position: 0, createdAt: new Date().toISOString() },
-  { id: 'col9', boardId: 'b1', name: 'Done', position: 1, createdAt: new Date().toISOString() }
+  { id: 'col_p_blocked', boardId: 'b1', name: '🚫 Blocked', position: 0, createdAt: new Date().toISOString() },
+  { id: 'col8', boardId: 'b1', name: '📋 Backlog & To Do', position: 1, createdAt: new Date().toISOString() },
+  { id: 'col_p_inprog', boardId: 'b1', name: '⚡ In Progress', position: 2, createdAt: new Date().toISOString() },
+  { id: 'col9', boardId: 'b1', name: '✅ Done', position: 3, createdAt: new Date().toISOString() }
 ];
 
 const SPECIALIZED_CARDS: Card[] = [
@@ -397,6 +399,111 @@ export function readDb(): Schema {
       }
     });
 
+    // Populate explicit PM/Agile attributes on existing cards if missing
+    if (parsed.cards && Array.isArray(parsed.cards)) {
+      parsed.cards.forEach((card: Card) => {
+        let cardModified = false;
+
+        // 1. Task ID
+        if (!card.taskId) {
+          const idMatch = card.title?.match(/\[([A-Z0-9_\-]+)\]/);
+          if (idMatch) {
+            card.taskId = idMatch[1];
+            cardModified = true;
+          } else {
+            const tagId = card.tags?.find(t => /^[A-Z]{2,6}-\d{3,4}$/.test(t));
+            if (tagId) {
+              card.taskId = tagId;
+              cardModified = true;
+            }
+          }
+        }
+
+        // 2. Sprint
+        if (!card.sprint) {
+          const sprintTag = card.tags?.find(t => /^W\d{2}$/i.test(t) || /^(DEC|JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV)/i.test(t));
+          if (sprintTag) {
+            card.sprint = sprintTag.toUpperCase();
+            cardModified = true;
+          } else {
+            const descSprintMatch = card.description?.match(/\*\*Sprint:\*\*\s*([A-Za-z0-9–\s]+)/);
+            if (descSprintMatch) {
+              card.sprint = descSprintMatch[1].split(' ')[0].trim().toUpperCase();
+              cardModified = true;
+            }
+          }
+        }
+
+        // 3. Epic
+        if (!card.epic) {
+          const epicDescMatch = card.description?.match(/\*\*Epic:\*\*\s*([A-Za-z0-9_\-]+)/);
+          if (epicDescMatch) {
+            card.epic = epicDescMatch[1].trim().toUpperCase();
+            cardModified = true;
+          } else {
+            const knownEpics = ['GOV', 'PROD', 'TECH', 'BUS', 'FUND', 'OPS', 'SEC', 'COMM', 'LEGAL', 'CUSTOMER', 'MEASURE', 'SALES', 'FIN', 'GATE'];
+            const foundEpic = card.tags?.find(t => knownEpics.includes(t.toUpperCase()));
+            if (foundEpic) {
+              card.epic = foundEpic.toUpperCase();
+              cardModified = true;
+            }
+          }
+        }
+
+        // 4. Priority
+        if (!card.priority) {
+          const prioTag = card.tags?.find(t => /^P[0-3]$/i.test(t));
+          if (prioTag) {
+            card.priority = prioTag.toUpperCase();
+            cardModified = true;
+          } else {
+            const descPrioMatch = card.description?.match(/\*\*Priority:\*\*\s*(P[0-3])/i);
+            if (descPrioMatch) {
+              card.priority = descPrioMatch[1].toUpperCase();
+              cardModified = true;
+            } else if (card.difficulty === 'Hard') {
+              card.priority = 'P0';
+              cardModified = true;
+            } else if (card.difficulty === 'Medium') {
+              card.priority = 'P1';
+              cardModified = true;
+            }
+          }
+        }
+
+        // 5. Initiative
+        if (!card.initiative) {
+          const initMatch = card.description?.match(/\*\*Initiative:\*\*\s*([^\n|]+)/);
+          if (initMatch) {
+            card.initiative = initMatch[1].trim();
+            cardModified = true;
+          }
+        }
+
+        // 6. DoD
+        if (!card.dod) {
+          const dodMatch = card.description?.match(/\*\*Definition of Done:\*\*\s*([^\n|]+)/);
+          if (dodMatch) {
+            card.dod = dodMatch[1].trim();
+            cardModified = true;
+          }
+        }
+
+        // 7. Dependency / Note
+        if (!card.dependencyNote) {
+          const noteMatch = card.description?.match(/\*\*Dependency \/ Note:\*\*\s*([^\n]+)/);
+          if (noteMatch) {
+            card.dependencyNote = noteMatch[1].trim();
+            cardModified = true;
+          }
+        }
+
+        if (cardModified) {
+          modified = true;
+        }
+      });
+    }
+
     if (modified) {
       writeDb(parsed);
     }
@@ -416,3 +523,35 @@ export function writeDb(data: Schema) {
     console.error('Error writing DB:', err);
   }
 }
+
+export function resetToDefault(): Schema {
+  const freshDb: Schema = {
+    projects: DEFAULT_PROJECTS,
+    boards: [
+      { id: 'b1', projectId: 'p3', name: 'Personal 🏠', createdAt: new Date().toISOString(), members: DEFAULT_TEAM_MEMBERS },
+      { id: 'b2', projectId: 'p2', name: 'Work 💼', createdAt: new Date().toISOString(), members: DEFAULT_TEAM_MEMBERS },
+      ...SPECIALIZED_BOARDS
+    ],
+    columns: SPECIALIZED_COLUMNS,
+    cards: SPECIALIZED_CARDS,
+    subtasks: [
+      { id: 's1', cardId: 'card1', title: 'Define primary and foreign keys', isCompleted: true, createdAt: new Date().toISOString() },
+      { id: 's2', cardId: 'card1', title: 'Create indexes for search optimization', isCompleted: false, createdAt: new Date().toISOString() },
+      { id: 's3', cardId: 'card3', title: 'Configure JSON and CORS middleware', isCompleted: true, createdAt: new Date().toISOString() },
+      { id: 's4', cardId: 'card3', title: 'Write card routes', isCompleted: false, createdAt: new Date().toISOString() },
+      { id: 's5', cardId: 'card3', title: 'Write subtask routes', isCompleted: false, createdAt: new Date().toISOString() },
+      { id: 's6', cardId: 'card4', title: 'Build Board.tsx component', isCompleted: true, createdAt: new Date().toISOString() },
+      { id: 's7', cardId: 'card4', title: 'Implement HTML5 Drag and Drop', isCompleted: false, createdAt: new Date().toISOString() },
+      { id: 's8', cardId: 'card5', title: 'Configure tailwind.config or index.css', isCompleted: true, createdAt: new Date().toISOString() }
+    ],
+    comments: [
+      { id: 'c1', cardId: 'card4', author: 'Slaviša', text: 'Drag and Drop works great on desktop! Need to test mobile devices as well.', createdAt: new Date().toISOString() },
+      { id: 'c2', cardId: 'card1', author: 'Ana', text: 'Finished defining schema for SQLite. Everything is ready for migrations.', createdAt: new Date().toISOString() }
+    ],
+    notifications: [],
+    specs: DEFAULT_SPECS
+  };
+  writeDb(freshDb);
+  return freshDb;
+}
+

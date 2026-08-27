@@ -10,10 +10,19 @@ import SpecDevModal from './SpecDevModal.tsx';
 import { HelpModal } from './HelpModal.tsx';
 import { ProgramOverview } from './ProgramOverview.tsx';
 import { PmoAiToolkitModal } from './PmoAiToolkitModal.tsx';
-import { Sparkles, Plus, Layers, AlertCircle, RefreshCw, FolderPlus, Trash2, X, LayoutGrid, Trello, TrendingUp, Users, CheckCircle2, Calendar, Clock, Activity, Briefcase, Database, Milestone, ArrowRight, Sliders, Check, Sun, Moon, Bell, Bot, FileCode2, ChevronDown, MoreVertical, Wrench, ChevronLeft, ChevronRight, PanelRightClose, PanelRightOpen, BarChart3, PieChart, UserCheck, Webhook, GitPullRequest, Zap, Code2, CheckSquare, HelpCircle, Building2 } from 'lucide-react';
+import { TableView } from './TableView.tsx';
+import { Sparkles, Plus, Layers, AlertCircle, RefreshCw, FolderPlus, Trash2, X, LayoutGrid, Trello, TrendingUp, Users, CheckCircle2, Calendar, Clock, Activity, Briefcase, Database, Milestone, ArrowRight, Sliders, Check, Sun, Moon, Bell, Bot, FileCode2, ChevronDown, MoreVertical, Wrench, ChevronLeft, ChevronRight, PanelRightClose, PanelRightOpen, BarChart3, PieChart, UserCheck, Webhook, GitPullRequest, Zap, Code2, CheckSquare, HelpCircle, Building2, LogOut, List } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 export default function Board() {
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(() => {
+    return localStorage.getItem('isLoggedIn') === 'true';
+  });
+  const [loginUsername, setLoginUsername] = useState('Slaviša G.');
+  const [loginPassword, setLoginPassword] = useState('admin');
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [loginError, setLoginError] = useState('');
+
   const [projects, setProjects] = useState<ProjectType[]>([]);
   const [selectedProjectId, setSelectedProjectId] = useState<string>('');
   const [isCreatingProject, setIsCreatingProject] = useState(false);
@@ -75,8 +84,8 @@ export default function Board() {
     }
   }, [selectedBoardId, isNotificationsOpen]);
 
-  // Active view tab (Program, Roadmap/Project, Bento Dashboard or Kanban)
-  const [activeTab, setActiveTab] = useState<'program' | 'roadmap' | 'dashboard' | 'kanban'>('program');
+  // Active view tab (Program, Roadmap/Project, Bento Dashboard, Kanban or Table)
+  const [activeTab, setActiveTab] = useState<'program' | 'roadmap' | 'dashboard' | 'kanban' | 'table'>('program');
   const [allCardsList, setAllCardsList] = useState<CardType[]>([]);
   const [allColumnsList, setAllColumnsList] = useState<ColumnType[]>([]);
 
@@ -121,11 +130,67 @@ export default function Board() {
   const [newMemberName, setNewMemberName] = useState('');
   const [newMemberRole, setNewMemberRole] = useState('');
 
-  // P1 Team Member & P2 Strategic Filters State
+  const handleLogout = async () => {
+    if (window.confirm("Are you sure you want to log out? This will reset the workspace database to initial defaults for a clean next session.")) {
+      try {
+        const res = await fetch('/api/reset', { method: 'POST' });
+        if (res.ok) {
+          localStorage.removeItem('isLoggedIn');
+          setIsLoggedIn(false);
+          setProjects([]);
+          setBoards([]);
+          setColumns([]);
+          setCards([]);
+          setSubtasks([]);
+          setSelectedProjectId('');
+          setSelectedBoardId('');
+        } else {
+          console.error("Failed to reset database on logout");
+        }
+      } catch (err) {
+        console.error("Logout reset error:", err);
+      }
+    }
+  };
+
+  const handleLogin = async (e?: FormEvent) => {
+    if (e) e.preventDefault();
+    setIsLoggingIn(true);
+    setLoginError('');
+    try {
+      const res = await fetch('/api/reset', { method: 'POST' });
+      if (res.ok) {
+        const data = await res.json();
+        localStorage.setItem('isLoggedIn', 'true');
+        setIsLoggedIn(true);
+        if (data.db) {
+          setProjects(data.db.projects || []);
+          setBoards(data.db.boards || []);
+          const defaultProj = data.db.projects?.find((p: any) => p.id === 'p1') || data.db.projects?.[0];
+          const projectBoards = data.db.boards?.filter((b: any) => b.projectId === defaultProj?.id) || [];
+          const defaultBoard = projectBoards.find((b: any) => b.id === 'b3') || projectBoards[0] || data.db.boards?.[0];
+          
+          if (defaultProj) setSelectedProjectId(defaultProj.id);
+          if (defaultBoard) setSelectedBoardId(defaultBoard.id);
+        }
+      } else {
+        setLoginError("Failed to initialize session. Please try again.");
+      }
+    } catch (err) {
+      console.error("Login error:", err);
+      setLoginError("Network error. Please try again.");
+    } finally {
+      setIsLoggingIn(false);
+    }
+  };
+
+  // P1 Team Member & P2 Strategic Filters State & Enterprise Epic/Sprint Filters
   const [selectedMemberFilters, setSelectedMemberFilters] = useState<string[]>([]);
   const [isMemberDropdownOpen, setIsMemberDropdownOpen] = useState(false);
   const [selectedPhaseFilter, setSelectedPhaseFilter] = useState<string>('all');
   const [selectedStreamFilter, setSelectedStreamFilter] = useState<string>('all');
+  const [selectedEpicFilter, setSelectedEpicFilter] = useState<string>('all');
+  const [selectedSprintFilter, setSelectedSprintFilter] = useState<string>('all');
   const [isWorkloadModalOpen, setIsWorkloadModalOpen] = useState(false);
   const [matrixCellModalData, setMatrixCellModalData] = useState<{
     phaseId?: string;
@@ -216,16 +281,18 @@ export default function Board() {
 
   // Fetch initial projects and boards
   useEffect(() => {
-    fetchInitialData();
-    fetchAllCardsAndColumns();
-  }, []);
+    if (isLoggedIn) {
+      fetchInitialData();
+      fetchAllCardsAndColumns();
+    }
+  }, [isLoggedIn]);
 
   // Fetch columns, cards, subtasks whenever boardId changes
   useEffect(() => {
-    if (selectedBoardId) {
+    if (isLoggedIn && selectedBoardId) {
       fetchBoardDetails(selectedBoardId);
     }
-  }, [selectedBoardId]);
+  }, [selectedBoardId, isLoggedIn]);
 
   const fetchInitialData = async () => {
     try {
@@ -924,7 +991,27 @@ export default function Board() {
     return { total, completed, progress, totalSP, cards: matchedCards };
   };
 
-  // Helper for filtering cards in Kanban columns based on active P1/P2 filters
+  // Helper to extract epic and sprint from a card
+  const getCardEpic = (c: CardType) => {
+    if (c.epic) return c.epic.trim().toUpperCase();
+    const epicDescMatch = c.description?.match(/\*\*Epic:\*\*\s*([A-Za-z0-9_\-]+)/);
+    if (epicDescMatch) return epicDescMatch[1].trim().toUpperCase();
+    const knownEpics = ['GOV', 'PROD', 'TECH', 'BUS', 'FUND', 'OPS', 'SEC', 'COMM', 'LEGAL', 'CUSTOMER', 'MEASURE', 'SALES', 'FIN', 'GATE'];
+    const foundEpic = c.tags?.find(t => knownEpics.includes(t.toUpperCase()));
+    if (foundEpic) return foundEpic.toUpperCase();
+    return 'GENERAL';
+  };
+
+  const getCardSprint = (c: CardType) => {
+    if (c.sprint) return c.sprint.trim().toUpperCase();
+    const sprintTag = c.tags?.find(t => /^W\d{2}$/i.test(t) || /^(DEC|JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV)/i.test(t));
+    if (sprintTag) return sprintTag.toUpperCase();
+    const descSprintMatch = c.description?.match(/\*\*Sprint:\*\*\s*([A-Za-z0-9–\s]+)/);
+    if (descSprintMatch) return descSprintMatch[1].split(' ')[0].trim().toUpperCase();
+    return 'NO SPRINT';
+  };
+
+  // Helper for filtering cards in Kanban columns based on active P1/P2/Epic/Sprint filters
   const getFilteredCardsForColumn = (colId: string) => {
     return cards.filter(c => {
       if (c.columnId !== colId) return false;
@@ -955,11 +1042,119 @@ export default function Board() {
         if (!matchesStream && !matchesStreamTag) return false;
       }
 
+      // Filter by Epic
+      if (selectedEpicFilter !== 'all') {
+        const cardEpic = getCardEpic(c);
+        if (cardEpic !== selectedEpicFilter.toUpperCase()) return false;
+      }
+
+      // Filter by Sprint
+      if (selectedSprintFilter !== 'all') {
+        const cardSprint = getCardSprint(c);
+        if (cardSprint !== selectedSprintFilter.toUpperCase()) return false;
+      }
+
       return true;
     }).sort((a, b) => a.position - b.position);
   };
 
   const currentProjectBoards = boards.filter(b => b.projectId === selectedProjectId);
+
+  if (!isLoggedIn) {
+    return (
+      <div className="w-full h-screen bg-slate-50 dark:bg-slate-950 flex flex-col justify-center items-center p-4 font-sans">
+        <motion.div 
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden p-8"
+        >
+          {/* Logo */}
+          <div className="flex flex-col items-center mb-6">
+            <div className="w-12 h-12 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-lg shadow-indigo-100 dark:shadow-none mb-3">
+              <Layers size={24} className="text-white rotate-12" />
+            </div>
+            <h2 className="text-2xl font-display font-black text-slate-800 dark:text-slate-100 tracking-tight text-center">
+              SmartPM <span className="text-indigo-600 dark:text-indigo-400 font-medium">AI Studio</span>
+            </h2>
+            <p className="text-xs text-slate-400 dark:text-slate-500 font-medium text-center mt-1">
+              Next-Generation AI Project Management Office
+            </p>
+          </div>
+
+          {/* Form */}
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+                Username / Role
+              </label>
+              <input
+                type="text"
+                value={loginUsername}
+                onChange={(e) => setLoginUsername(e.target.value)}
+                className="w-full text-xs text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 rounded-xl p-3 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all"
+                placeholder="Username"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+                Password
+              </label>
+              <input
+                type="password"
+                value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+                className="w-full text-xs text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 rounded-xl p-3 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all"
+                placeholder="Password"
+                required
+              />
+            </div>
+
+            {loginError && (
+              <p className="text-xs text-rose-500 font-medium">{loginError}</p>
+            )}
+
+            <button
+              type="submit"
+              disabled={isLoggingIn}
+              className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-400 text-white text-xs font-extrabold py-3 px-4 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
+            >
+              {isLoggingIn ? (
+                <span>Initializing Workspace...</span>
+              ) : (
+                <>
+                  <span>Sign In & Load Workspace</span>
+                  <ArrowRight size={14} />
+                </>
+              )}
+            </button>
+          </form>
+
+          {/* Demo Login */}
+          <div className="relative my-6">
+            <div className="absolute inset-0 flex items-center" aria-hidden="true">
+              <div className="w-full border-t border-slate-200 dark:border-slate-800" />
+            </div>
+            <div className="relative flex justify-center text-[10px] font-bold uppercase tracking-wider">
+              <span className="bg-white dark:bg-slate-900 px-3 text-slate-400 dark:text-slate-500">Or Quick Start</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => handleLogin()}
+            disabled={isLoggingIn}
+            className="w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold py-3 px-4 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer border border-slate-200 dark:border-slate-700"
+          >
+            <Sparkles size={14} className="text-amber-500 animate-pulse" />
+            <span>Demo Access (Auto-Reset Database)</span>
+          </button>
+        </motion.div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex-1 flex flex-col h-screen overflow-hidden bg-slate-50 font-sans border-4 border-slate-200">
@@ -1274,6 +1469,30 @@ export default function Board() {
                       <span>Help & Documentation</span>
                     </button>
 
+                    <button
+                      onClick={async () => {
+                        setIsToolsMenuOpen(false);
+                        if (window.confirm("Are you sure you want to reset all cards, boards, and specifications to their initial factory setup? This action is permanent.")) {
+                          try {
+                            const res = await fetch('/api/reset', { method: 'POST' });
+                            if (res.ok) {
+                              await fetchInitialData();
+                              alert("Workspace successfully reset to factory defaults!");
+                            } else {
+                              alert("Failed to reset database.");
+                            }
+                          } catch (err) {
+                            console.error(err);
+                            alert("Error resetting database.");
+                          }
+                        }
+                      }}
+                      className="w-full text-left px-3 py-2 text-rose-600 dark:text-rose-400 font-bold hover:bg-rose-50 dark:hover:bg-rose-950/50 flex items-center gap-2 cursor-pointer border-t border-slate-100 dark:border-slate-700/50"
+                    >
+                      <RefreshCw size={13} />
+                      <span>Factory Reset Workspace</span>
+                    </button>
+
                     {currentProjectBoards.length > 1 && (
                       <button
                         onClick={() => {
@@ -1326,6 +1545,15 @@ export default function Board() {
           >
             {darkMode ? <Sun size={14} className="text-amber-400" /> : <Moon size={14} />}
           </button>
+
+          {/* Logout / Simulated Reset Button */}
+          <button
+            onClick={handleLogout}
+            className="p-1.5 border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/20 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950/40 rounded-xl transition-all shadow-2xs cursor-pointer flex items-center justify-center shrink-0"
+            title="Odjavi se i resetuj na početno stanje"
+          >
+            <LogOut size={14} />
+          </button>
         </div>
       </header>
 
@@ -1335,10 +1563,10 @@ export default function Board() {
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
               <span className="text-[10px] font-bold text-indigo-600 font-mono uppercase tracking-widest bg-indigo-50 px-2 py-0.5 rounded">
-                Main Project: SmartPM
+                {projects.find(p => p.id === selectedProjectId)?.name || 'Project: Semantra'}
               </span>
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" title="Status: Active" />
-              <span className="text-[10px] text-slate-400 font-medium">In progress: Phase 2 (MVP Development)</span>
+              <span className="text-[10px] text-slate-400 font-medium">Status: Active Workspace</span>
             </div>
             <h2 className="text-sm font-extrabold text-slate-700 tracking-tight mt-0.5 flex items-center gap-2">
               <span>{activeBoard ? activeBoard.name : 'Workspace'}</span>
@@ -1399,6 +1627,19 @@ export default function Board() {
           >
             <Trello size={13} />
             <span>Kanban Execution</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('table')}
+            className={`text-xs font-bold px-3.5 py-1.5 rounded-lg flex items-center gap-2 transition-all cursor-pointer ${
+              activeTab === 'table'
+                ? 'bg-white dark:bg-slate-700 text-indigo-700 dark:text-indigo-300 shadow-xs font-semibold'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+            }`}
+          >
+            <List size={13} />
+            <span>Tabela / Table View</span>
           </button>
         </div>
       </div>
@@ -2156,6 +2397,24 @@ export default function Board() {
             </div>
 
           </div>
+        ) : activeTab === 'table' ? (
+          <TableView
+            cards={cards}
+            columns={columns}
+            subtasks={subtasks}
+            members={(() => {
+              const currentBoard = boards.find(b => b.id === selectedBoardId);
+              return (currentBoard?.members && currentBoard.members.length > 0)
+                ? currentBoard.members
+                : getBoardStrategicData(currentBoard).members;
+            })()}
+            onOpenCardDetails={setActiveCard}
+            onUpdateCard={handleUpdateCard}
+            onMoveCard={handleMoveCard}
+            onDeleteCard={handleDeleteCard}
+            onAddCard={handleAddCard}
+            boardName={boards.find(b => b.id === selectedBoardId)?.name || 'Startup Board'}
+          />
         ) : (
           <>
             {/* Left Section: Kanban Board columns (expands to 12 cols when right panel collapsed) */}
@@ -2308,13 +2567,62 @@ export default function Board() {
                       )}
                     </div>
 
-                    <div className="flex items-center gap-2.5 ml-auto">
+                    <div className="flex items-center gap-2 flex-wrap">
                       {/* Strategic Link Filters (P2) */}
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        {/* Sprint Filter */}
+                        <select
+                          value={selectedSprintFilter}
+                          onChange={(e) => setSelectedSprintFilter(e.target.value)}
+                          className={`text-xs font-semibold rounded-xl px-2.5 py-1 focus:outline-none focus:ring-1 focus:ring-amber-500 cursor-pointer border transition-all ${
+                            selectedSprintFilter !== 'all'
+                              ? 'bg-amber-50 text-amber-900 border-amber-300 dark:bg-amber-950/40 dark:text-amber-200 dark:border-amber-700'
+                              : 'text-slate-700 bg-slate-50 border-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700'
+                          }`}
+                        >
+                          <option value="all">Svi Sprintovi (All Sprints)</option>
+                          {(() => {
+                            const uniqueSprints = Array.from(
+                              new Set(cards.map(c => getCardSprint(c)).filter(s => s && s !== 'NO SPRINT'))
+                            ).sort();
+                            return uniqueSprints.map(s => (
+                              <option key={s} value={s}>⚡ Sprint: {s}</option>
+                            ));
+                          })()}
+                          <option value="NO SPRINT">Bez Sprinta (No Sprint)</option>
+                        </select>
+
+                        {/* Epic Filter */}
+                        <select
+                          value={selectedEpicFilter}
+                          onChange={(e) => setSelectedEpicFilter(e.target.value)}
+                          className={`text-xs font-semibold rounded-xl px-2.5 py-1 focus:outline-none focus:ring-1 focus:ring-amber-500 cursor-pointer border transition-all ${
+                            selectedEpicFilter !== 'all'
+                              ? 'bg-amber-50 text-amber-900 border-amber-300 dark:bg-amber-950/40 dark:text-amber-200 dark:border-amber-700'
+                              : 'text-slate-700 bg-slate-50 border-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700'
+                          }`}
+                        >
+                          <option value="all">Svi Epici (All Epics)</option>
+                          {(() => {
+                            const uniqueEpics = Array.from(
+                              new Set(cards.map(c => getCardEpic(c)).filter(e => e && e !== 'GENERAL'))
+                            ).sort();
+                            return uniqueEpics.map(e => (
+                              <option key={e} value={e}>🎯 Epic: {e}</option>
+                            ));
+                          })()}
+                          <option value="GENERAL">Opšti (General)</option>
+                        </select>
+
+                        {/* Phase Filter */}
                         <select
                           value={selectedPhaseFilter}
                           onChange={(e) => setSelectedPhaseFilter(e.target.value)}
-                          className="text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+                          className={`text-xs font-semibold rounded-xl px-2.5 py-1 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer border transition-all ${
+                            selectedPhaseFilter !== 'all'
+                              ? 'bg-indigo-50 text-indigo-900 border-indigo-300 dark:bg-indigo-950/40 dark:text-indigo-200 dark:border-indigo-700'
+                              : 'text-slate-700 bg-slate-50 border-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700'
+                          }`}
                         >
                           <option value="all">Sve Faze (All Phases)</option>
                           <option value="p1">Faza 1: Discovery</option>
@@ -2323,10 +2631,15 @@ export default function Board() {
                           <option value="p4">Faza 4: QA & Launch</option>
                         </select>
 
+                        {/* Stream Filter */}
                         <select
                           value={selectedStreamFilter}
                           onChange={(e) => setSelectedStreamFilter(e.target.value)}
-                          className="text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+                          className={`text-xs font-semibold rounded-xl px-2.5 py-1 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer border transition-all ${
+                            selectedStreamFilter !== 'all'
+                              ? 'bg-indigo-50 text-indigo-900 border-indigo-300 dark:bg-indigo-950/40 dark:text-indigo-200 dark:border-indigo-700'
+                              : 'text-slate-700 bg-slate-50 border-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700'
+                          }`}
                         >
                           <option value="all">Svi Workstream-ovi (All Streams)</option>
                           <option value="Design">🎨 Design & UX</option>
@@ -2336,15 +2649,18 @@ export default function Board() {
                         </select>
                       </div>
 
-                      {(selectedMemberFilters.length > 0 || selectedPhaseFilter !== 'all' || selectedStreamFilter !== 'all') && (
+                      {(selectedMemberFilters.length > 0 || selectedPhaseFilter !== 'all' || selectedStreamFilter !== 'all' || selectedEpicFilter !== 'all' || selectedSprintFilter !== 'all') && (
                         <button
                           onClick={() => {
                             setSelectedMemberFilters([]);
                             setSelectedPhaseFilter('all');
                             setSelectedStreamFilter('all');
+                            setSelectedEpicFilter('all');
+                            setSelectedSprintFilter('all');
                           }}
-                          className="text-[10px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl px-2 py-1 transition-all cursor-pointer"
+                          className="text-[10px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl px-2 py-1 transition-all cursor-pointer flex items-center gap-1"
                         >
+                          <X size={10} />
                           Reset Filter
                         </button>
                       )}
@@ -2356,6 +2672,15 @@ export default function Board() {
                       >
                         <BarChart3 size={13} className="text-indigo-600" />
                         <span className="hidden sm:inline">Workload Matrix</span>
+                      </button>
+
+                      <button
+                        onClick={() => setActiveTab('table')}
+                        className="text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-xl px-3 py-1 flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs shrink-0"
+                        title="Prebaci na tabelarni prikaz zadataka"
+                      >
+                        <List size={13} className="text-indigo-600" />
+                        <span className="hidden sm:inline">Tabela / Grid</span>
                       </button>
                     </div>
                   </div>

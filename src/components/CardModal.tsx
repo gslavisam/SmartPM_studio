@@ -1,6 +1,6 @@
 import { useState, useEffect, FormEvent } from 'react';
 import { Card, Subtask, AIExplanation, AIEvaluation, Comment, TeamMember, Board } from '../types.js';
-import { X, CheckSquare, Plus, Trash2, Sparkles, AlertCircle, CheckCircle, Calendar, ShieldAlert, MessageSquare, Send, User, UserPlus, ArrowRightLeft, ChevronDown, Check } from 'lucide-react';
+import { X, CheckSquare, Plus, Trash2, Sparkles, AlertCircle, CheckCircle, Calendar, ShieldAlert, MessageSquare, Send, User, UserPlus, ArrowRightLeft, ChevronDown, Check, Layers } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 interface RaciMultiSelectProps {
@@ -210,6 +210,15 @@ export default function CardModal({
   const [tags, setTags] = useState<string[]>(card.tags);
   const [phaseId, setPhaseId] = useState<string | null>(card.phaseId || null);
   const [stream, setStream] = useState<string | null>(card.stream || null);
+
+  // Enterprise PM Attributes
+  const [taskId, setTaskId] = useState<string>(card.taskId || '');
+  const [epic, setEpic] = useState<string>(card.epic || '');
+  const [sprint, setSprint] = useState<string>(card.sprint || '');
+  const [priority, setPriority] = useState<string>(card.priority || '');
+  const [initiative, setInitiative] = useState<string>(card.initiative || '');
+  const [dod, setDod] = useState<string>(card.dod || '');
+  const [dependencyNote, setDependencyNote] = useState<string>(card.dependencyNote || '');
 
   // Transfer card to another board states
   const otherBoards = (projectBoards || []).filter(b => b.id !== currentBoardId);
@@ -974,6 +983,123 @@ export default function CardModal({
                   }}
                   className="w-full text-xs text-slate-600 border border-slate-200 rounded-lg p-2 focus:outline-none focus:ring-1 focus:ring-blue-500"
                 />
+              </div>
+
+              {/* Sprint & Epic / PM Attributes (First-class Attributes) */}
+              <div className="space-y-3 bg-amber-50/50 border border-amber-200/70 rounded-xl p-3.5 dark:bg-amber-950/20 dark:border-amber-900/40">
+                <div className="flex items-center justify-between border-b border-amber-200/60 pb-1.5 dark:border-amber-800/50">
+                  <div className="flex items-center gap-1.5">
+                    <Layers size={13} className="text-amber-700 dark:text-amber-400" />
+                    <span className="text-xs font-bold text-amber-900 dark:text-amber-200 font-display">Sprint & Epic Attributes</span>
+                  </div>
+                  {epic && (
+                    <span className="text-[10px] font-mono font-bold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 px-1.5 py-0.5 rounded">
+                      {epic}
+                    </span>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  {/* Task ID / Code */}
+                  <div className="space-y-1">
+                    <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Task ID</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. GOV-001"
+                      value={taskId}
+                      onChange={(e) => setTaskId(e.target.value)}
+                      onBlur={() => onUpdateCard(card.id, { taskId: taskId.trim() || null })}
+                      className="w-full text-xs font-mono text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg p-2 bg-white dark:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                    />
+                  </div>
+
+                  {/* Priority */}
+                  <div className="space-y-1">
+                    <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Priority</label>
+                    <select
+                      value={priority}
+                      onChange={(e) => {
+                        const val = e.target.value || null;
+                        setPriority(e.target.value);
+                        onUpdateCard(card.id, { priority: val });
+                      }}
+                      className="w-full text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg p-2 bg-white dark:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                    >
+                      <option value="">None</option>
+                      <option value="P0" className="text-rose-600 font-bold">🔴 P0 - Critical / Blocker</option>
+                      <option value="P1" className="text-amber-600 font-bold">🟡 P1 - High</option>
+                      <option value="P2" className="text-blue-600 font-bold">🔵 P2 - Medium</option>
+                      <option value="P3" className="text-slate-500">⚪ P3 - Low</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  {/* Sprint */}
+                  <div className="space-y-1">
+                    <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Sprint</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. W00, W01..."
+                      value={sprint}
+                      onChange={(e) => setSprint(e.target.value)}
+                      onBlur={() => onUpdateCard(card.id, { sprint: sprint.trim() || null })}
+                      className="w-full text-xs font-mono text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg p-2 bg-white dark:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                    />
+                  </div>
+
+                  {/* Epic */}
+                  <div className="space-y-1">
+                    <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Epic</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. GOV, PROD, BUS..."
+                      value={epic}
+                      onChange={(e) => setEpic(e.target.value)}
+                      onBlur={() => onUpdateCard(card.id, { epic: epic.trim() || null })}
+                      className="w-full text-xs font-mono font-bold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg p-2 bg-white dark:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                    />
+                  </div>
+                </div>
+
+                {/* Initiative */}
+                <div className="space-y-1">
+                  <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Initiative / Domain</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Founder/IP/legal, Product scope..."
+                    value={initiative}
+                    onChange={(e) => setInitiative(e.target.value)}
+                    onBlur={() => onUpdateCard(card.id, { initiative: initiative.trim() || null })}
+                    className="w-full text-xs text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg p-2 bg-white dark:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                  />
+                </div>
+
+                {/* Definition of Done (DoD) */}
+                <div className="space-y-1">
+                  <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Definition of Done (DoD)</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Legal/IP review, Scope freeze..."
+                    value={dod}
+                    onChange={(e) => setDod(e.target.value)}
+                    onBlur={() => onUpdateCard(card.id, { dod: dod.trim() || null })}
+                    className="w-full text-xs text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg p-2 bg-white dark:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                  />
+                </div>
+
+                {/* Dependency / Note */}
+                <div className="space-y-1">
+                  <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Dependency / Note</label>
+                  <textarea
+                    rows={2}
+                    placeholder="e.g. Pre bilo kakvog osnivanja/investicije..."
+                    value={dependencyNote}
+                    onChange={(e) => setDependencyNote(e.target.value)}
+                    onBlur={() => onUpdateCard(card.id, { dependencyNote: dependencyNote.trim() || null })}
+                    className="w-full text-xs text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg p-2 bg-white dark:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500 resize-none"
+                  />
+                </div>
               </div>
 
               {/* Strategic Link (P2) */}

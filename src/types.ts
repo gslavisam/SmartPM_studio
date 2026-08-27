@@ -64,6 +64,14 @@ export interface Card {
   linkedSpecIds?: string[];
   phaseId?: string | null;
   stream?: string | null;
+  // Explicit Enterprise PM & Kanban attributes
+  taskId?: string | null;
+  epic?: string | null;
+  sprint?: string | null;
+  priority?: 'P0' | 'P1' | 'P2' | 'P3' | string | null;
+  initiative?: string | null;
+  dod?: string | null;
+  dependencyNote?: string | null;
 }
 
 export interface SpecVersion {

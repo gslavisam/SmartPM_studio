@@ -515,21 +515,21 @@ export default function SpecDevModal({
                 {/* Selected Spec Sub-Header */}
                 <div className="p-4 border-b border-slate-200 dark:border-slate-800 space-y-3 shrink-0 bg-slate-50/30 dark:bg-slate-800/20">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-2 flex-1 min-w-[260px]">
-                      <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-indigo-600 text-white shadow-xs">
+                    <div className="flex items-center gap-2 flex-1 min-w-0 sm:min-w-[260px]">
+                      <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-indigo-600 text-white shadow-xs shrink-0">
                         {selectedSpec.code}
                       </span>
                       <input
                         type="text"
                         value={editTitle}
                         onChange={(e) => setEditTitle(e.target.value)}
-                        className="flex-1 font-bold text-base sm:text-lg text-slate-900 dark:text-white bg-transparent border-b border-transparent hover:border-slate-300 focus:border-indigo-500 focus:outline-none px-1 py-0.5 transition-colors"
+                        className="flex-1 min-w-0 font-bold text-base sm:text-lg text-slate-900 dark:text-white bg-transparent border-b border-transparent hover:border-slate-300 focus:border-indigo-500 focus:outline-none px-1 py-0.5 transition-colors"
                         placeholder="Specification title..."
                       />
                     </div>
 
                     {/* Metadata Badges & Version Bump Button */}
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <select
                         value={editCategory}
                         onChange={(e) => setEditCategory(e.target.value as any)}
