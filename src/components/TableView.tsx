@@ -211,6 +211,18 @@ export const TableView: React.FC<TableViewProps> = ({
     };
   }, [cards, subtasks, columns]);
 
+  // Unique Members list for dropdown
+  const uniqueMembers = useMemo(() => {
+    const map = new Map<string, any>();
+    members.forEach((m, idx) => {
+      if (m) {
+        const id = m.id || `m_${idx}`;
+        if (!map.has(id)) map.set(id, { ...m, id });
+      }
+    });
+    return Array.from(map.values());
+  }, [members]);
+
   // Filter Cards
   const filteredCards = useMemo(() => {
     return cards.filter(card => {
@@ -682,8 +694,8 @@ export const TableView: React.FC<TableViewProps> = ({
             className="text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
           >
             <option value="all">Svi Članovi / Owneri</option>
-            {members.map(m => (
-              <option key={m.id} value={m.id}>
+            {uniqueMembers.map((m, idx) => (
+              <option key={m.id ? `${m.id}_${idx}` : idx} value={m.id}>
                 {m.name} ({m.role})
               </option>
             ))}

@@ -28,11 +28,14 @@ function RaciMultiSelectDropdown({
     const isSelected = selectedIds.includes(memberId);
     const newIds = isSelected
       ? selectedIds.filter(id => id !== memberId)
-      : [...selectedIds, memberId];
+      : Array.from(new Set([...selectedIds, memberId]));
     onChange(newIds);
   };
 
-  const selectedMembers = members.filter(m => selectedIds.includes(m.id));
+  const uniqueSelectedIds = Array.from(new Set(selectedIds));
+  const selectedMembers = uniqueSelectedIds
+    .map(id => members.find(m => m.id === id) || DEFAULT_MEMBERS_FALLBACK.find(m => m.id === id))
+    .filter((m): m is TeamMember => Boolean(m));
 
   return (
     <div className="space-y-1 relative">
@@ -167,6 +170,27 @@ const DEFAULT_MEMBERS_FALLBACK: TeamMember[] = [
   { id: 'm6', name: 'Nikola I.', role: 'DevOps Engineer', initials: 'NI', color: 'bg-purple-600' }
 ];
 
+const SUBTASKS_BACKUP_KEY = 'smartpm_subtasks_backup_v1';
+
+function updateLocalSubtaskBackup(subtask: Subtask | { id: string }, action: 'add' | 'update' | 'delete') {
+  try {
+    const raw = localStorage.getItem(SUBTASKS_BACKUP_KEY);
+    let list: any[] = raw ? JSON.parse(raw) : [];
+    if (action === 'delete') {
+      list = list.filter((s: any) => s.id !== subtask.id);
+    } else if (action === 'update') {
+      list = list.map((s: any) => s.id === subtask.id ? { ...s, ...subtask } : s);
+    } else if (action === 'add') {
+      if (!list.some((s: any) => s.id === (subtask as any).id)) {
+        list.push(subtask);
+      }
+    }
+    localStorage.setItem(SUBTASKS_BACKUP_KEY, JSON.stringify(list));
+  } catch (e) {
+    console.warn('LocalStorage backup sync warning:', e);
+  }
+}
+
 interface CardModalProps {
   card: Card;
   columnName: string;
@@ -274,10 +298,31 @@ export default function CardModal({
   const [consultedIds, setConsultedIds] = useState<string[]>(card.consultedIds || []);
   const [informedIds, setInformedIds] = useState<string[]>(card.informedIds || []);
 
-  // Team Members State with Fallback
-  const [teamMembers, setTeamMembers] = useState<TeamMember[]>(
-    members && members.length > 0 ? members : DEFAULT_MEMBERS_FALLBACK
-  );
+  // Team Members State with Fallback & ID Deduplication
+  const [teamMembers, setTeamMembers] = useState<TeamMember[]>(() => {
+    const list = members && members.length > 0 ? members : DEFAULT_MEMBERS_FALLBACK;
+    const map = new Map<string, TeamMember>();
+    list.forEach((m, idx) => {
+      if (m) {
+        const id = m.id || `m_${idx}`;
+        if (!map.has(id)) map.set(id, { ...m, id });
+      }
+    });
+    return Array.from(map.values());
+  });
+
+  useEffect(() => {
+    if (members && members.length > 0) {
+      const map = new Map<string, TeamMember>();
+      members.forEach((m, idx) => {
+        if (m) {
+          const id = m.id || `m_${idx}`;
+          if (!map.has(id)) map.set(id, { ...m, id });
+        }
+      });
+      setTeamMembers(Array.from(map.values()));
+    }
+  }, [members]);
   const [newMemberName, setNewMemberName] = useState('');
   const [newMemberRole, setNewMemberRole] = useState('');
   const [showAddMemberForm, setShowAddMemberForm] = useState(false);
@@ -332,6 +377,9 @@ export default function CardModal({
       if (res.ok) {
         const data = await res.json();
         setSubtasks(data);
+        if (Array.isArray(data)) {
+          data.forEach((s: Subtask) => updateLocalSubtaskBackup(s, 'add'));
+        }
       }
     } catch (err) {
       console.error('Error fetching subtasks:', err);
@@ -414,6 +462,7 @@ export default function CardModal({
       if (res.ok) {
         const newSub = await res.json();
         setSubtasks([...subtasks, newSub]);
+        updateLocalSubtaskBackup(newSub, 'add');
         setNewSubtaskTitle('');
       }
     } catch (err) {
@@ -430,9 +479,11 @@ export default function CardModal({
         body: JSON.stringify({ isCompleted: updatedStatus })
       });
       if (res.ok) {
+        const updatedObj = { ...subtask, isCompleted: updatedStatus };
         setSubtasks(
-          subtasks.map(s => (s.id === subtask.id ? { ...s, isCompleted: updatedStatus } : s))
+          subtasks.map(s => (s.id === subtask.id ? updatedObj : s))
         );
+        updateLocalSubtaskBackup(updatedObj, 'update');
       }
     } catch (err) {
       console.error('Error toggling subtask:', err);
@@ -451,6 +502,7 @@ export default function CardModal({
           const res = await fetch(`/api/subtasks/${id}`, { method: 'DELETE' });
           if (res.ok) {
             setSubtasks(subtasks.filter(s => s.id !== id));
+            updateLocalSubtaskBackup({ id }, 'delete');
           }
         } catch (err) {
           console.error('Error deleting subtask:', err);

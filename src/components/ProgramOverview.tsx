@@ -156,16 +156,17 @@ export const ProgramOverview: React.FC<ProgramOverviewProps> = ({
 
     // Seed default known team members
     const defaultMembers = [
-      { id: 'u1', name: 'Alex Morgan', role: 'Lead Architect & Tech Lead', color: '#4f46e5' },
-      { id: 'u2', name: 'Marko Petrovic', role: 'Senior Backend Engineer', color: '#059669' },
-      { id: 'u3', name: 'Elena Rostova', role: 'Lead UI/UX & Frontend', color: '#d97706' },
-      { id: 'u4', name: 'Sarah Chen', role: 'Fullstack & Devops Lead', color: '#7c3aed' },
-      { id: 'u5', name: 'Igor Vance', role: 'QA Lead & Automation', color: '#dc2626' },
-      { id: 'u6', name: 'David Miller', role: 'Product Manager & Agile Coach', color: '#2563eb' }
+      { id: 'mem_slavisa_g', name: 'Slaviša G.', role: 'Project Manager', color: '#4f46e5' },
+      { id: 'mem_milica_k', name: 'Milica K.', role: 'Backend Developer', color: '#059669' },
+      { id: 'mem_ana_s', name: 'Ana S.', role: 'UI/UX Designer', color: '#d97706' },
+      { id: 'mem_marko_p', name: 'Marko P.', role: 'Tech Lead / Architect', color: '#2563eb' },
+      { id: 'mem_jelena_n', name: 'Jelena N.', role: 'QA Engineer', color: '#dc2626' },
+      { id: 'mem_nikola_i', name: 'Nikola I.', role: 'DevOps Engineer', color: '#7c3aed' }
     ];
 
     defaultMembers.forEach((dm) => {
-      memberMap.set(dm.name.toLowerCase(), {
+      const key = dm.name.toLowerCase().trim();
+      memberMap.set(key, {
         id: dm.id,
         name: dm.name,
         role: dm.role,
@@ -180,9 +181,11 @@ export const ProgramOverview: React.FC<ProgramOverviewProps> = ({
       const projName = boardMap.get(board.id)?.projectName || 'Project';
       if (board.members && Array.isArray(board.members)) {
         board.members.forEach((m) => {
-          const key = m.name.toLowerCase();
+          if (!m || !m.name) return;
+          const key = m.name.toLowerCase().trim();
+          const uniqueId = `mem_${key.replace(/[^a-z0-9]/gi, '_')}`;
           const existing = memberMap.get(key) || {
-            id: m.id || key,
+            id: uniqueId,
             name: m.name,
             role: m.role || 'Team Member',
             color: m.color || '#4f46e5',
@@ -213,11 +216,12 @@ export const ProgramOverview: React.FC<ProgramOverviewProps> = ({
 
       cardMembers.forEach((mName) => {
         if (!mName) return;
-        const key = mName.toLowerCase();
+        const key = mName.toLowerCase().trim();
+        const uniqueId = `mem_${key.replace(/[^a-z0-9]/gi, '_')}`;
         let existing = memberMap.get(key);
         if (!existing) {
           existing = {
-            id: key,
+            id: uniqueId,
             name: mName,
             role: 'Software Engineer',
             color: '#4f46e5',

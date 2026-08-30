@@ -31,23 +31,23 @@ export async function parseMeetingMinutes(
   if (ai) {
     try {
       const response = await ai.models.generateContent({
-        model: 'gemini-3.6-flash',
-        contents: `Analiziraj priloženi zapisnik/sastanak PMO tima i izvuci struktuirane podatke:
-Zapisnik: "${transcript}"
-Članovi tima: ${teamMembers.length ? teamMembers.join(', ') : 'Slaviša, Ana, Marko, Elena, Nikola'}
+        model: 'gemini-3.7-flash',
+        contents: `Analyze the provided PMO team meeting minutes/transcript and extract structured data in English:
+Transcript: "${transcript}"
+Team members: ${teamMembers.length ? teamMembers.join(', ') : 'Slavisa, Ana, Marko, Elena, Nikola'}
 
-Vrati JSON objekat sa:
-- summary: Kratak sažetak sastanka na srpskom jeziku
-- decisions: Lista ključnih odluka
-- keyTopics: Teme o kojima se raspravljalo
-- actionItems: Lista konkretnih zadataka za Kanban tablu. Svaki zadatak mora imati:
-  - title: Naslov zadatka
-  - description: Opis zadatka i kontekst
+Return a JSON object containing:
+- summary: Concise meeting executive summary in English
+- decisions: List of key decisions made
+- keyTopics: Discussed key topics
+- actionItems: List of actionable Kanban tasks. Each item must contain:
+  - title: Task title in English
+  - description: Detailed task description and context
   - priority: "High" | "Medium" | "Low"
-  - assigneeName: Ime dodijeljenog člana tima (ili najbliže ime sa spiska)
-  - storyPoints: Procjena u Story Point-ovima (npr. 1, 2, 3, 5, 8)
+  - assigneeName: Name of the assigned team member (or closest match from team list)
+  - storyPoints: Story Point estimation (e.g., 1, 2, 3, 5, 8)
   - suggestedColumn: "Backlog" | "To Do" | "In Progress" | "Done"
-  - subtasks: Lista 2-4 podzadatka u obliku tekstualnih nizova`,
+  - subtasks: List of 2-4 subtasks as string items`,
         config: {
           responseMimeType: 'application/json',
           temperature: 0.2,
@@ -93,39 +93,39 @@ Vrati JSON objekat sa:
 
   // Deterministic Fallback Engine
   return {
-    summary: 'Sastanak PMO tima za definisanje arhitekture i raspodelu operativnih zadataka.',
+    summary: 'PMO team sprint alignment meeting on architecture definitions and operational task assignments.',
     decisions: [
-      'Odobren je prelazak na microservices REST backend arhitekturu.',
-      'Definisani su prioritetni taskovi za naredni dvonedeljni sprint.'
+      'Approved transition to microservices REST backend architecture.',
+      'Defined priority deliverables and workload distribution for the upcoming 2-week sprint.'
     ],
-    keyTopics: ['Arhitektura sistema', 'Integracija sa AI Copilot-om', 'Upravljanje rizikom i RACI'],
+    keyTopics: ['System Architecture', 'AI Copilot Integration', 'Risk Management & RACI Matrix'],
     actionItems: [
       {
-        title: 'Implementacija backend REST rute za PMO AI alate',
-        description: 'Potrebno je kreirati Express API rute za automatsku obradu zapisnika i generisanje planova.',
+        title: 'Implement backend REST routes for PMO AI tools',
+        description: 'Create Express API routes for automated meeting minutes processing and WBS plan generation.',
         priority: 'High',
-        assigneeName: teamMembers[0] || 'Slaviša M.',
+        assigneeName: teamMembers[0] || 'Slavisa M.',
         storyPoints: 5,
         suggestedColumn: 'To Do',
-        subtasks: ['Postavljanje schema validacije', 'Dodavanje Express ruta', 'Povezivanje sa local JSON DB']
+        subtasks: ['Setup schema validation', 'Add Express routes', 'Connect with local JSON DB']
       },
       {
-        title: 'Izrada UI Modala za PMO AI Use Cases',
-        description: 'Dizajnirati responzivni tabbed interfejs u React-u sa karticama za svih 5 PMO use-case-ova.',
+        title: 'Build UI Modal for PMO AI Use Cases',
+        description: 'Design a responsive tabbed React interface with cards for all 5 PMO use cases.',
         priority: 'High',
         assigneeName: teamMembers[1] || 'Ana K.',
         storyPoints: 3,
         suggestedColumn: 'In Progress',
-        subtasks: ['Kreiranje PmoAiToolkitModal komponente', 'Integracija sa SmartPMCopilot-om', 'Testiranje UX-a']
+        subtasks: ['Create PmoAiToolkitModal component', 'Integrate with SmartPM Copilot', 'UX testing & validation']
       },
       {
-        title: 'Priprema testnih podataka i dokumentacije projekta',
-        description: 'Kompajlirati SOR zahteve i exportovati u Markdown izveštaj.',
+        title: 'Prepare test data and project documentation',
+        description: 'Compile SOR requirements and export master project report to Markdown format.',
         priority: 'Medium',
         assigneeName: teamMembers[2] || 'Marko P.',
         storyPoints: 2,
         suggestedColumn: 'Backlog',
-        subtasks: ['Provera RACI dodela', 'Generisanje specifikacija', 'Finalni izveštaj']
+        subtasks: ['Verify RACI assignments', 'Generate specifications', 'Final documentation review']
       }
     ],
     isFallback: true
@@ -143,19 +143,19 @@ export async function generateProjectPlan(
   if (ai) {
     try {
       const response = await ai.models.generateContent({
-        model: 'gemini-3.6-flash',
-        contents: `Generiši detaljan PMO projekat plan i WBS (Work Breakdown Structure) za projekat:
-Opis obima: "${scope}"
-Tip projekta: "${projectType}"
+        model: 'gemini-3.7-flash',
+        contents: `Generate a detailed PMO Project Plan and WBS (Work Breakdown Structure) in English for the project:
+Scope description: "${scope}"
+Project type: "${projectType}"
 
-Struktura mora sadržati faze (npr. Inicijativa & Analiza, Arhitektura & Dizajn, Core Razvoj, QA & Security, Deployment & Handover).
-Za svaku fazu navedi naziv, trajanje u nedeljama, stream, isporuke (deliverables) i listu konkretnih zadataka za sprint tablu.
+The structure must include phases (e.g. Initiation & Requirements, Architecture & Design, Core Engineering, QA & Security, Deployment & Handover).
+For each phase provide name, duration in weeks, stream, deliverables, and a list of actionable tasks for the sprint board.
 
-Vrati JSON objekat po zadatoj šemi:
-- projectName: Ime projekta
-- execSummary: Izvršni sažetak projektnog plana na srpskom jeziku
-- totalEstimatedWeeks: Ukupno procenjeno trajanje projekta u nedeljama
-- phases: Niz faza sa nazivom, trajanjem, stream-om, isporukama i zadacima.`,
+Return a JSON object according to this schema:
+- projectName: Project name
+- execSummary: Executive summary of the project plan in English
+- totalEstimatedWeeks: Total estimated project duration in weeks
+- phases: Array of phases with phaseName, durationWeeks, stream, deliverables, and tasks.`,
         config: {
           responseMimeType: 'application/json',
           temperature: 0.3,
@@ -212,56 +212,56 @@ Vrati JSON objekat po zadatoj šemi:
   // Fallback Engine
   return {
     projectName: 'SmartPM Digital Transformation WBS Plan',
-    execSummary: 'Strateški projektni plan obuhvata 5 faza razvoja sa fokusom na sigurnu arhitekturu, AI automatizaciju i integraciju sa poslovnim procesima.',
+    execSummary: 'Strategic project plan covering 5 development phases focusing on secure architecture, AI automation, and seamless integration with business processes.',
     totalEstimatedWeeks: 12,
     phases: [
       {
-        phaseName: 'Faza 1: Inicijativa i Definisanje Zahteva',
+        phaseName: 'Phase 1: Initiation & Requirements Definition',
         durationWeeks: 2,
         stream: 'Business Analysis',
-        deliverables: ['SOR Dokumentation', 'RACI Matrica Odgovornosti', 'Initial Product Backlog'],
+        deliverables: ['SOR Documentation', 'RACI Responsibility Matrix', 'Initial Product Backlog'],
         tasks: [
-          { title: 'Prikupljanje korisničkih zahteva i definisanje SOR-a', description: 'Intervjui sa stakeholder-ima i analiza postojećih procesa.', storyPoints: 5, priority: 'High' },
-          { title: 'Formiranje RACI matrice timskih uloga', description: 'Mapiranje odgovornih i konsultovanih lica za svaku komponentu.', storyPoints: 3, priority: 'Medium' }
+          { title: 'Gather user requirements and define SOR', description: 'Stakeholder interviews and legacy process gap analysis.', storyPoints: 5, priority: 'High' },
+          { title: 'Establish RACI team matrix', description: 'Map Responsible, Accountable, Consulted, and Informed members for each module.', storyPoints: 3, priority: 'Medium' }
         ]
       },
       {
-        phaseName: 'Faza 2: Arhitektura i Dizajn Sistema',
+        phaseName: 'Phase 2: System Architecture & Design',
         durationWeeks: 3,
         stream: 'System Architecture',
-        deliverables: ['REST API Specifikacije', 'Database Schema Blueprint', 'UI Component Architecture'],
+        deliverables: ['REST API Specifications', 'Database Schema Blueprint', 'UI Component Architecture'],
         tasks: [
-          { title: 'Dizajn Express REST API rute na portu 3000', description: 'Modelovanje backend servisa i data persisntence sloja.', storyPoints: 8, priority: 'High' },
-          { title: 'Kreiranje SpecDev scenarija i Gherkin testova', description: 'Definisanje BDD funkcionalnih testova za AI servise.', storyPoints: 5, priority: 'High' }
+          { title: 'Design Express REST API routes on port 3000', description: 'Model backend services and data persistence layer.', storyPoints: 8, priority: 'High' },
+          { title: 'Create SpecDev scenarios and Gherkin tests', description: 'Define BDD functional acceptance tests for core services.', storyPoints: 5, priority: 'High' }
         ]
       },
       {
-        phaseName: 'Faza 3: Core Razvoj i AI Integracija',
+        phaseName: 'Phase 3: Core Engineering & AI Integration',
         durationWeeks: 4,
         stream: 'Core Engineering',
-        deliverables: ['PMO AI Toolkit Modul', 'SmartPM Copilot Native Handlers', 'Bento Dashboard Analytics'],
+        deliverables: ['PMO AI Toolkit Module', 'SmartPM Copilot Native Handlers', 'Bento Dashboard Analytics'],
         tasks: [
-          { title: 'Implementacija PMO AI Use Cases servisa', description: 'Razvoj modulnih LLM hendlera u TypeScript-u.', storyPoints: 8, priority: 'High' },
-          { title: 'Izrada responzivnog React 18 UI interfejsa', description: 'Implementacija PmoAiToolkitModal komponente.', storyPoints: 5, priority: 'High' }
+          { title: 'Implement PMO AI Use Cases service', description: 'Develop modular LLM handlers and robust fallback routines in TypeScript.', storyPoints: 8, priority: 'High' },
+          { title: 'Build responsive React 18 UI components', description: 'Implement PmoAiToolkitModal and interactive dashboard views.', storyPoints: 5, priority: 'High' }
         ]
       },
       {
-        phaseName: 'Faza 4: Verifikacija i QA Testiranje',
+        phaseName: 'Phase 4: Verification & QA Testing',
         durationWeeks: 2,
         stream: 'Quality Assurance',
         deliverables: ['BDD Test Report', 'Security Audit Logs', 'UAT Acceptance Sign-off'],
         tasks: [
-          { title: 'Izvršavanje BDD Gherkin test scenarija', description: 'Automatska verifikacija svih korisničkih tokova.', storyPoints: 3, priority: 'Medium' },
-          { title: 'Provera otpornosti i Resilient Fallback moda', description: 'Testiranje sistema u uslovima bez eksternih API ključeva.', storyPoints: 3, priority: 'High' }
+          { title: 'Execute BDD Gherkin test scenarios', description: 'Automated verification of end-to-end user workflows.', storyPoints: 3, priority: 'Medium' },
+          { title: 'Resilience and Fallback mode verification', description: 'Validate zero-downtime application stability under restricted API environments.', storyPoints: 3, priority: 'High' }
         ]
       },
       {
-        phaseName: 'Faza 5: Deployment i Predaja Sistema',
+        phaseName: 'Phase 5: Deployment & System Handover',
         durationWeeks: 1,
         stream: 'DevOps & Handover',
         deliverables: ['Production Cloud Run Deployment', 'System Architecture User Manual'],
         tasks: [
-          { title: 'Kompajliranje Master Dokumentacije projekta', description: 'Generisanje objedinjenog Markdown/PDF izveštaja.', storyPoints: 2, priority: 'Medium' }
+          { title: 'Compile Master Project Documentation', description: 'Generate unified Markdown/PDF documentation and handover report.', storyPoints: 2, priority: 'Medium' }
         ]
       }
     ],
@@ -280,24 +280,24 @@ export async function generateSor(
   if (ai) {
     try {
       const response = await ai.models.generateContent({
-        model: 'gemini-3.6-flash',
-        contents: `Kao senior PMO biznis analitičar, izradi zvanični SOR (Statement of Requirements) dokument na osnovu unosa:
-Unos: "${promptInput}"
-Domen: "${domain}"
+        model: 'gemini-3.7-flash',
+        contents: `As a Senior PMO Business Analyst, produce an official Statement of Requirements (SOR) document in English based on:
+Input: "${promptInput}"
+Domain: "${domain}"
 
-Generiši struktuiran SOR dokument sa:
-- documentTitle: Naslov SOR dokumenta
-- version: Verzija (npr. v1.0.0)
-- businessContext: Poslovni kontekst i ciljevi
-- scopeOverview: Obim i granice projekta
-- requirements: Niz zahteva (FR-01, NFR-01, Constraint-01, etc.)
-  - id: Šifra zahteva
-  - title: Naslov
-  - description: Detaljan opis
+Generate a structured SOR document with:
+- documentTitle: Title of the SOR document
+- version: Version string (e.g. v1.0.0)
+- businessContext: Business context and key objectives
+- scopeOverview: In-scope and out-of-scope boundaries
+- requirements: Array of requirement items (FR-01, NFR-01, SEC-01, etc.)
+  - id: Requirement identifier
+  - title: Requirement title
+  - description: Detailed requirement description
   - type: "Functional" | "Non-Functional" | "Constraint" | "Security"
   - priority: "Must Have" | "Should Have" | "Could Have" | "Nice to Have"
-  - acceptanceCriteria: Niz stavki kriterijuma prihvatanja (Given/When/Then ili tačke)
-- suggestedSpecCode: Oznaka specifikacije za SpecDev (npr. SPEC-SOR-01)`,
+  - acceptanceCriteria: Array of acceptance criteria bullet points (Given/When/Then or checklist items)
+- suggestedSpecCode: SpecDev identifier code (e.g. SPEC-SOR-01)`,
         config: {
           responseMimeType: 'application/json',
           temperature: 0.2,
@@ -346,52 +346,52 @@ Generiši struktuiran SOR dokument sa:
   return {
     documentTitle: 'SOR: SmartPM Enterprise AI Suite Specification',
     version: 'v1.0.0',
-    businessContext: 'Unapređenje efikasnosti projektnog menadžmenta kroz uvođenje nativnih PMO AI alata za obradu zapisnika, generisanje WBS planova i automatizaciju statusnih izveštaja.',
-    scopeOverview: 'Dokument obuhvata funkcionalne i nefunkcionalne zahteve za web aplikaciju SmartPM sa fokusom na pouzdanost, perzistenciju i zaštitu podataka.',
+    businessContext: 'Elevate project management operational efficiency through native PMO AI tools for meeting transcription, WBS plan generation, and automated executive status reporting.',
+    scopeOverview: 'Covers functional, non-functional, and security requirements for the SmartPM web application, prioritizing zero-downtime resilience, data persistence, and RBAC governance.',
     suggestedSpecCode: 'SPEC-SOR-PMO-01',
     requirements: [
       {
         id: 'FR-01',
-        title: 'Automatska konverzija zapisnika u Kanban zadatke',
-        description: 'Sistem mora omogućiti unos tekstualnog zapisnika sa sastanka i ekstrakciju pojedinačnih zadataka sa pripisanim nosiocima i prioritetima.',
+        title: 'Automated conversion of meeting minutes to Kanban tasks',
+        description: 'The system must accept raw meeting text transcripts and extract discrete tasks with assigned owners, priority, and Story Points.',
         type: 'Functional',
         priority: 'Must Have',
         acceptanceCriteria: [
-          'Korisnik unosi tekst transkripta u modalni dijalog.',
-          'Sistem prikazuje listu ekstrahovanih zadataka pre kreiranja kartica.',
-          'Nakon potvrde, kartice se automatski upisuju u bazu i dodeljuju odgovarajućoj koloni.'
+          'User inputs transcript text into the PMO Toolkit modal.',
+          'System previews extracted tasks and subtasks before committing cards.',
+          'Upon approval, cards are persisted in the database and assigned to target board columns.'
         ]
       },
       {
         id: 'FR-02',
-        title: 'Generisanje WBS projektnog plana',
-        description: 'Sistem mora generisati višenivojsku strukturu faza, isporuka i sprint zadataka iz obima projekta.',
+        title: 'WBS Project Plan Generation',
+        description: 'The system must generate multi-phase breakdown structures, deliverables, and sprint tasks from project charter scope.',
         type: 'Functional',
         priority: 'Must Have',
         acceptanceCriteria: [
-          'Prikaz procenjenog trajanja projekta u nedeljama.',
-          'Podjela po stream-ovima i nivoima odgovornosti.'
+          'Display total estimated timeline in weeks.',
+          'Partition tasks by work streams and RACI accountability levels.'
         ]
       },
       {
         id: 'NFR-01',
-        title: 'Zero-Downtime Fallback Otpornost',
-        description: 'Sistem mora raditi stabilno i u uslovima nedostupnosti eksternog AI servisa bez rušenja backend servera.',
+        title: 'Zero-Downtime Fallback Resilience',
+        description: 'The system must operate reliably with deterministic fallback templates when external AI services are unavailable or rate-limited.',
         type: 'Non-Functional',
         priority: 'Must Have',
         acceptanceCriteria: [
-          'Automatsko aktiviranje determinističkog fallback motora prilikom greške na API-ju.',
-          'Transparentno obaveštenje korisniku o radu u offline/fallback modu.'
+          'Automatic failover to deterministic fallback generator on API timeout or error.',
+          'Clear notification to the user highlighting fallback mode execution.'
         ]
       },
       {
         id: 'SEC-01',
-        title: 'Sigurnost i perzistencija API ključeva',
-        description: 'API ključevi se čuvaju isključivo u okruženju servera i ne izlažu klijentskom browseru.',
+        title: 'API Key Security & Server-Side Proxying',
+        description: 'API keys and secret tokens are strictly maintained on the server-side environment and never exposed to the client browser.',
         type: 'Security',
         priority: 'Must Have',
         acceptanceCriteria: [
-          'Svi AI pozivi idu preko /api/ai Express ruta sa server-side autorizacijom.'
+          'All AI service calls route through Express /api/ai endpoints with server-side authorization.'
         ]
       }
     ],
@@ -427,18 +427,18 @@ export async function generateStatusReport(
   if (ai) {
     try {
       const response = await ai.models.generateContent({
-        model: 'gemini-3.6-flash',
-        contents: `Generiši izvršni PMO statusni izveštaj za projektnu tablu: "${boardData.name}".
-Metrike: Ukupno kartica ${totalCards}, Završeno ${completedCards} (${completionPercentage}%), Ukupno SP ${totalPoints}, Završeno SP ${completedPoints}.
-Karta sa najvišim prioritetom ili rizikom: ${JSON.stringify(cards.slice(0, 10).map((c: any) => ({ title: c.title, difficulty: c.difficulty, tags: c.tags })))}
+        model: 'gemini-3.7-flash',
+        contents: `Generate an Executive PMO Status Report in English for project board: "${boardData.name}".
+Metrics: Total Cards ${totalCards}, Completed ${completedCards} (${completionPercentage}%), Total SP ${totalPoints}, Completed SP ${completedPoints}.
+Sample high-priority cards: ${JSON.stringify(cards.slice(0, 10).map((c: any) => ({ title: c.title, difficulty: c.difficulty, tags: c.tags })))}
 
-Vrati JSON objekat sa:
-- reportDate: Današnji datum (YYYY-MM-DD)
-- executiveSummary: Izvršni sažetak statusa projekta na srpskom jeziku
+Return a JSON object with:
+- reportDate: Today's date (YYYY-MM-DD)
+- executiveSummary: High-level executive summary in English
 - healthStatus: "On Track" | "At Risk" | "Delayed" | "Critical"
-- keyAchievements: Lista 3-5 ključnih postignuća u ovom sprintu
-- activeRisksAndBlockers: Lista rizika sa risk opisom, impact-om ("High" | "Medium" | "Low") i mitigation merom
-- nextSprintOutlook: Lista 3 planirana koraka za sledeći sprint`,
+- keyAchievements: List of 3-5 key achievements in this sprint
+- activeRisksAndBlockers: List of risks with risk description, impact ("High" | "Medium" | "Low"), and mitigation strategy
+- nextSprintOutlook: List of 3 planned focus items for the next sprint`,
         config: {
           responseMimeType: 'application/json',
           temperature: 0.2,
@@ -484,30 +484,30 @@ Vrati JSON objekat sa:
   // Fallback Engine
   return {
     reportDate: new Date().toISOString().split('T')[0],
-    executiveSummary: `Projekat "${boardData.name}" napreduje stabilnim tempom sa realizacijom od ${completionPercentage}% ukupno planiranih zadataka (${completedPoints}/${totalPoints} Story Point-ova). Ključne komponente backend-a i UI interfejsa su uspešno verifikovane.`,
+    executiveSummary: `Project "${boardData.name}" is progressing steadily with ${completionPercentage}% overall completion rate (${completedPoints}/${totalPoints} Story Points delivered). Core backend endpoints, UI component libraries, and SpecDev modules are verified.`,
     healthStatus: completionPercentage >= 60 ? 'On Track' : completionPercentage >= 30 ? 'At Risk' : 'Delayed',
     velocityMetrics,
     keyAchievements: [
-      `Uspešno realizovano ${completedCards} od ukupno ${totalCards} zadataka na Kanban tabli.`,
-      `Isporučena 6-modulna PMO AI integracija sa podnetom podrškom za offline fallback mode.`,
-      `Stabilizovan Express backend sa brzim odzivom REST endpoint-a.`
+      `Successfully delivered ${completedCards} out of ${totalCards} total Kanban sprint cards.`,
+      `Shipped 5-module PMO AI Suite with resilient zero-downtime fallback support.`,
+      `Stabilized Express REST API service with responsive sub-millisecond route latency.`
     ],
     activeRisksAndBlockers: [
       {
-        risk: 'Zavisnost od eksternih AI API kvota i mrežnog kašnjenja',
+        risk: 'Dependency on external AI API quotas and network latency',
         impact: 'Medium',
-        mitigation: 'Implementiran je pametni fallback algoritam u pmoAiService.ts koji obezbeđuje besprekoran rad i bez mreže.'
+        mitigation: 'Smart fallback template engine implemented in pmoAiService.ts ensuring uninterrupted offline operation.'
       },
       {
-        risk: 'Preopterećenje ključnih članova tima u sprintu',
+        risk: 'Workload imbalance across critical sprint assignees',
         impact: 'Low',
-        mitigation: 'Korišćenje RACI matrice i balansiranje opterećenja kroz Program Overview.'
+        mitigation: 'Leverage RACI matrix and Program Overview load-balancing visualizers.'
       }
     ],
     nextSprintOutlook: [
-      'Završtak preostalih zadataka iz kolone "In Progress".',
-      'Izvođenje finalnog BDD testiranja na SpecDev scenarijima.',
-      'Priprema i export master dokumentacije projekta za klijenta.'
+      'Complete remaining tasks currently under "In Progress".',
+      'Execute full BDD acceptance verification across SpecDev scenarios.',
+      'Export and publish client-ready master project documentation.'
     ],
     isFallback: true
   };
@@ -525,47 +525,47 @@ export async function compileProjectDocument(
   const phases = boardData.phases || [];
   const compiledAt = new Date().toISOString();
 
-  let markdown = `# 📘 Master Projekat Dokument: ${boardData.name}\n`;
-  markdown += `**Datum kompajliranja:** ${new Date().toLocaleDateString('sr-RS')} | **Status:** Zvanični Izveštaj\n\n`;
+  let markdown = `# 📘 Master Project Document: ${boardData.name}\n`;
+  markdown += `**Compiled On:** ${new Date().toLocaleDateString('en-US')} | **Status:** Official Project Report\n\n`;
   markdown += `---\n\n`;
 
-  markdown += `## 1. Izvršni Pregled i Poslovni Ciljevi\n`;
-  markdown += `Projekat **${boardData.name}** predstavlja integrisanu upravljačku platformu. Obuhvata ukupno **${cards.length} zadataka** raspoređenih u **${boardData.columns?.length || 0} radnih kolona** i **${specs.length} zvaničnih SpecDev dokumenata**.\n\n`;
+  markdown += `## 1. Executive Summary & Business Objectives\n`;
+  markdown += `Project **${boardData.name}** represents an integrated project management platform. It encompasses **${cards.length} total tasks** organized across **${boardData.columns?.length || 0} workflow columns** and **${specs.length} official SpecDev specification documents**.\n\n`;
 
   if (notes) {
-    markdown += `> **Beleške rukovodioca projekta:**\n> ${notes}\n\n`;
+    markdown += `> **Project Manager Notes:**\n> ${notes}\n\n`;
   }
 
   if (phases.length > 0) {
-    markdown += `## 2. Strateške Faze i Roadmap\n`;
+    markdown += `## 2. Strategic Phases & Roadmap\n`;
     phases.forEach((p: any, idx: number) => {
-      markdown += `### Faza ${idx + 1}: ${p.name || p.phaseName} (${p.timeline || p.durationWeeks + ' nedelja'})\n`;
-      markdown += `- **Stream:** ${p.stream || 'Opšti'}\n`;
-      markdown += `- **Napredak:** ${p.progress || 0}%\n`;
-      if (p.description) markdown += `- **Opis:** ${p.description}\n`;
+      markdown += `### Phase ${idx + 1}: ${p.name || p.phaseName} (${p.timeline || (p.durationWeeks ? p.durationWeeks + ' weeks' : 'Planned')})\n`;
+      markdown += `- **Stream:** ${p.stream || 'General'}\n`;
+      markdown += `- **Progress:** ${p.progress || 0}%\n`;
+      if (p.description) markdown += `- **Description:** ${p.description}\n`;
       markdown += `\n`;
     });
   }
 
-  markdown += `## 3. Registar Zvaničnih SpecDev Specifikacija\n`;
+  markdown += `## 3. Official SpecDev Specification Registry\n`;
   if (specs.length > 0) {
     specs.forEach((s: any) => {
       markdown += `### [${s.code}] ${s.title}\n`;
-      markdown += `- **Kategorija:** ${s.category} | **Status:** ${s.status} | **Autor:** ${s.author}\n`;
-      markdown += `- **Sažetak:** ${s.overview}\n\n`;
+      markdown += `- **Category:** ${s.category} | **Status:** ${s.status} | **Author:** ${s.author}\n`;
+      markdown += `- **Overview:** ${s.overview}\n\n`;
     });
   } else {
-    markdown += `*Nema registrovanih specifikacija za ovaj projekat.*\n\n`;
+    markdown += `*No specifications registered for this project.*\n\n`;
   }
 
-  markdown += `## 4. Pregled Kanban Sprint Zadataka\n`;
+  markdown += `## 4. Kanban Sprint Tasks Breakdown\n`;
   cards.forEach((c: any, idx: number) => {
     markdown += `${idx + 1}. **[${c.difficulty || 'Normal'}] ${c.title}** (Story Points: ${c.storyPoints || 1})\n`;
-    if (c.description) markdown += `   - *Opis:* ${c.description}\n`;
-    if (c.tags && c.tags.length) markdown += `   - *Oznake:* \`${c.tags.join(', ')}\` \n`;
+    if (c.description) markdown += `   - *Description:* ${c.description}\n`;
+    if (c.tags && c.tags.length) markdown += `   - *Tags:* \`${c.tags.join(', ')}\` \n`;
   });
 
-  markdown += `\n---\n*Dokument automatski izgenerisan pomoću SmartPM PMO AI Compiler-a.*\n`;
+  markdown += `\n---\n*Document generated automatically via SmartPM PMO AI Compiler.*\n`;
 
   return {
     documentTitle: `Master_Document_${boardData.name.replace(/\s+/g, '_')}`,

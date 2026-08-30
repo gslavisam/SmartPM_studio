@@ -12,7 +12,7 @@ export const DEFAULT_SPECS: SpecDocument[] = [
     title: 'Specification Management Module (SpecDev)',
     code: 'SPEC-01',
     category: 'Architecture',
-    status: 'Odobreno',
+    status: 'Approved',
     currentVersion: 'v1.1.0',
     versions: [
       {
@@ -64,7 +64,7 @@ export const DEFAULT_SPECS: SpecDocument[] = [
     title: 'RACI Matrix & Multiselect Dropdown',
     code: 'SPEC-02',
     category: 'Functional',
-    status: 'U implementaciji',
+    status: 'In Progress',
     currentVersion: 'v1.0.0',
     versions: [
       {

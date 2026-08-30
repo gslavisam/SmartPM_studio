@@ -1,5 +1,5 @@
 import { useState, useEffect, FormEvent } from 'react';
-import { Project as ProjectType, Board as BoardType, Column as ColumnType, Card as CardType, Subtask, AIReport } from '../types.js';
+import { Project as ProjectType, Board as BoardType, Column as ColumnType, Card as CardType, Subtask, AIReport, TeamMember } from '../types.js';
 import Column from './Column.tsx';
 import CardModal from './CardModal.tsx';
 import BoardSummaryModal from './BoardSummaryModal.tsx';
@@ -14,6 +14,31 @@ import { TableView } from './TableView.tsx';
 import { Sparkles, Plus, Layers, AlertCircle, RefreshCw, FolderPlus, Trash2, X, LayoutGrid, Trello, TrendingUp, Users, CheckCircle2, Calendar, Clock, Activity, Briefcase, Database, Milestone, ArrowRight, Sliders, Check, Sun, Moon, Bell, Bot, FileCode2, ChevronDown, MoreVertical, Wrench, ChevronLeft, ChevronRight, PanelRightClose, PanelRightOpen, BarChart3, PieChart, UserCheck, Webhook, GitPullRequest, Zap, Code2, CheckSquare, HelpCircle, Building2, LogOut, List } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
+const SUBTASKS_BACKUP_KEY = 'smartpm_subtasks_backup_v1';
+
+function getLocalSubtasksBackup(): Subtask[] {
+  try {
+    const raw = localStorage.getItem(SUBTASKS_BACKUP_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveLocalSubtasksBackup(subtasks: Subtask[]) {
+  try {
+    if (Array.isArray(subtasks) && subtasks.length > 0) {
+      const existing = getLocalSubtasksBackup();
+      const map = new Map<string, Subtask>();
+      existing.forEach(s => { if (s && s.id) map.set(s.id, s); });
+      subtasks.forEach(s => { if (s && s.id) map.set(s.id, s); });
+      localStorage.setItem(SUBTASKS_BACKUP_KEY, JSON.stringify(Array.from(map.values())));
+    }
+  } catch (e) {
+    console.error('Failed to backup subtasks to localStorage', e);
+  }
+}
+
 export default function Board() {
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(() => {
     return localStorage.getItem('isLoggedIn') === 'true';
@@ -24,12 +49,16 @@ export default function Board() {
   const [loginError, setLoginError] = useState('');
 
   const [projects, setProjects] = useState<ProjectType[]>([]);
-  const [selectedProjectId, setSelectedProjectId] = useState<string>('');
+  const [selectedProjectId, setSelectedProjectId] = useState<string>(() => {
+    return localStorage.getItem('smartpm_selected_project_id') || '';
+  });
   const [isCreatingProject, setIsCreatingProject] = useState(false);
   const [newProjectName, setNewProjectName] = useState('');
 
   const [boards, setBoards] = useState<BoardType[]>([]);
-  const [selectedBoardId, setSelectedBoardId] = useState<string>('');
+  const [selectedBoardId, setSelectedBoardId] = useState<string>(() => {
+    return localStorage.getItem('smartpm_selected_board_id') || '';
+  });
   
   const [columns, setColumns] = useState<ColumnType[]>([]);
   const [cards, setCards] = useState<CardType[]>([]);
@@ -85,7 +114,20 @@ export default function Board() {
   }, [selectedBoardId, isNotificationsOpen]);
 
   // Active view tab (Program, Roadmap/Project, Bento Dashboard, Kanban or Table)
-  const [activeTab, setActiveTab] = useState<'program' | 'roadmap' | 'dashboard' | 'kanban' | 'table'>('program');
+  const [activeTab, setActiveTab] = useState<'program' | 'roadmap' | 'dashboard' | 'kanban' | 'table'>(() => {
+    const saved = localStorage.getItem('smartpm_active_tab');
+    if (saved && ['program', 'roadmap', 'dashboard', 'kanban', 'table'].includes(saved)) {
+      return saved as any;
+    }
+    return 'program';
+  });
+
+  useEffect(() => {
+    if (activeTab) {
+      localStorage.setItem('smartpm_active_tab', activeTab);
+    }
+  }, [activeTab]);
+
   const [allCardsList, setAllCardsList] = useState<CardType[]>([]);
   const [allColumnsList, setAllColumnsList] = useState<ColumnType[]>([]);
 
@@ -109,7 +151,15 @@ export default function Board() {
   };
 
   // Selected Phase in Roadmap view
-  const [selectedPhase, setSelectedPhase] = useState<number>(1); // Default to active Phase 2 (index 1)
+  const [selectedPhase, setSelectedPhase] = useState<number>(() => {
+    const saved = localStorage.getItem('smartpm_selected_phase');
+    const parsed = saved ? parseInt(saved, 10) : 1;
+    return isNaN(parsed) ? 1 : parsed;
+  });
+
+  useEffect(() => {
+    localStorage.setItem('smartpm_selected_phase', String(selectedPhase));
+  }, [selectedPhase]);
 
   // Board Report state
   const [boardReport, setBoardReport] = useState<AIReport | null>(null);
@@ -131,25 +181,20 @@ export default function Board() {
   const [newMemberRole, setNewMemberRole] = useState('');
 
   const handleLogout = async () => {
-    if (window.confirm("Are you sure you want to log out? This will reset the workspace database to initial defaults for a clean next session.")) {
-      try {
-        const res = await fetch('/api/reset', { method: 'POST' });
-        if (res.ok) {
-          localStorage.removeItem('isLoggedIn');
-          setIsLoggedIn(false);
-          setProjects([]);
-          setBoards([]);
-          setColumns([]);
-          setCards([]);
-          setSubtasks([]);
-          setSelectedProjectId('');
-          setSelectedBoardId('');
-        } else {
-          console.error("Failed to reset database on logout");
-        }
-      } catch (err) {
-        console.error("Logout reset error:", err);
-      }
+    if (window.confirm("Da li ste sigurni da želite da se odjavite? Vaši uneti zadaci, subtaskovi i izmene ostaju bezbedno sačuvani.")) {
+      localStorage.removeItem('isLoggedIn');
+      localStorage.removeItem('smartpm_selected_project_id');
+      localStorage.removeItem('smartpm_selected_board_id');
+      localStorage.removeItem('smartpm_active_tab');
+      localStorage.removeItem('smartpm_selected_phase');
+      setIsLoggedIn(false);
+      setProjects([]);
+      setBoards([]);
+      setColumns([]);
+      setCards([]);
+      setSubtasks([]);
+      setSelectedProjectId('');
+      setSelectedBoardId('');
     }
   };
 
@@ -158,27 +203,13 @@ export default function Board() {
     setIsLoggingIn(true);
     setLoginError('');
     try {
-      const res = await fetch('/api/reset', { method: 'POST' });
-      if (res.ok) {
-        const data = await res.json();
-        localStorage.setItem('isLoggedIn', 'true');
-        setIsLoggedIn(true);
-        if (data.db) {
-          setProjects(data.db.projects || []);
-          setBoards(data.db.boards || []);
-          const defaultProj = data.db.projects?.find((p: any) => p.id === 'p1') || data.db.projects?.[0];
-          const projectBoards = data.db.boards?.filter((b: any) => b.projectId === defaultProj?.id) || [];
-          const defaultBoard = projectBoards.find((b: any) => b.id === 'b3') || projectBoards[0] || data.db.boards?.[0];
-          
-          if (defaultProj) setSelectedProjectId(defaultProj.id);
-          if (defaultBoard) setSelectedBoardId(defaultBoard.id);
-        }
-      } else {
-        setLoginError("Failed to initialize session. Please try again.");
-      }
+      localStorage.setItem('isLoggedIn', 'true');
+      setIsLoggedIn(true);
+      await fetchInitialData();
+      await fetchAllCardsAndColumns();
     } catch (err) {
       console.error("Login error:", err);
-      setLoginError("Network error. Please try again.");
+      setLoginError("Greška pri učitavanju radnog prostora. Molimo pokušajte ponovo.");
     } finally {
       setIsLoggingIn(false);
     }
@@ -283,67 +314,140 @@ export default function Board() {
   useEffect(() => {
     if (isLoggedIn) {
       fetchInitialData();
-      fetchAllCardsAndColumns();
     }
   }, [isLoggedIn]);
 
-  // Fetch columns, cards, subtasks whenever boardId changes
+  // Fetch columns, cards, subtasks whenever boardId changes (runs silently without blocking UI)
   useEffect(() => {
     if (isLoggedIn && selectedBoardId) {
-      fetchBoardDetails(selectedBoardId);
+      fetchBoardDetails(selectedBoardId, false);
     }
   }, [selectedBoardId, isLoggedIn]);
 
   const fetchInitialData = async () => {
     try {
-      const [projRes, boardRes] = await Promise.all([
-        fetch('/api/projects'),
-        fetch('/api/boards')
-      ]);
+      const res = await fetch('/api/workspace-data');
+      if (res.ok) {
+        const data = await res.json();
+        const projData: ProjectType[] = data.projects || [];
+        const boardData: BoardType[] = data.boards || [];
+        const allCols: ColumnType[] = data.columns || [];
+        const allCrds: CardType[] = data.cards || [];
+        let allSubs: Subtask[] = data.subtasks || [];
 
-      let projData: ProjectType[] = [];
-      let boardData: BoardType[] = [];
-
-      if (projRes.ok) {
-        projData = await projRes.json();
         setProjects(projData);
-      }
-      if (boardRes.ok) {
-        boardData = await boardRes.json();
         setBoards(boardData);
-      }
+        setAllColumnsList(allCols);
+        setAllCardsList(allCrds);
 
-      // Initial project selection
-      if (projData.length > 0) {
-        const defaultProj = projData.find(p => p.id === 'p1') || projData[0];
-        setSelectedProjectId(defaultProj.id);
+        // Check client-side backup for any user subtasks missing from server (e.g. after container restart / cold start)
+        const localBackup = getLocalSubtasksBackup();
+        const missingOnServer = localBackup.filter(
+          localSub => !allSubs.some(srvSub => srvSub.id === localSub.id)
+        );
 
-        // Boards for this project
-        const projectBoards = boardData.filter(b => b.projectId === defaultProj.id);
-        if (projectBoards.length > 0) {
-          const defaultBoard = projectBoards.find(b => b.id === 'b3') || projectBoards[0];
-          setSelectedBoardId(defaultBoard.id);
-        } else if (boardData.length > 0) {
-          setSelectedBoardId(boardData[0].id);
+        if (missingOnServer.length > 0) {
+          try {
+            const syncRes = await fetch('/api/subtasks/sync-batch', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ subtasks: localBackup })
+            });
+            if (syncRes.ok) {
+              const syncData = await syncRes.json();
+              if (syncData.subtasks) {
+                allSubs = syncData.subtasks;
+              }
+            }
+          } catch (syncErr) {
+            console.warn('Batch subtask sync warning:', syncErr);
+          }
+        }
+
+        saveLocalSubtasksBackup(allSubs);
+        setSubtasks(allSubs);
+
+        // Initial project & board selection computed in-memory instantly based on saved session or default
+        if (projData.length > 0) {
+          const savedProjId = localStorage.getItem('smartpm_selected_project_id');
+          const savedBoardId = localStorage.getItem('smartpm_selected_board_id');
+
+          let activeProj = projData.find(p => p.id === savedProjId);
+          if (!activeProj) {
+            activeProj = projData.find(p => p.id === 'p1') || projData[0];
+          }
+
+          setSelectedProjectId(activeProj.id);
+          localStorage.setItem('smartpm_selected_project_id', activeProj.id);
+
+          const projectBoards = boardData.filter(b => b.projectId === activeProj.id);
+          let activeBoard = projectBoards.find(b => b.id === savedBoardId);
+          if (!activeBoard && projectBoards.length > 0) {
+            activeBoard = projectBoards.find(b => b.id === 'b3') || projectBoards[0];
+          } else if (!activeBoard && boardData.length > 0) {
+            activeBoard = boardData[0];
+          }
+
+          if (activeBoard) {
+            setSelectedBoardId(activeBoard.id);
+            localStorage.setItem('smartpm_selected_board_id', activeBoard.id);
+
+            const initCols = allCols
+              .filter(c => c.boardId === activeBoard.id)
+              .sort((a, b) => a.position - b.position);
+            const initColIds = initCols.map(c => c.id);
+            const initCards = allCrds
+              .filter(c => initColIds.includes(c.columnId))
+              .sort((a, b) => a.position - b.position);
+
+            setColumns(initCols);
+            setCards(initCards);
+            fetchUnreadCount(activeBoard.id);
+          }
         }
       }
     } catch (err) {
-      console.error('Error fetching initial data:', err);
+      console.error('Error fetching workspace data:', err);
     } finally {
       setLoading(false);
     }
   };
 
+  const handleSelectBoard = (boardId: string) => {
+    // Instant optimistic transition from in-memory cache
+    if (allColumnsList.length > 0) {
+      const targetCols = allColumnsList
+        .filter(c => c.boardId === boardId)
+        .sort((a, b) => a.position - b.position);
+      const targetColIds = targetCols.map(c => c.id);
+      const targetCards = allCardsList
+        .filter(c => targetColIds.includes(c.columnId))
+        .sort((a, b) => a.position - b.position);
+
+      if (targetCols.length > 0) {
+        setColumns(targetCols);
+        setCards(targetCards);
+      }
+    }
+    setSelectedBoardId(boardId);
+    if (boardId) {
+      localStorage.setItem('smartpm_selected_board_id', boardId);
+    }
+  };
+
   const handleSelectProject = (projId: string) => {
     setSelectedProjectId(projId);
+    if (projId) {
+      localStorage.setItem('smartpm_selected_project_id', projId);
+    }
     const projBoards = boards.filter(b => b.projectId === projId);
     if (projBoards.length > 0) {
-      setSelectedBoardId(projBoards[0].id);
+      const targetBoard = projBoards[0];
+      handleSelectBoard(targetBoard.id);
     } else {
       setSelectedBoardId('');
       setColumns([]);
       setCards([]);
-      setSubtasks([]);
     }
   };
 
@@ -372,41 +476,43 @@ export default function Board() {
     }
   };
 
-  const fetchBoardDetails = async (boardId: string, showLoadingSpinner = true) => {
-    if (showLoadingSpinner) {
+  const fetchBoardDetails = async (boardId: string, showLoadingSpinner = false) => {
+    if (showLoadingSpinner && columns.length === 0) {
       setLoading(true);
     }
     try {
-      // Get Columns
-      const colRes = await fetch(`/api/boards/${boardId}/columns`);
-      if (!colRes.ok) throw new Error('Failed to load columns');
-      const cols: ColumnType[] = await colRes.json();
-      setColumns(cols);
+      const res = await fetch(`/api/boards/${boardId}/full`);
+      if (res.ok) {
+        const data = await res.json();
+        const cols: ColumnType[] = data.columns || [];
+        const crds: CardType[] = data.cards || [];
+        const subs: Subtask[] = data.subtasks || [];
 
-      // Gather cards for each column
-      const allCards: CardType[] = [];
-      const allSubtasks: Subtask[] = [];
+        setColumns(cols);
+        setCards(crds);
 
-      for (const col of cols) {
-        const cardRes = await fetch(`/api/columns/${col.id}/cards`);
-        if (cardRes.ok) {
-          const cData: CardType[] = await cardRes.json();
-          allCards.push(...cData);
+        // Keep in-memory master caches updated
+        setAllColumnsList(prev => {
+          const others = prev.filter(c => c.boardId !== boardId);
+          return [...others, ...cols];
+        });
+        setAllCardsList(prev => {
+          const colIds = cols.map(c => c.id);
+          const others = prev.filter(c => !colIds.includes(c.columnId));
+          return [...others, ...crds];
+        });
 
-          // Subtasks for cards
-          for (const card of cData) {
-            const subRes = await fetch(`/api/cards/${card.id}/subtasks`);
-            if (subRes.ok) {
-              const sData: Subtask[] = await subRes.json();
-              allSubtasks.push(...sData);
-            }
-          }
+        if (subs.length > 0) {
+          setSubtasks(prev => {
+            const map = new Map<string, Subtask>();
+            prev.forEach(s => map.set(s.id, s));
+            subs.forEach(s => map.set(s.id, s));
+            return Array.from(map.values());
+          });
+          saveLocalSubtasksBackup(subs);
         }
       }
-      setCards(allCards);
-      setSubtasks(allSubtasks);
       fetchUnreadCount(boardId);
-      fetchAllCardsAndColumns();
     } catch (err) {
       console.error('Error fetching board details:', err);
     } finally {
@@ -546,6 +652,7 @@ export default function Board() {
       if (res.ok) {
         const created: CardType = await res.json();
         setCards([...cards, created]);
+        setAllCardsList(prev => [...prev, created]);
       }
     } catch (err) {
       console.error(err);
@@ -579,6 +686,10 @@ export default function Board() {
     ];
 
     setCards(updatedAllCards);
+    setAllCardsList(prev => {
+      const updatedMap = new Map(updatedAllCards.map(c => [c.id, c]));
+      return prev.map(c => updatedMap.get(c.id) || c);
+    });
 
     try {
       // API call to persist the database change
@@ -613,6 +724,7 @@ export default function Board() {
       if (res.ok) {
         const updated = await res.json();
         setCards(cards.map(c => c.id === cardId ? updated : c));
+        setAllCardsList(prev => prev.map(c => c.id === cardId ? updated : c));
         if (activeCard && activeCard.id === cardId) {
           setActiveCard(updated);
         }
@@ -637,6 +749,7 @@ export default function Board() {
 
         // Remove card from current board view
         setCards(cards.filter(c => c.id !== cardId));
+        setAllCardsList(prev => prev.map(c => c.id === cardId ? { ...c, columnId: targetColumnId } : c));
         setActiveCard(null);
 
         if (selectedBoardId) {
@@ -657,6 +770,7 @@ export default function Board() {
       const res = await fetch(`/api/cards/${cardId}`, { method: 'DELETE' });
       if (res.ok) {
         setCards(cards.filter(c => c.id !== cardId));
+        setAllCardsList(prev => prev.filter(c => c.id !== cardId));
         setSubtasks(subtasks.filter(s => s.cardId !== cardId));
         setActiveCard(null);
       }
@@ -873,6 +987,23 @@ export default function Board() {
       phases: board.phases || (isSemantra ? semantraPhases : genericPhases),
       members: board.members || defaultMembers
     };
+  };
+
+  // Helper to retrieve cleanly deduplicated members list for any board
+  const getBoardMembers = (board: BoardType | undefined): TeamMember[] => {
+    const raw = (board?.members && board.members.length > 0)
+      ? board.members
+      : getBoardStrategicData(board).members;
+    const map = new Map<string, TeamMember>();
+    raw.forEach((m: any, idx: number) => {
+      if (m) {
+        const id = m.id || `m_${idx}`;
+        if (!map.has(id)) {
+          map.set(id, { ...m, id });
+        }
+      }
+    });
+    return Array.from(map.values());
   };
 
   const activeBoard = boards.find(b => b.id === selectedBoardId);
@@ -1206,7 +1337,7 @@ export default function Board() {
               {currentProjectBoards.length > 0 ? (
                 <select
                   value={selectedBoardId}
-                  onChange={(e) => setSelectedBoardId(e.target.value)}
+                  onChange={(e) => handleSelectBoard(e.target.value)}
                   className="bg-transparent text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none cursor-pointer pr-1 max-w-[110px] sm:max-w-[150px] truncate"
                   title="Select active board"
                 >
@@ -1657,7 +1788,7 @@ export default function Board() {
               setActiveTab('roadmap');
             }}
             onSelectBoard={(boardId) => {
-              setSelectedBoardId(boardId);
+              handleSelectBoard(boardId);
               setActiveTab('kanban');
             }}
             onOpenCardDetails={(card) => {
@@ -2021,7 +2152,7 @@ export default function Board() {
                     <button
                       key={b.id}
                       type="button"
-                      onClick={() => setSelectedBoardId(b.id)}
+                      onClick={() => handleSelectBoard(b.id)}
                       className={`w-full flex items-center justify-between p-3 rounded-xl border text-left transition-all cursor-pointer ${
                         b.id === selectedBoardId
                           ? 'border-indigo-200 bg-indigo-50/40 text-indigo-900 shadow-2xs font-semibold'
@@ -2402,12 +2533,7 @@ export default function Board() {
             cards={cards}
             columns={columns}
             subtasks={subtasks}
-            members={(() => {
-              const currentBoard = boards.find(b => b.id === selectedBoardId);
-              return (currentBoard?.members && currentBoard.members.length > 0)
-                ? currentBoard.members
-                : getBoardStrategicData(currentBoard).members;
-            })()}
+            members={getBoardMembers(boards.find(b => b.id === selectedBoardId))}
             onOpenCardDetails={setActiveCard}
             onUpdateCard={handleUpdateCard}
             onMoveCard={handleMoveCard}
@@ -2425,9 +2551,7 @@ export default function Board() {
               {/* FILTER BAR: Team Member Filter (P1) & Strategic Link Filter (P2) */}
               {(() => {
                 const currentBoard = boards.find(b => b.id === selectedBoardId);
-                const currentBoardMembers = (currentBoard?.members && currentBoard.members.length > 0)
-                  ? currentBoard.members
-                  : getBoardStrategicData(currentBoard).members;
+                const currentBoardMembers = getBoardMembers(currentBoard);
 
                 return (
                   <div className="bg-white rounded-2xl border border-slate-200/80 p-3 shadow-2xs flex flex-wrap items-center justify-between gap-3 shrink-0">
@@ -2699,9 +2823,7 @@ export default function Board() {
                 {/* Render Columns */}
                 {(() => {
                   const currentBoard = boards.find(b => b.id === selectedBoardId);
-                  const currentBoardMembers = (currentBoard?.members && currentBoard.members.length > 0)
-                    ? currentBoard.members
-                    : getBoardStrategicData(currentBoard).members;
+                  const currentBoardMembers = getBoardMembers(currentBoard);
 
                   return columns.map((col) => (
                     <Column
@@ -3028,9 +3150,7 @@ export default function Board() {
       <AnimatePresence>
         {activeCard && (() => {
           const currentBoard = boards.find(b => b.id === selectedBoardId);
-          const currentBoardMembers = (currentBoard?.members && currentBoard.members.length > 0)
-            ? currentBoard.members
-            : getBoardStrategicData(currentBoard).members;
+          const currentBoardMembers = getBoardMembers(currentBoard);
           const projectBoards = boards.filter(b => b.projectId === (selectedProjectId || 'p1'));
 
           return (
@@ -4333,6 +4453,7 @@ export default function Board() {
         onOpenSpecDev={() => setIsSpecDevOpen(true)}
         onOpenHub={() => setIsIntegrationsModalOpen(true)}
         onOpenReport={handleGenerateSummary}
+        onOpenPmoAi={() => setIsPmoAiOpen(true)}
       />
 
       {/* Floating SmartPM Copilot AI Assistant */}

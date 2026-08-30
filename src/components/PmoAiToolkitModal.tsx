@@ -51,7 +51,7 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
 
   // 1. Meeting Minutes state
   const [transcript, setTranscript] = useState(
-    `Zapisnik sa PMO sastanka (02.08.2026):\n- Slaviša: Potrebno je završiti integraciju novog REST backend endpointa za obradu sastanaka.\n- Ana: Ja ću preuzeti kreiranje UI komponenata i modalnih dijaloga u React-u.\n- Marko: Pripremiću testne podatke i proveriti RACI dodelu odgovornosti.\n- Odluka: Rok za prvu fazu je petak, svi zadaci moraju imati procenjene Story Point-ove i definisane podzadatke.`
+    `PMO Sync Meeting Minutes (August 2, 2026):\n- Slavisa: Need to finalize integration of the new REST backend endpoint for meeting processing.\n- Ana: I will handle the UI components and modal dialogs in React.\n- Marko: I will prepare test fixtures and verify RACI responsibility assignments.\n- Decision: Target deadline for Phase 1 is Friday; all tasks must include estimated Story Points and defined subtasks.`
   );
   const [loadingMinutes, setLoadingMinutes] = useState(false);
   const [minutesResult, setMinutesResult] = useState<PmoMeetingMinutesResult | null>(null);
@@ -61,7 +61,7 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
 
   // 2. Project Plan WBS state
   const [wbsScope, setWbsScope] = useState(
-    'Izrada enterprise PMO platforme sa podrškom za upravljanje zadacima, RACI matricom, SpecDev specifikacijama i nativnim PMO AI modulima za automatizaciju izveštavanja.'
+    'Build an enterprise PMO platform with task management, RACI matrix assignment, SpecDev technical specifications, and native PMO AI modules for reporting automation.'
   );
   const [wbsProjectType, setWbsProjectType] = useState('Enterprise Web Platform');
   const [loadingWbs, setLoadingWbs] = useState(false);
@@ -70,7 +70,7 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
 
   // 3. SOR Creator state
   const [sorInput, setSorInput] = useState(
-    'Potrebno je definisati zahteve za automatsko generisanje zvanične SOR (Statement of Requirements) dokumentacije sa funkcionalnim, nefunkcionalnim i sigurnosnim zahtevima.'
+    'Define requirements for automated generation of official Statement of Requirements (SOR) documentation with functional, non-functional, and security specifications.'
   );
   const [sorDomain, setSorDomain] = useState('Software Engineering & PMO');
   const [loadingSor, setLoadingSor] = useState(false);
@@ -82,7 +82,7 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
   const [statusResult, setStatusResult] = useState<PmoStatusReportResult | null>(null);
 
   // 5. Compiler state
-  const [compilerNotes, setCompilerNotes] = useState('Projekat je u završnoj fazi sprinta sa visokim stepenom stabilnosti i verifikovanim BDD scenarijima.');
+  const [compilerNotes, setCompilerNotes] = useState('The project is in the final sprint phase with high stability and verified BDD scenarios.');
   const [loadingCompiler, setLoadingCompiler] = useState(false);
   const [compilerResult, setCompilerResult] = useState<PmoCompiledDocResult | null>(null);
 
@@ -135,7 +135,7 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
       });
       const data = await res.json();
       if (data.success) {
-        setCardsImportedNotice(`Uspešno kreirano ${data.count} kartica na Kanban tabli!`);
+        setCardsImportedNotice(`Successfully created ${data.count} cards on the Kanban board!`);
         if (onRefreshBoard) onRefreshBoard();
       }
     } catch (err) {
@@ -173,7 +173,7 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
       });
       const data = await res.json();
       if (data.success) {
-        alert(`WBS Plan je uspešno uvezen! Kreirano je ${data.count} novih kartica.`);
+        alert(`WBS Plan successfully imported! Created ${data.count} new cards.`);
         if (onRefreshBoard) onRefreshBoard();
       }
     } catch (err) {
@@ -215,7 +215,7 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
       });
       const data = await res.json();
       if (data.success) {
-        alert(`Uspešno kreirana nova SpecDev specifikacija: [${data.spec.code}] ${data.spec.title}`);
+        alert(`Successfully created new SpecDev specification: [${data.spec.code}] ${data.spec.title}`);
         if (onRefreshBoard) onRefreshBoard();
       }
     } catch (err) {
@@ -362,21 +362,21 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                     <FileText size={18} className="text-indigo-600" /> Meeting Minutes to Kanban Tasks Converter
                   </h3>
                   <p className="text-xs text-indigo-800 dark:text-indigo-300 mt-1">
-                    Unesite sirov transkript ili beleške sa sastanka. AI automatski ekstrahuje naslove, opise, zadate članove, Story Point procene i kreira podzadatke.
+                    Paste raw meeting transcripts or sync notes. AI automatically extracts titles, descriptions, assignees, Story Point estimates, and subtasks.
                   </p>
                 </div>
               </div>
 
               <div className="space-y-2">
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                  Transkript / Beleške sa sastanka:
+                  Meeting Transcript / Notes:
                 </label>
                 <textarea
                   value={transcript}
                   onChange={e => setTranscript(e.target.value)}
                   rows={5}
                   className="w-full p-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500 outline-none font-mono"
-                  placeholder="Unesite ovde tekst sa sastanka..."
+                  placeholder="Paste meeting notes here..."
                 />
               </div>
 
@@ -387,11 +387,11 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
               >
                 {loadingMinutes ? (
                   <>
-                    <Clock size={16} className="animate-spin" /> Obrada transkripta...
+                    <Clock size={16} className="animate-spin" /> Processing transcript...
                   </>
                 ) : (
                   <>
-                    <Zap size={16} /> Ekstrahuj Zadatke sa AI
+                    <Zap size={16} /> Extract Tasks with AI
                   </>
                 )}
               </button>
@@ -402,16 +402,16 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                   {minutesResult.isFallback && (
                     <div className="p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl text-xs text-amber-800 dark:text-amber-200 flex items-center gap-2">
                       <AlertCircle size={16} className="shrink-0" />
-                      <span>Rezultat izgenerisan pomoću SmartPM Fallback Engine-a (bez eksterne kvote).</span>
+                      <span>Result generated using SmartPM PMO Fallback Engine.</span>
                     </div>
                   )}
 
                   <div className="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
-                    <h4 className="font-extrabold text-xs text-slate-900 dark:text-white">Sažetak sastanka:</h4>
+                    <h4 className="font-extrabold text-xs text-slate-900 dark:text-white">Meeting Summary:</h4>
                     <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{minutesResult.summary}</p>
                     {minutesResult.decisions?.length > 0 && (
                       <div className="pt-2">
-                        <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">Ključne odluke:</span>
+                        <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">Key Decisions:</span>
                         <ul className="text-xs text-slate-600 dark:text-slate-300 list-disc list-inside space-y-0.5 mt-1">
                           {minutesResult.decisions.map((d, i) => (
                             <li key={i}>{d}</li>
@@ -425,10 +425,10 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <h4 className="font-extrabold text-xs text-slate-900 dark:text-white flex items-center gap-2">
-                        <CheckCircle2 size={16} className="text-emerald-500" /> Ekstrahovani Zadaci ({minutesResult.actionItems.length})
+                        <CheckCircle2 size={16} className="text-emerald-500" /> Extracted Tasks ({minutesResult.actionItems.length})
                       </h4>
                       <span className="text-[11px] text-slate-500">
-                        Izabrano za uvoz: {selectedActionItems.length}/{minutesResult.actionItems.length}
+                        Selected for import: {selectedActionItems.length}/{minutesResult.actionItems.length}
                       </span>
                     </div>
 
@@ -475,7 +475,7 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                             {item.assigneeName && (
                               <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
                                 <UserCheck size={12} className="text-indigo-500" />
-                                <span>Dodeljeno: <strong>{item.assigneeName}</strong></span>
+                                <span>Assignee: <strong>{item.assigneeName}</strong></span>
                               </div>
                             )}
 
@@ -502,11 +502,11 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                       >
                         {approvingCards ? (
                           <>
-                            <Clock size={16} className="animate-spin" /> Kreiranje kartica...
+                            <Clock size={16} className="animate-spin" /> Creating cards...
                           </>
                         ) : (
                           <>
-                            <Plus size={16} /> Odobri i Kreiraj {selectedActionItems.length} Kartica na Tabli
+                            <Plus size={16} /> Approve & Create {selectedActionItems.length} Cards on Board
                           </>
                         )}
                       </button>
@@ -531,27 +531,27 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                   <Map size={18} className="text-indigo-600" /> WBS Project Plan Generator
                 </h3>
                 <p className="text-xs text-indigo-800 dark:text-indigo-300 mt-1">
-                  Generišite višenivojski projektni plan podeljen po fazama, stream-ovima i sprint zadacima sa 1-click opcijom uvoza u aktivnu tablu.
+                  Generate a structured multi-phase project plan with streams, duration estimates, and sprint tasks with 1-click import into the active board.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="md:col-span-2 space-y-2">
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                    Opis obima projekta (Scope / Charter):
+                    Project Scope / Charter Description:
                   </label>
                   <textarea
                     value={wbsScope}
                     onChange={e => setWbsScope(e.target.value)}
                     rows={4}
                     className="w-full p-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500 outline-none"
-                    placeholder="Opišite ciljeve i obim projekta..."
+                    placeholder="Describe project objectives and scope..."
                   />
                 </div>
 
                 <div className="space-y-2">
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                    Tip projekta:
+                    Project Type:
                   </label>
                   <select
                     value={wbsProjectType}
@@ -571,11 +571,11 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                   >
                     {loadingWbs ? (
                       <>
-                        <Clock size={16} className="animate-spin" /> Generisanje WBS-a...
+                        <Clock size={16} className="animate-spin" /> Generating WBS...
                       </>
                     ) : (
                       <>
-                        <Zap size={16} /> Generiši WBS Plan
+                        <Zap size={16} /> Generate WBS Plan
                       </>
                     )}
                   </button>
@@ -591,7 +591,7 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                         {wbsResult.projectName}
                       </h4>
                       <p className="text-xs text-slate-500 mt-0.5">
-                        Ukupno procenjeno trajanje: <strong>{wbsResult.totalEstimatedWeeks} nedelja</strong>
+                        Total Estimated Duration: <strong>{wbsResult.totalEstimatedWeeks} weeks</strong>
                       </p>
                     </div>
 
@@ -600,7 +600,7 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                       disabled={importingWbs}
                       className="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold shadow-md disabled:opacity-50 transition-all"
                     >
-                      {importingWbs ? 'Uvoz u tablu...' : 'Uvezi WBS u Kanban Tablu'}
+                      {importingWbs ? 'Importing...' : 'Import WBS to Kanban Board'}
                     </button>
                   </div>
 
@@ -619,13 +619,13 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                             <h5 className="font-extrabold text-xs text-slate-900 dark:text-white">{phase.phaseName}</h5>
                           </div>
                           <span className="text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded">
-                            {phase.durationWeeks} ned. | Stream: {phase.stream}
+                            {phase.durationWeeks} wks | Stream: {phase.stream}
                           </span>
                         </div>
 
                         {phase.deliverables?.length > 0 && (
                           <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                            <strong>Isporuke (Deliverables):</strong> {phase.deliverables.join(' • ')}
+                            <strong>Deliverables:</strong> {phase.deliverables.join(' • ')}
                           </div>
                         )}
 
@@ -656,14 +656,14 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                   <FileCheck2 size={18} className="text-indigo-600" /> Statement of Requirements (SOR) Creator
                 </h3>
                 <p className="text-xs text-indigo-800 dark:text-indigo-300 mt-1">
-                  Generišite zvanični SOR dokument sa funkcionalnim i nefunkcionalnim zahtevima, kriterijumima prihvatanja i direktnom konverzijom u SpecDev.
+                  Generate official Statement of Requirements (SOR) documentation with functional and non-functional requirements, acceptance criteria, and direct conversion to SpecDev.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="md:col-span-2 space-y-2">
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                    Korisnički unos zahteva:
+                    Requirements Input:
                   </label>
                   <textarea
                     value={sorInput}
@@ -675,7 +675,7 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
 
                 <div className="space-y-2">
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                    Poslovni domen:
+                    Business Domain:
                   </label>
                   <input
                     type="text"
@@ -691,11 +691,11 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                   >
                     {loadingSor ? (
                       <>
-                        <Clock size={16} className="animate-spin" /> Generisanje SOR-a...
+                        <Clock size={16} className="animate-spin" /> Generating SOR...
                       </>
                     ) : (
                       <>
-                        <Zap size={16} /> Generiši SOR Dokument
+                        <Zap size={16} /> Generate SOR Document
                       </>
                     )}
                   </button>
@@ -720,18 +720,18 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                       disabled={importingSorSpec}
                       className="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold shadow-md disabled:opacity-50 transition-all"
                     >
-                      {importingSorSpec ? 'Sačuvanje...' : 'Sačuvaj u SpecDev Specifikacije'}
+                      {importingSorSpec ? 'Saving...' : 'Save to SpecDev Specifications'}
                     </button>
                   </div>
 
                   <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 space-y-1 text-xs">
-                    <p><strong>Poslovni kontekst:</strong> {sorResult.businessContext}</p>
-                    <p><strong>Obim:</strong> {sorResult.scopeOverview}</p>
+                    <p><strong>Business Context:</strong> {sorResult.businessContext}</p>
+                    <p><strong>Scope:</strong> {sorResult.scopeOverview}</p>
                   </div>
 
                   {/* Requirements List */}
                   <div className="space-y-3">
-                    <h5 className="font-extrabold text-xs text-slate-900 dark:text-white">Zahtevi sistema ({sorResult.requirements?.length}):</h5>
+                    <h5 className="font-extrabold text-xs text-slate-900 dark:text-white">System Requirements ({sorResult.requirements?.length}):</h5>
                     {sorResult.requirements?.map((req, idx) => (
                       <div key={idx} className="p-3.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl space-y-2">
                         <div className="flex items-center justify-between">
@@ -745,7 +745,7 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                         <p className="text-xs text-slate-600 dark:text-slate-300">{req.description}</p>
                         {req.acceptanceCriteria?.length > 0 && (
                           <div className="text-[11px] text-slate-500 pl-3 border-l-2 border-indigo-400 space-y-0.5">
-                            <strong>Kriterijumi prihvatanja:</strong>
+                            <strong>Acceptance Criteria:</strong>
                             {req.acceptanceCriteria.map((ac, aIdx) => (
                               <div key={aIdx}>- {ac}</div>
                             ))}
@@ -768,7 +768,7 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                     <BarChart3 size={18} className="text-indigo-600" /> Executive Status Reporting Engine
                   </h3>
                   <p className="text-xs text-indigo-800 dark:text-indigo-300 mt-1">
-                    Generišite zvanični statusni izveštaj iz trenutnog stanja zadataka, metrika realizacije i aktivnih rizika.
+                    Generate an official executive status report from current task progress, velocity metrics, and active risks.
                   </p>
                 </div>
 
@@ -779,11 +779,11 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                 >
                   {loadingStatus ? (
                     <>
-                      <Clock size={16} className="animate-spin" /> Generisanje...
+                      <Clock size={16} className="animate-spin" /> Generating...
                     </>
                   ) : (
                     <>
-                      <Zap size={16} /> Izgeneriši Status Report
+                      <Zap size={16} /> Generate Status Report
                     </>
                   )}
                 </button>
@@ -807,20 +807,20 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                       className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-bold transition-all"
                     >
                       {copied ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
-                      <span>{copied ? 'Kopirano' : 'Kopiraj JSON'}</span>
+                      <span>{copied ? 'Copied' : 'Copy JSON'}</span>
                     </button>
                   </div>
 
                   {/* Velocity metrics */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
                     <div className="p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                      <span className="text-[10px] uppercase text-slate-400 font-bold">Kartice</span>
+                      <span className="text-[10px] uppercase text-slate-400 font-bold">Cards</span>
                       <div className="text-base font-extrabold text-slate-900 dark:text-white mt-0.5">
                         {statusResult.velocityMetrics?.completedCards} / {statusResult.velocityMetrics?.totalCards}
                       </div>
                     </div>
                     <div className="p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                      <span className="text-[10px] uppercase text-slate-400 font-bold">Realizacija</span>
+                      <span className="text-[10px] uppercase text-slate-400 font-bold">Completion</span>
                       <div className="text-base font-extrabold text-indigo-600 dark:text-indigo-400 mt-0.5">
                         {statusResult.velocityMetrics?.completionPercentage}%
                       </div>
@@ -832,7 +832,7 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                       </div>
                     </div>
                     <div className="p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                      <span className="text-[10px] uppercase text-slate-400 font-bold">Zdravlje</span>
+                      <span className="text-[10px] uppercase text-slate-400 font-bold">Health</span>
                       <div className="text-base font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">
                         {statusResult.healthStatus}
                       </div>
@@ -840,14 +840,14 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                   </div>
 
                   <div className="p-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl space-y-2 text-xs">
-                    <h5 className="font-extrabold text-slate-900 dark:text-white">Izvršni Sažetak:</h5>
+                    <h5 className="font-extrabold text-slate-900 dark:text-white">Executive Summary:</h5>
                     <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{statusResult.executiveSummary}</p>
                   </div>
 
                   {/* Achievements */}
                   <div className="p-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl space-y-2 text-xs">
                     <h5 className="font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                      <CheckCircle2 size={16} className="text-emerald-500" /> Ključna Postignuća:
+                      <CheckCircle2 size={16} className="text-emerald-500" /> Key Achievements:
                     </h5>
                     <ul className="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300">
                       {statusResult.keyAchievements?.map((a, i) => (
@@ -859,16 +859,16 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                   {/* Risks & Mitigation */}
                   <div className="p-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl space-y-2 text-xs">
                     <h5 className="font-extrabold text-slate-900 dark:text-white flex items-center gap-2 text-amber-600 dark:text-amber-400">
-                      <Shield size={16} /> Rizici i Mere Ublažavanja:
+                      <Shield size={16} /> Active Risks & Mitigation:
                     </h5>
                     <div className="space-y-2">
                       {statusResult.activeRisksAndBlockers?.map((r, i) => (
                         <div key={i} className="p-2.5 bg-slate-50 dark:bg-slate-900/60 rounded-lg space-y-1">
                           <div className="flex items-center justify-between font-bold">
-                            <span>Rizik: {r.risk}</span>
+                            <span>Risk: {r.risk}</span>
                             <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">{r.impact} Impact</span>
                           </div>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400"><strong>Mitigacija:</strong> {r.mitigation}</p>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400"><strong>Mitigation:</strong> {r.mitigation}</p>
                         </div>
                       ))}
                     </div>
@@ -886,13 +886,13 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                   <BookOpen size={18} className="text-indigo-600" /> Project Document Compiler
                 </h3>
                 <p className="text-xs text-indigo-800 dark:text-indigo-300 mt-1">
-                  Kompajlirajte sve komponente projekta (WBS plan, SpecDev dokumente, RACI matricu i Kanban kartice) u jedinstveni Markdown/PDF master izveštaj.
+                  Compile all project assets (WBS plan, SpecDev specifications, RACI matrix, and Kanban cards) into a unified Markdown/PDF master deliverable.
                 </p>
               </div>
 
               <div className="space-y-2">
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                  Dodatne beleške rukovodioca za master dokument:
+                  Managerial Notes for Master Document:
                 </label>
                 <textarea
                   value={compilerNotes}
@@ -909,11 +909,11 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
               >
                 {loadingCompiler ? (
                   <>
-                    <Clock size={16} className="animate-spin" /> Kompajliranje dokumenta...
+                    <Clock size={16} className="animate-spin" /> Compiling document...
                   </>
                 ) : (
                   <>
-                    <Layers size={16} /> Kompajliraj Master Dokument
+                    <Layers size={16} /> Compile Master Document
                   </>
                 )}
               </button>
@@ -923,7 +923,7 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                 <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-extrabold text-slate-900 dark:text-white">
-                      {compilerResult.documentTitle}.md ({compilerResult.sectionsCount} sekcija)
+                      {compilerResult.documentTitle}.md ({compilerResult.sectionsCount} sections)
                     </span>
 
                     <button
@@ -931,7 +931,7 @@ export const PmoAiToolkitModal: React.FC<PmoAiToolkitModalProps> = ({
                       className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-bold transition-all"
                     >
                       {copied ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
-                      <span>{copied ? 'Kopirano' : 'Kopiraj Markdown'}</span>
+                      <span>{copied ? 'Copied' : 'Copy Markdown'}</span>
                     </button>
                   </div>
 

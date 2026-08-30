@@ -134,6 +134,52 @@ app.post('/api/projects', (req, res) => {
   }
 });
 
+// --- UNIFIED WORKSPACE & FULL BOARD ENDPOINTS (ULTRA-FAST PREFETCHING) ---
+app.get('/api/workspace-data', (req, res) => {
+  try {
+    const db = readDb();
+    res.json({
+      projects: db.projects || [],
+      boards: db.boards || [],
+      columns: db.columns || [],
+      cards: db.cards || [],
+      subtasks: db.subtasks || [],
+      specs: db.specs || []
+    });
+  } catch (error: any) {
+    res.status(500).json({ error: 'Error reading workspace data' });
+  }
+});
+
+app.get('/api/boards/:id/full', (req, res) => {
+  try {
+    const { id } = req.params;
+    const db = readDb();
+    const board = db.boards.find(b => b.id === id);
+    if (!board) {
+      return res.status(404).json({ error: 'Board not found' });
+    }
+    const columns = (db.columns || [])
+      .filter(c => c.boardId === id)
+      .sort((a, b) => a.position - b.position);
+    const colIds = columns.map(c => c.id);
+    const cards = (db.cards || [])
+      .filter(c => colIds.includes(c.columnId))
+      .sort((a, b) => a.position - b.position);
+    const cardIds = cards.map(c => c.id);
+    const subtasks = (db.subtasks || []).filter(s => cardIds.includes(s.cardId));
+
+    res.json({
+      board,
+      columns,
+      cards,
+      subtasks
+    });
+  } catch (error: any) {
+    res.status(500).json({ error: 'Error reading full board bundle' });
+  }
+});
+
 // --- BOARD ENDPOINTS ---
 app.get('/api/boards', (req, res) => {
   try {
@@ -561,11 +607,82 @@ app.delete('/api/cards/:id', (req, res) => {
 });
 
 // --- SUBTASK ENDPOINTS ---
+app.get('/api/all-subtasks', (req, res) => {
+  try {
+    const db = readDb();
+    res.json(db.subtasks || []);
+  } catch (error: any) {
+    res.status(500).json({ error: 'Error reading all subtasks' });
+  }
+});
+
+app.get('/api/subtasks', (req, res) => {
+  try {
+    const { cardId, boardId } = req.query;
+    const db = readDb();
+    let result = db.subtasks || [];
+    if (cardId) {
+      result = result.filter(s => s.cardId === String(cardId));
+    } else if (boardId) {
+      const boardCols = (db.columns || []).filter(c => c.boardId === String(boardId)).map(c => c.id);
+      const boardCardIds = (db.cards || []).filter(card => boardCols.includes(card.columnId)).map(card => card.id);
+      result = result.filter(s => boardCardIds.includes(s.cardId));
+    }
+    res.json(result);
+  } catch (error: any) {
+    res.status(500).json({ error: 'Error querying subtasks' });
+  }
+});
+
+app.post('/api/subtasks/sync-batch', (req, res) => {
+  try {
+    const { subtasks: clientSubtasks } = req.body;
+    if (!Array.isArray(clientSubtasks)) {
+      return res.status(400).json({ error: 'subtasks must be an array' });
+    }
+    const db = readDb();
+    db.subtasks = db.subtasks || [];
+    let addedCount = 0;
+    let updatedCount = 0;
+
+    clientSubtasks.forEach((cSub: any) => {
+      if (!cSub || !cSub.cardId || !cSub.title) return;
+      const existing = db.subtasks.find(s => s.id === cSub.id);
+      if (!existing) {
+        db.subtasks.push({
+          id: cSub.id || generateId('s'),
+          cardId: cSub.cardId,
+          title: cSub.title,
+          isCompleted: !!cSub.isCompleted,
+          createdAt: cSub.createdAt || new Date().toISOString()
+        });
+        addedCount++;
+      } else {
+        if (cSub.isCompleted !== undefined && existing.isCompleted !== cSub.isCompleted) {
+          existing.isCompleted = cSub.isCompleted;
+          updatedCount++;
+        }
+        if (cSub.title && existing.title !== cSub.title) {
+          existing.title = cSub.title;
+          updatedCount++;
+        }
+      }
+    });
+
+    if (addedCount > 0 || updatedCount > 0) {
+      writeDb(db);
+    }
+    res.json({ success: true, total: db.subtasks.length, added: addedCount, updated: updatedCount, subtasks: db.subtasks });
+  } catch (error: any) {
+    res.status(500).json({ error: 'Error batch syncing subtasks' });
+  }
+});
+
 app.get('/api/cards/:cardId/subtasks', (req, res) => {
   try {
     const { cardId } = req.params;
     const db = readDb();
-    const filteredSubtasks = db.subtasks.filter(s => s.cardId === cardId);
+    const filteredSubtasks = (db.subtasks || []).filter(s => s.cardId === cardId);
     res.json(filteredSubtasks);
   } catch (error: any) {
     res.status(500).json({ error: 'Error reading subtasks' });
@@ -843,6 +960,16 @@ Return exclusively a valid JSON object matching the defined schema.`;
 // API ROUTES FOR SMART PM ASSISTANT (GEMINI API)
 // ============================================================================
 
+// AI Status check endpoint
+app.get('/api/ai/status', (req, res) => {
+  const hasKey = !!process.env.GEMINI_API_KEY;
+  res.json({
+    available: hasKey,
+    model: 'gemini-3.7-flash',
+    mode: hasKey ? 'live_gemini_ai' : 'fallback_engine'
+  });
+});
+
 // 1. Card Breakdown: Task decomposition into subtasks, Story Points, and difficulty
 app.post('/api/ai/breakdown', async (req, res) => {
   const { title, description } = req.body;
@@ -863,7 +990,7 @@ Respond strictly in valid JSON format following the schema.`;
 Task Description: "${description || 'No description.'}"`;
 
       const response = await aiClient.models.generateContent({
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.7-flash',
         contents: prompt,
         config: {
           systemInstruction,
@@ -913,37 +1040,37 @@ Task Description: "${description || 'No description.'}"`;
   }
 
   // Smart Fallback Engine (Always succeeds even without quota/API key)
-  const isGov = title.includes('GOV') || title.toLowerCase().includes('registracija') || title.toLowerCase().includes('ugovor') || title.toLowerCase().includes('pravno');
-  const isProd = title.includes('PROD') || title.toLowerCase().includes('servis') || title.toLowerCase().includes('kod') || title.toLowerCase().includes('baza');
-  const isInv = title.includes('INV') || title.toLowerCase().includes('fond') || title.toLowerCase().includes('investitor') || title.toLowerCase().includes('pitch');
+  const isGov = title.includes('GOV') || title.toLowerCase().includes('governance') || title.toLowerCase().includes('legal') || title.toLowerCase().includes('compliance') || title.toLowerCase().includes('registracija') || title.toLowerCase().includes('ugovor');
+  const isProd = title.includes('PROD') || title.toLowerCase().includes('service') || title.toLowerCase().includes('code') || title.toLowerCase().includes('database') || title.toLowerCase().includes('api') || title.toLowerCase().includes('servis') || title.toLowerCase().includes('baza');
+  const isInv = title.includes('INV') || title.toLowerCase().includes('fund') || title.toLowerCase().includes('investor') || title.toLowerCase().includes('pitch') || title.toLowerCase().includes('fond');
 
   let defaultSubtasks = [
-    { title: `Definisati zahteve i scope za "${title}"`, completed: false },
-    { title: `Izvršiti realizaciju i uskladiti sa timom`, completed: false },
-    { title: `Testirati i verifikovati Definition of Done`, completed: false },
-    { title: `Dokumentovati ishod i ažurirati status na tabli`, completed: false }
+    { title: `Define requirements and scope for "${title}"`, completed: false },
+    { title: `Execute implementation and coordinate with team`, completed: false },
+    { title: `Test and verify Definition of Done`, completed: false },
+    { title: `Document results and update board status`, completed: false }
   ];
 
   if (isGov) {
     defaultSubtasks = [
-      { title: `Pripremiti pravnu/administrativnu dokumentaciju`, completed: false },
-      { title: `Uskladiti sa zakonodavnim zahtevima i savetnikom`, completed: false },
-      { title: `Podneti zahtev / potpisati ugovor`, completed: false },
-      { title: `Arhivirati potvrdu i ažurirati governance log`, completed: false }
+      { title: `Prepare legal and governance documentation`, completed: false },
+      { title: `Align with compliance requirements and legal counsel`, completed: false },
+      { title: `Submit application / execute agreement`, completed: false },
+      { title: `Archive signed records and update governance registry`, completed: false }
     ];
   } else if (isProd) {
     defaultSubtasks = [
-      { title: `Napisati unit/integracione testove za modul`, completed: false },
-      { title: `Implementirati traženu promenu/konektor`, completed: false },
-      { title: `Izvršiti code review i bezbednosnu proveru`, completed: false },
-      { title: `Deploy na staging i verifikacija`, completed: false }
+      { title: `Write unit and integration tests for module`, completed: false },
+      { title: `Implement required component/connector`, completed: false },
+      { title: `Perform code review and security audit`, completed: false },
+      { title: `Deploy to staging environment and verify`, completed: false }
     ];
   } else if (isInv) {
     defaultSubtasks = [
-      { title: `Pripremiti materijale i prateću analizu`, completed: false },
-      { title: `Interni review sa timom i provera metrika`, completed: false },
-      { title: `Slanje / apliciranje / zakazivanje sastanka`, completed: false },
-      { title: `Beleženje feedback-a i definisanje sledećih koraka`, completed: false }
+      { title: `Prepare pitch deck and financial models`, completed: false },
+      { title: `Internal review with team and metric validation`, completed: false },
+      { title: `Investor outreach and meeting scheduling`, completed: false },
+      { title: `Record investor feedback and define next action steps`, completed: false }
     ];
   }
 
@@ -1015,7 +1142,7 @@ Respond strictly in valid JSON format matching the schema.`;
       };
 
       const response = await aiClient.models.generateContent({
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.7-flash',
         contents: JSON.stringify(boardStatePrompt, null, 2),
         config: {
           systemInstruction,
@@ -1044,10 +1171,10 @@ Respond strictly in valid JSON format matching the schema.`;
       const resultText = response.text;
       if (resultText) {
         const aiResponse = JSON.parse(resultText);
-        return res.json(aiResponse);
+        return res.json({ ...aiResponse, isFallback: false });
       }
     } catch (error: any) {
-      console.log('[SmartPM Engine] Operating via fallback generator for board summary');
+      console.log('[SmartPM Engine] Operating via fallback generator for board summary:', error);
     }
   }
 
@@ -1073,7 +1200,7 @@ Respond strictly in valid JSON format matching the schema.`;
 Task Description: "${description || ''}"`;
 
       const response = await aiClient.models.generateContent({
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.7-flash',
         contents: prompt,
         config: {
           systemInstruction,
@@ -1097,10 +1224,10 @@ Task Description: "${description || ''}"`;
       const resultText = response.text;
       if (resultText) {
         const aiResponse = JSON.parse(resultText);
-        return res.json(aiResponse);
+        return res.json({ ...aiResponse, isFallback: false });
       }
     } catch (error: any) {
-      console.log('[SmartPM Engine] Operating via fallback generator for validation');
+      console.log('[SmartPM Engine] Operating via fallback generator for validation:', error);
     }
   }
 
@@ -1109,8 +1236,8 @@ Task Description: "${description || ''}"`;
     isFallback: true,
     isValid: isDetailed,
     feedback: isDetailed
-      ? 'Opis zadatka i detalji su jasni za početak realizacije.'
-      : 'Preporučuje se dodavanje akceptacionih kriterijuma ili koraka implementacije.',
+      ? 'Task description and acceptance criteria are clear for engineering implementation.'
+      : 'It is recommended to add specific acceptance criteria or technical implementation steps.',
     suggestedTags: ['Feature', 'Development', 'SmartPM']
   });
 });
@@ -1125,39 +1252,41 @@ app.post('/api/ai/copilot', async (req, res) => {
   const aiClient = getGenAiClient();
   if (aiClient) {
     try {
-      const systemInstruction = `You are SmartPM Copilot — a smart AI copilot and expert advisor for project management, startup roadmaps, and Agile methodologies.
-Always respond in the same language as the user (if user writes Serbian, respond in fluent Serbian; if English, respond in English).
+      const systemInstruction = `You are SmartPM Copilot — an expert AI assistant and advisor for project management, agile roadmaps, RACI matrix allocation, software specifications, and the SmartPM application.
+Always respond strictly in English regardless of the user's input language.
 
-Your role in SmartPM:
-1. 🚀 Startup & Project Management Guide: Assist with tasks, roadmaps, milestones, sprints, backlog decomposition, RACI matrices, and SpecDev Center.
-2. 💡 Practical PM Advice: Offer actionable, concise advice for tech leads, founders, and scrum masters.
-3. 🔍 Contextual Insights: Leverage current project and board data provided.
+Your capabilities in SmartPM:
+1. 🚀 Project Management & Startup Guide: Assist with tasks, roadmaps, milestones, sprints, backlog decomposition, RACI matrices, and SpecDev Center.
+2. 💡 Practical PM Advice: Offer actionable, clear advice for tech leads, founders, and scrum masters.
+3. 🔍 Contextual Insights: Leverage the provided active board, columns, cards, and team structure.
+4. ⚙️ App features: Explain how to move cards across boards, configure RACI, use SpecDev with Gherkin BDD, import CSV/JSON, and run PMO AI use cases.
 
 RESPONSE STYLE:
-- Clear, professional, friendly.
-- Use clean Markdown with bolding and bullet points.`;
+- Always in English.
+- Clear, helpful, professional, and friendly.
+- Use clean Markdown with bolding, numbered lists, and bullet points.`;
 
-      let formattedContent = '';
+      let formattedPrompt = '';
       if (context) {
-        formattedContent += `[CURRENT USER PROJECT & BOARD CONTEXT]:\n`;
-        if (context.projectName) formattedContent += `- Project: ${context.projectName}\n`;
-        if (context.boardName) formattedContent += `- Active Board: ${context.boardName}\n`;
-        if (context.columnsCount !== undefined) formattedContent += `- Columns Count: ${context.columnsCount}\n`;
-        if (context.cardsCount !== undefined) formattedContent += `- Total Cards: ${context.cardsCount}\n`;
-        if (context.membersCount !== undefined) formattedContent += `- Team Members: ${context.membersCount}\n`;
-        if (context.columnNames) formattedContent += `- Columns on Board: ${context.columnNames.join(', ')}\n`;
-        formattedContent += `\n`;
+        formattedPrompt += `[CURRENT USER PROJECT & BOARD CONTEXT]:\n`;
+        if (context.projectName) formattedPrompt += `- Project: ${context.projectName}\n`;
+        if (context.boardName) formattedPrompt += `- Active Board: ${context.boardName}\n`;
+        if (context.columnsCount !== undefined) formattedPrompt += `- Columns Count: ${context.columnsCount}\n`;
+        if (context.cardsCount !== undefined) formattedPrompt += `- Total Cards: ${context.cardsCount}\n`;
+        if (context.membersCount !== undefined) formattedPrompt += `- Team Members: ${context.membersCount}\n`;
+        if (context.columnNames) formattedPrompt += `- Columns on Board: ${context.columnNames.join(', ')}\n`;
+        formattedPrompt += `\n`;
       }
 
-      formattedContent += `[CONVERSATION HISTORY]:\n`;
+      formattedPrompt += `[CONVERSATION HISTORY]:\n`;
       messages.forEach((msg: any) => {
         const sender = msg.role === 'user' ? 'User' : 'SmartPM Copilot';
-        formattedContent += `${sender}: ${msg.content}\n\n`;
+        formattedPrompt += `${sender}: ${msg.content}\n\n`;
       });
 
       const response = await aiClient.models.generateContent({
-        model: 'gemini-2.5-flash',
-        contents: formattedContent,
+        model: 'gemini-3.7-flash',
+        contents: formattedPrompt,
         config: {
           systemInstruction,
           temperature: 0.7,
@@ -1166,60 +1295,70 @@ RESPONSE STYLE:
 
       const responseText = response.text;
       if (responseText) {
-        return res.json({ responseText });
+        return res.json({
+          responseText,
+          isFallback: false,
+          model: 'gemini-3.7-flash'
+        });
       }
-    } catch (err) {
-      console.warn('[SmartPM Copilot] GenAI call failed, falling back:', err);
+    } catch (err: any) {
+      console.warn('[SmartPM Copilot] GenAI call failed, falling back:', err?.message || err);
     }
   }
 
-  // Graceful rule-based assistant fallback
+  // Smart Context-Aware Fallback Engine
   const lastUserMsg = messages[messages.length - 1]?.content || '';
   const query = lastUserMsg.toLowerCase();
   
   let fallbackText = '';
-  if (query.includes('kredit') || query.includes('credit') || query.includes('ai assist') || query.includes('gemini')) {
-    fallbackText = `Pozdrav! U okviru razvojnog okruženja, AI asistenti u aplikaciji (AI Breakdown, Copilot, Summary i PMO Toolkit) sada funkcionišu u potpunosti:
+  if (query.includes('kredit') || query.includes('credit') || query.includes('ai assist') || query.includes('gemini') || query.includes('model') || query.includes('dostupan') || query.includes('isti odgovor') || query.includes('same response') || query.includes('available')) {
+    fallbackText = `### 🤖 SmartPM Copilot & Gemini AI Status
 
-1. **Direktna AI integracija**: Koristi aktivnu Gemini 2.5 Flash konekciju kada je API ključ dostupan.
-2. **Instant pametni generator**: Ako API limit trenutno dostigne kvotu, aplikacija automatski i trenutno prebacuje na ugrađeni kontekstualni SmartPM PMO engine tako da nikada ne blokira vaš rad ili testiranje.
-3. **Funkcije dostupne za testiranje**:
-   - 🎯 **AI Task Breakdown**: U Card modalu kliknite na *AI Auto-Breakdown* za dekompoziciju taska na subtaskove i story point-e.
-   - 📊 **AI Board Report**: Analiza s sprint preporukama na vrhu table.
-   - 📐 **SpecDev Center**: Generisanje specifikacija i Gherkin kriterijuma.
-   - 📋 **PMO AI Toolkit**: Analiza zapisnika sastanaka (Meeting Minutes), izrada planova i statusnih izveštaja.
+SmartPM Copilot is powered by **Google Gemini 3.7 Flash** with seamless resilience handling:
 
-Slobodno postavite bilo koje pitanje vezano za vaš projekat ili upravljanje zadacima!`;
+1. **⚡ Live Gemini 3.7 Flash**: When an API key is connected, requests are processed by Google's latest Gemini model in real time.
+2. **🛡️ Zero-Downtime Deterministic Fallback Engine**: If rate limits, network interruptions, or quota boundaries occur, SmartPM seamlessly routes requests through its internal analytics engine so your workflows are never interrupted.
+
+**Available AI Capabilities in SmartPM:**
+- 🎯 **AI Auto-Breakdown**: Decompose tasks into subtasks with estimated Story Points in the Card modal.
+- 📊 **AI Board Summary**: Analyze sprint progress, bottlenecks, and delivery velocity.
+- 📐 **SpecDev Center**: Generate detailed software specifications and Gherkin BDD test scenarios.
+- 📋 **PMO AI Studio (PM_AI_UC)**: 5 automated tools for meeting minutes, WBS planning, SOR requirements, and executive status reporting.
+
+Feel free to ask any question regarding PM methodologies (Scrum, Kanban, RACI, EVM) or application features!`;
   } else if (query.includes('specdev') || query.includes('spec') || query.includes('gherkin')) {
-    fallbackText = `### 📐 SpecDev Centar (Specification-Driven Development)
-SpecDev modul povezuje tehničke specifikacije i akceptacione kriterijume sa Kanban karticama:
-- **Specifikacija & Arhitektura**: Definisanje obima, API ruta i verzija (v1.0.0, v1.1.0).
-- **Gherkin akceptacioni scenariji**: Given-When-Then test primeri.
-- **Povezane kartice**: Automatsko pretvaranje specifikacije u kartice na tabli.`;
+    fallbackText = `### 📐 SpecDev Center (Specification-Driven Development)
+The SpecDev module bridges technical specifications and Gherkin acceptance criteria directly to Kanban cards:
+- **Specifications & Architecture**: Define project scope, REST API endpoints, and versioning (v1.0.0, v1.1.0).
+- **Gherkin Acceptance Scenarios**: BDD Given-When-Then test cases.
+- **Linked Sprint Cards**: Seamlessly convert approved specifications into actionable Kanban cards on the board.`;
   } else if (query.includes('raci')) {
-    fallbackText = `### 👥 RACI Matrica u SmartPM
-RACI matrica jasno definiše uloge na zadacima:
-- **R (Responsible)**: Osoba koja izvršava zadatak.
-- **A (Accountable)**: Vlasnik zadatka koji odobrava ishod.
-- **C (Consulted)**: Stručnjaci koji daju input i konsultacije (mogućnost višestrukog izbora).
-- **I (Informed)**: Članovi tima i stekholderi koji dobijaju obaveštenja.`;
-  } else if (query.includes('startup') || query.includes('roadmap') || query.includes('semantra')) {
-    fallbackText = `### 🚀 Startup Master Roadmap (Semantra)
-Vaša tabla u okviru projekta **Personal Tasks** sadrži 49 definisanih strateških taskova podeljenih u 3 ključna epika:
-- **GOV (Governance & Legal)**: Osnivanje DOO, žig, ugovori, zaštita intelektualne svojine.
-- **PROD (Product & Engineering)**: Razvoj modula, konektori, bezbednost, infrastruktura.
-- **INV (Investors & Funding)**: Pitch deck, finansijski model, grantovi i kontakt sa fondovima.
-
-Možete pratiti napredak kroz procente izvršenja po kolonama i fazama!`;
+    fallbackText = `### 👥 RACI Matrix in SmartPM
+The RACI framework clearly defines team roles and accountabilities:
+- **R (Responsible)**: The team member who performs the work (e.g. writing code or technical artifacts).
+- **A (Accountable)**: The single owner with sign-off authority. Exactly one 'A' per task.
+- **C (Consulted)**: Subject matter experts providing input (multi-select supported).
+- **I (Informed)**: Stakeholders and team members kept updated on progress.`;
+  } else if (query.includes('move') || query.includes('prebaci') || query.includes('transfer') || query.includes('tabla') || query.includes('board')) {
+    fallbackText = `### 🔄 How to Transfer a Card to Another Board
+1. Click on any card to open its detail modal.
+2. In the modal header, click the **Move to Board / Transfer** button.
+3. Select your target project board and destination column.
+4. The card will immediately relocate with an automated audit log entry.`;
   } else {
-    fallbackText = `### 🎯 SmartPM Asistent
-Kako vam mogu pomoći danas?
-- **AI Task Breakdown**: Otvorite bilo koji task i kliknite na *AI Auto-Breakdown* za automatsko kreiranje podzadataka.
-- **Status Sprintfaze**: Pregledajte procente realizacije u gornjem delu table.
-- **PMO Toolkit**: Koristite alate za zapisnike sastanaka, projektne planove i statusne izveštaje.`;
+    fallbackText = `### 🎯 SmartPM Assistant
+I am ready to help you with your project and Agile workflows:
+- **Active Context**: Working on board *${context?.boardName || 'Current Board'}* with ${context?.cardsCount || 0} tasks.
+- **AI Task Breakdown**: Open any card and click *AI Auto-Breakdown* to generate subtasks and estimate story points.
+- **Sprint & Board Overview**: Review completion percentages and velocity metrics in the board header.
+- **PMO Toolkit**: Utilize automated meeting minutes conversion, WBS project plan generation, and executive status reports.`;
   }
 
-  return res.json({ responseText: fallbackText });
+  return res.json({
+    responseText: fallbackText,
+    isFallback: true,
+    model: 'SmartPM Fallback Engine'
+  });
 });
 
 // ============================================================================
@@ -1409,7 +1548,7 @@ Return exclusively a valid JSON object in the following format:
       const contents = `Generate full specification for project "${projectName || 'System'}" based on description:\n"${prompt}"\nCategory: ${category || 'Functional'}`;
 
       const response = await aiClient.models.generateContent({
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.7-flash',
         contents,
         config: {
           systemInstruction,
@@ -1508,7 +1647,7 @@ Overview: ${spec.overview}
 Technical Details: ${spec.technicalDetails}`;
 
         const response = await aiClient.models.generateContent({
-          model: 'gemini-2.5-flash',
+          model: 'gemini-3.7-flash',
           contents,
           config: {
             systemInstruction,
@@ -1769,7 +1908,7 @@ app.post('/api/ai/generate-sor/import-spec', (req, res) => {
       title: sor.documentTitle,
       code: sor.suggestedSpecCode || `SPEC-SOR-${Date.now().toString().slice(-4)}`,
       category: 'Functional',
-      status: 'Nacrt',
+      status: 'Draft',
       currentVersion: sor.version || 'v1.0.0',
       versions: [
         {

@@ -99,7 +99,7 @@ export interface SpecDocument {
   title: string;
   code: string; // e.g. SPEC-01, SPEC-AUTH
   category: 'Functional' | 'Technical' | 'Architecture' | 'API' | 'Security';
-  status: 'Nacrt' | 'U pregledu' | 'Odobreno' | 'U implementaciji' | 'Zastarelo';
+  status: 'Draft' | 'In Review' | 'Approved' | 'In Progress' | 'Deprecated';
   currentVersion: string;
   versions: SpecVersion[];
   overview: string;

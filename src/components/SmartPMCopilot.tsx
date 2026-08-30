@@ -7,6 +7,8 @@ export interface CopilotMessage {
   role: 'user' | 'assistant';
   content: string;
   timestamp: string;
+  isFallback?: boolean;
+  model?: string;
 }
 
 interface SmartPMCopilotProps {
@@ -31,11 +33,16 @@ export default function SmartPMCopilot({
   onCloseExternal,
 }: SmartPMCopilotProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [aiStatus, setAiStatus] = useState<{ available: boolean; model: string; mode: string }>({
+    available: false,
+    model: 'gemini-3.7-flash',
+    mode: 'checking'
+  });
   const [messages, setMessages] = useState<CopilotMessage[]>([
     {
       id: 'welcome',
       role: 'assistant',
-      content: `Hello! I am your **SmartPM Copilot** 🤖 — your virtual assistant for app guidance and expert advisor on **Project Management methodologies**.\n\nYou can ask me about:\n- 🚀 **App Features** (how to transfer cards across boards, configure RACI multiselect, AI bulk import, execution percentages...)\n- 📚 **PM Methodologies & Agile Practices** (Scrum, Kanban, PRINCE2, WBS, EVM, OKRs, prioritization frameworks...)\n- 📊 **Analyzing your current project and board data**`,
+      content: `Hello! I am your **SmartPM Copilot** 🤖 powered by **Gemini 3.7 Flash** — your virtual assistant for app guidance and expert advisor on **Project Management methodologies**.\n\nYou can ask me about:\n- 🚀 **App Features** (how to transfer cards across boards, configure RACI multiselect, AI bulk import, execution percentages...)\n- 📚 **PM Methodologies & Agile Practices** (Scrum, Kanban, PRINCE2, WBS, EVM, OKRs, prioritization frameworks...)\n- 📊 **Analyzing your current project and board data**`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
@@ -46,6 +53,20 @@ export default function SmartPMCopilot({
   const [includeContext, setIncludeContext] = useState(true);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Check AI health and mode
+  useEffect(() => {
+    fetch('/api/ai/status')
+      .then(res => res.json())
+      .then(data => {
+        if (data) {
+          setAiStatus(data);
+        }
+      })
+      .catch(() => {
+        setAiStatus({ available: false, model: 'gemini-3.7-flash', mode: 'fallback_engine' });
+      });
+  }, [isOpen]);
 
   // Sync external trigger state if provided
   useEffect(() => {
@@ -121,7 +142,9 @@ export default function SmartPMCopilot({
         id: `a_${Date.now()}`,
         role: 'assistant',
         content: data.responseText,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        isFallback: data.isFallback,
+        model: data.model
       };
 
       setMessages(prev => [...prev, assistantMessage]);
@@ -130,7 +153,8 @@ export default function SmartPMCopilot({
         id: `err_${Date.now()}`,
         role: 'assistant',
         content: `⚠️ Sorry, an error occurred: **${err.message || 'Unknown error'}**.\nPlease check network connection or Gemini API key configuration.`,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        isFallback: true
       };
       setMessages(prev => [...prev, errorMessage]);
     } finally {
@@ -271,16 +295,16 @@ export default function SmartPMCopilot({
                   <div className="flex items-center gap-1.5">
                     <h3 className="font-bold text-sm sm:text-base font-display tracking-tight text-white">SmartPM Copilot</h3>
                     <span className="text-[9px] font-bold font-mono px-1.5 py-0.5 rounded bg-indigo-900/90 text-indigo-200 border border-indigo-700/60 uppercase tracking-wider">
-                      AI 3.6
+                      Gemini 3.7 Flash
                     </span>
                   </div>
                   <div className="flex items-center gap-2 text-[11px] text-indigo-200 font-medium mt-0.5">
                     <span className="inline-flex items-center gap-1 text-emerald-400 font-semibold">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                      Active
+                      {aiStatus.available ? 'Live AI' : 'Resilient Fallback Mode'}
                     </span>
                     <span>•</span>
-                    <span className="truncate">App Guide & PM Specialist</span>
+                    <span className="truncate">PM Guide & Advisor</span>
                   </div>
                 </div>
               </div>
@@ -343,13 +367,22 @@ export default function SmartPMCopilot({
                   >
                     {/* Header line for message */}
                     <div className="flex items-center justify-between text-[10px] mb-1 font-semibold opacity-75">
-                      <span className="flex items-center gap-1">
+                      <span className="flex items-center gap-1.5">
                         {msg.role === 'user' ? (
                           'You'
                         ) : (
                           <>
                             <Sparkles size={11} className="text-indigo-500 dark:text-indigo-400" />
-                            SmartPM Copilot
+                            <span>SmartPM Copilot</span>
+                            {msg.isFallback !== undefined && (
+                              <span className={`text-[9px] px-1 py-0.2 rounded font-mono ${
+                                msg.isFallback
+                                  ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300'
+                                  : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
+                              }`}>
+                                {msg.isFallback ? 'Fallback Engine' : 'Gemini 3.7 Flash'}
+                              </span>
+                            )}
                           </>
                         )}
                       </span>
