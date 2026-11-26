@@ -2565,643 +2565,6 @@
       "title": "Configure tailwind.config or index.css",
       "isCompleted": true,
       "createdAt": "2026-07-31T10:00:00.000Z"
-    },
-    {
-      "id": "sub_card_pers_gov_002_dod",
-      "cardId": "card_pers_gov_002",
-      "title": "DoD: Legal/IP review",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_gov_002_note",
-      "cardId": "card_pers_gov_002",
-      "title": "Note: Pre komercijalizacije",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_prod_001_dod",
-      "cardId": "card_pers_prod_001",
-      "title": "DoD: Scope freeze",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_prod_001_note",
-      "cardId": "card_pers_prod_001",
-      "title": "Note: Osnova svih sprintova",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_bus_001_dod",
-      "cardId": "card_pers_bus_001",
-      "title": "DoD: ICP v1",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_bus_001_note",
-      "cardId": "card_pers_bus_001",
-      "title": "Note: SI, ERP/integration, regulated enterprise",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_bus_002_dod",
-      "cardId": "card_pers_bus_002",
-      "title": "DoD: 20 target accounts",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_fund_001_dod",
-      "cardId": "card_pers_fund_001",
-      "title": "DoD: Funding calendar",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_ops_001_dod",
-      "cardId": "card_pers_ops_001",
-      "title": "DoD: Company decision",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_bus_003_dod",
-      "cardId": "card_pers_bus_003",
-      "title": "DoD: Messaging v1",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_tech_001_dod",
-      "cardId": "card_pers_tech_001",
-      "title": "DoD: Architecture v1",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_tech_002_dod",
-      "cardId": "card_pers_tech_002",
-      "title": "DoD: Environment baseline",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_tech_003_dod",
-      "cardId": "card_pers_tech_003",
-      "title": "DoD: CI green",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_prod_002_dod",
-      "cardId": "card_pers_prod_002",
-      "title": "DoD: Data model approved",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_bus_004_dod",
-      "cardId": "card_pers_bus_004",
-      "title": "DoD: 5 interviews",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_prod_003_dod",
-      "cardId": "card_pers_prod_003",
-      "title": "DoD: User can create project",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_prod_004_dod",
-      "cardId": "card_pers_prod_004",
-      "title": "DoD: Schema profiling works",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_prod_005_dod",
-      "cardId": "card_pers_prod_005",
-      "title": "DoD: Benchmark baseline",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_prod_006_dod",
-      "cardId": "card_pers_prod_006",
-      "title": "DoD: Explainable mapping",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_bus_005_dod",
-      "cardId": "card_pers_bus_005",
-      "title": "DoD: 10 interviews",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_prod_007_dod",
-      "cardId": "card_pers_prod_007",
-      "title": "DoD: Mapping review complete",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_prod_008_dod",
-      "cardId": "card_pers_prod_008",
-      "title": "DoD: Bulk action works",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_prod_009_dod",
-      "cardId": "card_pers_prod_009",
-      "title": "DoD: 4 generators pass smoke tests",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_prod_010_dod",
-      "cardId": "card_pers_prod_010",
-      "title": "DoD: Generated tests run",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_bus_006_dod",
-      "cardId": "card_pers_bus_006",
-      "title": "DoD: 3 validated use cases",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_tech_004_dod",
-      "cardId": "card_pers_tech_004",
-      "title": "DoD: Core tests green",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_tech_005_dod",
-      "cardId": "card_pers_tech_005",
-      "title": "DoD: Baseline metrics",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_prod_011_dod",
-      "cardId": "card_pers_prod_011",
-      "title": "DoD: Export/import validation",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_bus_007_dod",
-      "cardId": "card_pers_bus_007",
-      "title": "DoD: Sales pack v1",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_bus_008_dod",
-      "cardId": "card_pers_bus_008",
-      "title": "DoD: 2 demos",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_tech_006_dod",
-      "cardId": "card_pers_tech_006",
-      "title": "DoD: Pilot environment live",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_tech_007_dod",
-      "cardId": "card_pers_tech_007",
-      "title": "DoD: Restore proven",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_sec_001_dod",
-      "cardId": "card_pers_sec_001",
-      "title": "DoD: Security overview",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_comm_001_dod",
-      "cardId": "card_pers_comm_001",
-      "title": "DoD: Pilot offer ready",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_fund_002_dod",
-      "cardId": "card_pers_fund_002",
-      "title": "DoD: Application draft",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_bus_009_dod",
-      "cardId": "card_pers_bus_009",
-      "title": "DoD: 10 outreaches",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_bus_010_dod",
-      "cardId": "card_pers_bus_010",
-      "title": "DoD: 2 demos",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_prod_012_dod",
-      "cardId": "card_pers_prod_012",
-      "title": "DoD: Release candidate",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_ops_002_dod",
-      "cardId": "card_pers_ops_002",
-      "title": "DoD: Operational accounts",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_fund_003_dod",
-      "cardId": "card_pers_fund_003",
-      "title": "DoD: Submitted",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_fund_003_note",
-      "cardId": "card_pers_fund_003",
-      "title": "Note: Deadline 13 Oct 2026",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_tech_008_dod",
-      "cardId": "card_pers_tech_008",
-      "title": "DoD: Pilot RC approved",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_legal_001_dod",
-      "cardId": "card_pers_legal_001",
-      "title": "DoD: Contract ready",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_bus_011_dod",
-      "cardId": "card_pers_bus_011",
-      "title": "DoD: Qualified opportunity",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_cus_001_dod",
-      "cardId": "card_pers_cus_001",
-      "title": "DoD: Real customer data processed",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_cus_002_dod",
-      "cardId": "card_pers_cus_002",
-      "title": "DoD: Approved mappings",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_met_001_dod",
-      "cardId": "card_pers_met_001",
-      "title": "DoD: Metrics dashboard/log",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_prod_013_dod",
-      "cardId": "card_pers_prod_013",
-      "title": "DoD: Issue-to-product log",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_cus_003_dod",
-      "cardId": "card_pers_cus_003",
-      "title": "DoD: End-to-end result",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_prod_014_dod",
-      "cardId": "card_pers_prod_014",
-      "title": "DoD: Artifacts accepted",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_met_002_dod",
-      "cardId": "card_pers_met_002",
-      "title": "DoD: ROI evidence",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_sales_001_dod",
-      "cardId": "card_pers_sales_001",
-      "title": "DoD: Commercial proposal",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_cus_004_dod",
-      "cardId": "card_pers_cus_004",
-      "title": "DoD: Pilot acceptance",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_met_003_dod",
-      "cardId": "card_pers_met_003",
-      "title": "DoD: Customer report",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_sales_002_dod",
-      "cardId": "card_pers_sales_002",
-      "title": "DoD: Proposal sent",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.983Z"
-    },
-    {
-      "id": "sub_card_pers_bus_012_dod",
-      "cardId": "card_pers_bus_012",
-      "title": "DoD: Published/approved case study",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_fund_004_dod",
-      "cardId": "card_pers_fund_004",
-      "title": "DoD: Data room v1",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_fin_001_dod",
-      "cardId": "card_pers_fin_001",
-      "title": "DoD: Model v1",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_prod_015_dod",
-      "cardId": "card_pers_prod_015",
-      "title": "DoD: Production V1",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_ops_003_dod",
-      "cardId": "card_pers_ops_003",
-      "title": "DoD: Operational finance",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_sales_003_dod",
-      "cardId": "card_pers_sales_003",
-      "title": "DoD: Funnel dashboard",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_gate_001_dod",
-      "cardId": "card_pers_gate_001",
-      "title": "DoD: 90-day decision memo",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_gate_002_dod",
-      "cardId": "card_pers_gate_002",
-      "title": "DoD: Go/Pivot decision",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_dec_001_dod",
-      "cardId": "card_pers_dec_001",
-      "title": "DoD: V1.1",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_dec_002_dod",
-      "cardId": "card_pers_dec_002",
-      "title": "DoD: 2–3 paying customers",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_dec_003_dod",
-      "cardId": "card_pers_dec_003",
-      "title": "DoD: Reference asset",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_jan_001_dod",
-      "cardId": "card_pers_jan_001",
-      "title": "DoD: Sales playbook",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_jan_002_dod",
-      "cardId": "card_pers_jan_002",
-      "title": "DoD: Funnel KPI baseline",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_jan_003_dod",
-      "cardId": "card_pers_jan_003",
-      "title": "DoD: Productized backlog",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_feb_001_dod",
-      "cardId": "card_pers_feb_001",
-      "title": "DoD: Enterprise baseline",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_feb_002_dod",
-      "cardId": "card_pers_feb_002",
-      "title": "DoD: Connector live",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_feb_003_dod",
-      "cardId": "card_pers_feb_003",
-      "title": "DoD: Security pack",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_mar_001_dod",
-      "cardId": "card_pers_mar_001",
-      "title": "DoD: Investor ready",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_mar_002_dod",
-      "cardId": "card_pers_mar_002",
-      "title": "DoD: Traction gate",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_mar_003_dod",
-      "cardId": "card_pers_mar_003",
-      "title": "DoD: Funding ask",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_apr_001_dod",
-      "cardId": "card_pers_apr_001",
-      "title": "DoD: 60 investors mapped",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_apr_002_dod",
-      "cardId": "card_pers_apr_002",
-      "title": "DoD: Investor pipeline",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_may_001_dod",
-      "cardId": "card_pers_may_001",
-      "title": "DoD: Active round",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "sub_card_pers_jun_001_dod",
-      "cardId": "card_pers_jun_001",
-      "title": "DoD: Round closed",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:08:40.984Z"
-    },
-    {
-      "id": "s_7yfubwhwy",
-      "cardId": "card_pers_gov_001",
-      "title": "Analyze technical scope for \"[GOV-001] Proveriti ownership source code-a, dokumentacije i postojećih ideja\"",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:11:08.971Z"
-    },
-    {
-      "id": "s_fh8oxgwjf",
-      "cardId": "card_pers_gov_001",
-      "title": "Implement feature components & data handlers",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:11:09.093Z"
-    },
-    {
-      "id": "s_h9vhhtmxk",
-      "cardId": "card_pers_gov_001",
-      "title": "Execute unit testing & QA validation",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:11:09.175Z"
-    },
-    {
-      "id": "s_cd3mlaetp",
-      "cardId": "card_pers_gov_001",
-      "title": "Update SpecDev documentation and merge code",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T17:11:09.254Z"
-    },
-    {
-      "id": "s_iy8ui5qhy",
-      "cardId": "card_smr_gov_013",
-      "title": "Analyze technical scope for \"[GOV-013] Uslovi korišćenja i politika privatnosti (developer tier)\"",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T19:24:45.536Z"
-    },
-    {
-      "id": "s_cbjb8urab",
-      "cardId": "card_smr_gov_013",
-      "title": "Implement feature components & data handlers",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T19:24:45.612Z"
-    },
-    {
-      "id": "s_a221scrmr",
-      "cardId": "card_smr_gov_013",
-      "title": "Execute unit testing & QA validation",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T19:24:45.689Z"
-    },
-    {
-      "id": "s_r5u9yng80",
-      "cardId": "card_smr_gov_013",
-      "title": "Update SpecDev documentation and merge code",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T19:24:45.771Z"
-    },
-    {
-      "id": "s_52hf3ltn7",
-      "cardId": "card_smr_gov_008",
-      "title": "Pripremiti pravnu/administrativnu dokumentaciju",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T19:32:41.087Z"
-    },
-    {
-      "id": "s_5klk8h1pw",
-      "cardId": "card_smr_gov_008",
-      "title": "Uskladiti sa zakonodavnim zahtevima i savetnikom",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T19:32:41.167Z"
-    },
-    {
-      "id": "s_oxxar2r6t",
-      "cardId": "card_smr_gov_008",
-      "title": "Podneti zahtev / potpisati ugovor",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T19:32:41.248Z"
-    },
-    {
-      "id": "s_thkz6wtn2",
-      "cardId": "card_smr_gov_008",
-      "title": "Arhivirati potvrdu i ažurirati governance log",
-      "isCompleted": false,
-      "createdAt": "2026-08-27T19:32:41.331Z"
     }
   ],
   "comments": [
@@ -3221,6 +2584,28 @@
     }
   ],
   "notifications": [
+    {
+      "id": "notif_1v1zfnqtt",
+      "message": "Logged Risk: \"Smoke test risk event\" in Follow-Up Register",
+      "createdAt": "2026-11-26T21:46:37.418Z",
+      "type": "create",
+      "read": false
+    },
+    {
+      "id": "notif_9ajozsmzz",
+      "message": "Logged Risk: \"Smoke test risk event\" in Follow-Up Register",
+      "createdAt": "2026-11-26T21:45:55.339Z",
+      "type": "create",
+      "read": false
+    },
+    {
+      "id": "notif_85us5zp1s",
+      "message": "Imported 1 tasks into column \"Backlog\"",
+      "createdAt": "2026-09-15T10:03:05.627Z",
+      "type": "create",
+      "boardId": "b3",
+      "read": false
+    },
     {
       "id": "notif_aci593er4",
       "message": "Added subtask \"Arhivirati potvrdu i ažurirati governance log\" to card \"[GOV-008] Razmotriti osnivanje stranog entiteta (Delaware C-Corp / Estonia)\"",
@@ -3557,5 +2942,1027 @@
       "createdAt": "2026-07-28T09:00:00.000Z",
       "updatedAt": "2026-07-28T09:00:00.000Z"
     }
-  ]
+  ],
+  "p3Workspaces": {
+    "p1": {
+      "projectId": "p1",
+      "currentCycleLabel": "Month 2 · Week 3",
+      "monthlyCycleNumber": 2,
+      "weeklyCycleNumber": 3,
+      "activities": {
+        "A01": {
+          "code": "A01",
+          "status": "completed",
+          "notes": "",
+          "checklistDone": [
+            0,
+            1,
+            2
+          ],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "A02": {
+          "code": "A02",
+          "status": "completed",
+          "notes": "",
+          "checklistDone": [
+            0,
+            1,
+            2
+          ],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "A03": {
+          "code": "A03",
+          "status": "completed",
+          "notes": "",
+          "checklistDone": [
+            0,
+            1,
+            2
+          ],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "A04": {
+          "code": "A04",
+          "status": "completed",
+          "notes": "",
+          "checklistDone": [
+            0,
+            1,
+            2
+          ],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "A05": {
+          "code": "A05",
+          "status": "completed",
+          "notes": "",
+          "checklistDone": [
+            0,
+            1,
+            2
+          ],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "A06": {
+          "code": "A06",
+          "status": "completed",
+          "notes": "",
+          "checklistDone": [
+            0,
+            1,
+            2
+          ],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "A07": {
+          "code": "A07",
+          "status": "completed",
+          "notes": "",
+          "checklistDone": [
+            0,
+            1,
+            2
+          ],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "A08": {
+          "code": "A08",
+          "status": "completed",
+          "notes": "",
+          "checklistDone": [
+            0,
+            1,
+            2
+          ],
+          "gateDecision": "go",
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "A09": {
+          "code": "A09",
+          "status": "completed",
+          "notes": "",
+          "checklistDone": [
+            0,
+            1,
+            2
+          ],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "A10": {
+          "code": "A10",
+          "status": "completed",
+          "notes": "",
+          "checklistDone": [
+            0,
+            1
+          ],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "B01": {
+          "code": "B01",
+          "status": "completed",
+          "notes": "",
+          "checklistDone": [
+            0,
+            1,
+            2
+          ],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "B02": {
+          "code": "B02",
+          "status": "completed",
+          "notes": "",
+          "checklistDone": [
+            0,
+            1,
+            2
+          ],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "B03": {
+          "code": "B03",
+          "status": "completed",
+          "notes": "",
+          "checklistDone": [
+            0,
+            1
+          ],
+          "gateDecision": "go",
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "B04": {
+          "code": "B04",
+          "status": "completed",
+          "notes": "",
+          "checklistDone": [
+            0,
+            1
+          ],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "B05": {
+          "code": "B05",
+          "status": "completed",
+          "notes": "",
+          "checklistDone": [
+            0
+          ],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "C01": {
+          "code": "C01",
+          "status": "in_progress",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "C02": {
+          "code": "C02",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "C03": {
+          "code": "C03",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "C04": {
+          "code": "C04",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "D01": {
+          "code": "D01",
+          "status": "in_progress",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "D02": {
+          "code": "D02",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "E01": {
+          "code": "E01",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "E02": {
+          "code": "E02",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "E03": {
+          "code": "E03",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "F01": {
+          "code": "F01",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "F02": {
+          "code": "F02",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "F03": {
+          "code": "F03",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "F04": {
+          "code": "F04",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "F05": {
+          "code": "F05",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "F06": {
+          "code": "F06",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "G01": {
+          "code": "G01",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "G02": {
+          "code": "G02",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        "G03": {
+          "code": "G03",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        }
+      },
+      "projectDescription": {
+        "purposeAndBenefits": "Build a unified minimalist project management workspace aligned with P3.express to cut planning overhead by 40% while maintaining enterprise traceability.",
+        "expectedCost": "€45,000 internal engineering capacity",
+        "expectedDuration": "3 Monthly Cycles (12 Weeks)",
+        "requirementsAndQuality": "All deliverables verified via Definition of Done, zero-pill clean interface, full dual-theme legibility, and native JSON RTM import support.",
+        "inScope": "33-activity P3.express cycle tracker, 4 core registers, role/custodian assignments, Kanban/Table delivery sync, and 1-page C01 forecasts.",
+        "outOfScope": "Enterprise ERP billing integrations and multi-tenant SSO provisioning.",
+        "stakeholders": [
+          {
+            "id": "stk_1",
+            "name": "Slaviša G.",
+            "role": "Project Manager",
+            "organization": "Internal",
+            "influence": "High",
+            "preferredReportFormat": "1-Page Weekly Forecast (C01)"
+          },
+          {
+            "id": "stk_2",
+            "name": "Marko P.",
+            "role": "Sponsor / Executive",
+            "organization": "Internal",
+            "influence": "High",
+            "preferredReportFormat": "Monthly Go/No-Go Brief (B03)"
+          },
+          {
+            "id": "stk_3",
+            "name": "Ana S.",
+            "role": "Design Team Leader",
+            "organization": "Internal",
+            "influence": "Medium",
+            "preferredReportFormat": "Deliverables Map & Kanban"
+          }
+        ],
+        "updatedAt": "2026-11-26T21:45:55.287Z"
+      },
+      "deliverables": [
+        {
+          "id": "del_1",
+          "parentId": null,
+          "title": "Core P3.express Governance Platform",
+          "description": "Interactive 33-activity cycle navigator and Sponsor Go/No-Go workflow.",
+          "dependencies": [],
+          "priority": "P0",
+          "custodianId": "m1",
+          "cycleTag": "Month 2",
+          "linkedCardIds": [
+            "card1",
+            "card3"
+          ],
+          "acceptanceStatus": "preliminary_approved",
+          "createdAt": "2026-11-26T21:45:55.287Z",
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        {
+          "id": "del_2",
+          "parentId": "del_1",
+          "title": "Follow-Up & Health Register Module",
+          "description": "Immediate risk/issue capture with Custodian tracking and anonymous satisfaction surveys.",
+          "dependencies": [
+            "del_1"
+          ],
+          "priority": "P0",
+          "custodianId": "m4",
+          "cycleTag": "Month 2",
+          "linkedCardIds": [
+            "card4"
+          ],
+          "acceptanceStatus": "pending",
+          "createdAt": "2026-11-26T21:45:55.287Z",
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        {
+          "id": "del_3",
+          "parentId": null,
+          "title": "Requirement Traceability JSON Importer",
+          "description": "Instantaneous bulk parser mapping enterprise requirements into Kanban deliverables.",
+          "dependencies": [],
+          "priority": "P1",
+          "custodianId": "m2",
+          "cycleTag": "Month 2",
+          "linkedCardIds": [
+            "card5"
+          ],
+          "acceptanceStatus": "preliminary_approved",
+          "createdAt": "2026-11-26T21:45:55.287Z",
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        }
+      ],
+      "followUps": [
+        {
+          "id": "fu_1",
+          "type": "Risk",
+          "title": "High Work-In-Progress across parallel UI streams",
+          "eventDescription": "Multiple frontend views entering refinement simultaneously may delay D02 deliverable acceptance.",
+          "actionableResponse": "Enforce strict WIP cap of 3 active items per Team Leader during Weekly Kick-off (C03).",
+          "custodianId": "m1",
+          "thresholdDate": "2026-12-03",
+          "severity": "Medium",
+          "escalateToSponsor": false,
+          "status": "In Action",
+          "sourceActivity": "C03",
+          "createdAt": "2026-11-26T21:45:55.287Z",
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        },
+        {
+          "id": "fu_2",
+          "type": "Improvement",
+          "title": "Streamline weekly executive reporting to 1 page",
+          "eventDescription": "Stakeholders requested shorter forecast summaries focused on variance and next-week risks.",
+          "actionableResponse": "Adopt single-page C01 Forecast template with automated board velocity calculation.",
+          "custodianId": "m3",
+          "thresholdDate": "2026-12-10",
+          "severity": "Low",
+          "escalateToSponsor": false,
+          "status": "Open",
+          "sourceActivity": "E02",
+          "createdAt": "2026-11-26T21:45:55.287Z",
+          "updatedAt": "2026-11-26T21:45:55.287Z"
+        }
+      ],
+      "peerReviews": [
+        {
+          "id": "pr_1",
+          "gateCode": "A07",
+          "cycleLabel": "Project Initiation",
+          "reviewerName": "Elena V. (External PM)",
+          "score": 8,
+          "rootCauseNotes": "Clear noun-phrase deliverables and realistic cost boundaries. Strengthened Custodian spread on Follow-Up items.",
+          "createdAt": "2026-11-26T21:45:55.287Z"
+        },
+        {
+          "id": "pr_2",
+          "gateCode": "B02",
+          "cycleLabel": "Month 2 Initiation",
+          "reviewerName": "Elena V. (External PM)",
+          "score": 9,
+          "rootCauseNotes": "High alignment between Deliverables Map and weekly WIP limits.",
+          "createdAt": "2026-11-26T21:45:55.287Z"
+        }
+      ],
+      "satisfactionSurveys": [
+        {
+          "id": "surv_1",
+          "cycleLabel": "Month 1",
+          "surveyType": "Monthly (E01)",
+          "responses": [
+            {
+              "alignmentScore": 4,
+              "communicationScore": 5,
+              "progressScore": 4,
+              "feedbackNote": "Focused weekly communications save meeting time.",
+              "submittedAt": "2026-11-26T21:45:55.287Z"
+            },
+            {
+              "alignmentScore": 5,
+              "communicationScore": 4,
+              "progressScore": 4,
+              "feedbackNote": "Would like faster D02 acceptance turnaround.",
+              "submittedAt": "2026-11-26T21:45:55.287Z"
+            },
+            {
+              "alignmentScore": 4,
+              "communicationScore": 4,
+              "progressScore": 5,
+              "submittedAt": "2026-11-26T21:45:55.287Z"
+            }
+          ],
+          "createdAt": "2026-11-26T21:45:55.287Z"
+        }
+      ],
+      "communications": [
+        {
+          "id": "comm_1",
+          "activityCode": "B05",
+          "audience": "All Project Stakeholders",
+          "subject": "Month 2 Focus: Core Registers & Delivery Sync",
+          "message": "This month we are delivering the unified P3.express Cycle Map and 4 Core Registers. Key risk is parallel WIP; Custodians will keep weekly queues under 3 items.",
+          "achievements": "Initiation passed Go/No-Go (A08) and JSON RTM Importer is operational.",
+          "senderRole": "Project Manager",
+          "sentAt": "2026-11-26T21:45:55.287Z"
+        }
+      ],
+      "benefitsEvaluation": {
+        "cycleLabel": "Pre-Closure Baseline",
+        "expectedBenefits": "Reduced coordination overhead and clearer Sponsor gate accountability.",
+        "unexpectedBenefits": "",
+        "potentialBenefits": "",
+        "disBenefits": "",
+        "ideas": [],
+        "updatedAt": "2026-11-26T21:45:55.287Z"
+      },
+      "archivedSnapshotAt": null
+    },
+    "p2": {
+      "projectId": "p2",
+      "currentCycleLabel": "Initiation · Cycle 1",
+      "monthlyCycleNumber": 1,
+      "weeklyCycleNumber": 1,
+      "activities": {
+        "A01": {
+          "code": "A01",
+          "status": "in_progress",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "A02": {
+          "code": "A02",
+          "status": "in_progress",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "A03": {
+          "code": "A03",
+          "status": "in_progress",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "A04": {
+          "code": "A04",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "A05": {
+          "code": "A05",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "A06": {
+          "code": "A06",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "A07": {
+          "code": "A07",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "A08": {
+          "code": "A08",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "gateDecision": "pending",
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "A09": {
+          "code": "A09",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "A10": {
+          "code": "A10",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "B01": {
+          "code": "B01",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "B02": {
+          "code": "B02",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "B03": {
+          "code": "B03",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "gateDecision": "pending",
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "B04": {
+          "code": "B04",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "B05": {
+          "code": "B05",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "C01": {
+          "code": "C01",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "C02": {
+          "code": "C02",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "C03": {
+          "code": "C03",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "C04": {
+          "code": "C04",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "D01": {
+          "code": "D01",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "D02": {
+          "code": "D02",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "E01": {
+          "code": "E01",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "E02": {
+          "code": "E02",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "E03": {
+          "code": "E03",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "F01": {
+          "code": "F01",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "F02": {
+          "code": "F02",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "F03": {
+          "code": "F03",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "F04": {
+          "code": "F04",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "F05": {
+          "code": "F05",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "F06": {
+          "code": "F06",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "G01": {
+          "code": "G01",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "G02": {
+          "code": "G02",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "G03": {
+          "code": "G03",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        }
+      },
+      "projectDescription": {
+        "purposeAndBenefits": "Define core purpose, expected measurable benefits, and strategic justification for 💼 Business Operations.",
+        "expectedCost": "TBD",
+        "expectedDuration": "TBD",
+        "requirementsAndQuality": "Define quality thresholds, acceptance criteria, and key non-functional constraints.",
+        "inScope": "Core deliverables included in this project.",
+        "outOfScope": "Explicitly excluded capabilities to protect focus.",
+        "stakeholders": [],
+        "updatedAt": "2026-11-26T21:45:55.288Z"
+      },
+      "deliverables": [],
+      "followUps": [],
+      "peerReviews": [],
+      "satisfactionSurveys": [],
+      "communications": [],
+      "benefitsEvaluation": {
+        "cycleLabel": "Cycle 1",
+        "expectedBenefits": "",
+        "unexpectedBenefits": "",
+        "potentialBenefits": "",
+        "disBenefits": "",
+        "ideas": [],
+        "updatedAt": "2026-11-26T21:45:55.288Z"
+      },
+      "archivedSnapshotAt": null
+    },
+    "p3": {
+      "projectId": "p3",
+      "currentCycleLabel": "Initiation · Cycle 1",
+      "monthlyCycleNumber": 1,
+      "weeklyCycleNumber": 1,
+      "activities": {
+        "A01": {
+          "code": "A01",
+          "status": "in_progress",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "A02": {
+          "code": "A02",
+          "status": "in_progress",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "A03": {
+          "code": "A03",
+          "status": "in_progress",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "A04": {
+          "code": "A04",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "A05": {
+          "code": "A05",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "A06": {
+          "code": "A06",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "A07": {
+          "code": "A07",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "A08": {
+          "code": "A08",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "gateDecision": "pending",
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "A09": {
+          "code": "A09",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "A10": {
+          "code": "A10",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "B01": {
+          "code": "B01",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "B02": {
+          "code": "B02",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "B03": {
+          "code": "B03",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "gateDecision": "pending",
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "B04": {
+          "code": "B04",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "B05": {
+          "code": "B05",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "C01": {
+          "code": "C01",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "C02": {
+          "code": "C02",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "C03": {
+          "code": "C03",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "C04": {
+          "code": "C04",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "D01": {
+          "code": "D01",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "D02": {
+          "code": "D02",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "E01": {
+          "code": "E01",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "E02": {
+          "code": "E02",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "E03": {
+          "code": "E03",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "F01": {
+          "code": "F01",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "F02": {
+          "code": "F02",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "F03": {
+          "code": "F03",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "F04": {
+          "code": "F04",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "F05": {
+          "code": "F05",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "F06": {
+          "code": "F06",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "G01": {
+          "code": "G01",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "G02": {
+          "code": "G02",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        },
+        "G03": {
+          "code": "G03",
+          "status": "pending",
+          "notes": "",
+          "checklistDone": [],
+          "updatedAt": "2026-11-26T21:45:55.288Z"
+        }
+      },
+      "projectDescription": {
+        "purposeAndBenefits": "Define core purpose, expected measurable benefits, and strategic justification for 🏠 Personal Tasks.",
+        "expectedCost": "TBD",
+        "expectedDuration": "TBD",
+        "requirementsAndQuality": "Define quality thresholds, acceptance criteria, and key non-functional constraints.",
+        "inScope": "Core deliverables included in this project.",
+        "outOfScope": "Explicitly excluded capabilities to protect focus.",
+        "stakeholders": [],
+        "updatedAt": "2026-11-26T21:45:55.288Z"
+      },
+      "deliverables": [],
+      "followUps": [],
+      "peerReviews": [],
+      "satisfactionSurveys": [],
+      "communications": [],
+      "benefitsEvaluation": {
+        "cycleLabel": "Cycle 1",
+        "expectedBenefits": "",
+        "unexpectedBenefits": "",
+        "potentialBenefits": "",
+        "disBenefits": "",
+        "ideas": [],
+        "updatedAt": "2026-11-26T21:45:55.288Z"
+      },
+      "archivedSnapshotAt": null
+    }
+  }
 }

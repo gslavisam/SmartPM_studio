@@ -31,7 +31,7 @@ export async function parseMeetingMinutes(
   if (ai) {
     try {
       const response = await ai.models.generateContent({
-        model: 'gemini-3.7-flash',
+        model: 'gemini-4-hydrogen',
         contents: `Analyze the provided PMO team meeting minutes/transcript and extract structured data in English:
 Transcript: "${transcript}"
 Team members: ${teamMembers.length ? teamMembers.join(', ') : 'Slavisa, Ana, Marko, Elena, Nikola'}
@@ -50,7 +50,6 @@ Return a JSON object containing:
   - subtasks: List of 2-4 subtasks as string items`,
         config: {
           responseMimeType: 'application/json',
-          temperature: 0.2,
           responseSchema: {
             type: Type.OBJECT,
             properties: {
@@ -143,7 +142,7 @@ export async function generateProjectPlan(
   if (ai) {
     try {
       const response = await ai.models.generateContent({
-        model: 'gemini-3.7-flash',
+        model: 'gemini-4-hydrogen',
         contents: `Generate a detailed PMO Project Plan and WBS (Work Breakdown Structure) in English for the project:
 Scope description: "${scope}"
 Project type: "${projectType}"
@@ -158,7 +157,6 @@ Return a JSON object according to this schema:
 - phases: Array of phases with phaseName, durationWeeks, stream, deliverables, and tasks.`,
         config: {
           responseMimeType: 'application/json',
-          temperature: 0.3,
           responseSchema: {
             type: Type.OBJECT,
             properties: {
@@ -280,7 +278,7 @@ export async function generateSor(
   if (ai) {
     try {
       const response = await ai.models.generateContent({
-        model: 'gemini-3.7-flash',
+        model: 'gemini-4-hydrogen',
         contents: `As a Senior PMO Business Analyst, produce an official Statement of Requirements (SOR) document in English based on:
 Input: "${promptInput}"
 Domain: "${domain}"
@@ -300,7 +298,6 @@ Generate a structured SOR document with:
 - suggestedSpecCode: SpecDev identifier code (e.g. SPEC-SOR-01)`,
         config: {
           responseMimeType: 'application/json',
-          temperature: 0.2,
           responseSchema: {
             type: Type.OBJECT,
             properties: {
@@ -427,7 +424,7 @@ export async function generateStatusReport(
   if (ai) {
     try {
       const response = await ai.models.generateContent({
-        model: 'gemini-3.7-flash',
+        model: 'gemini-4-hydrogen',
         contents: `Generate an Executive PMO Status Report in English for project board: "${boardData.name}".
 Metrics: Total Cards ${totalCards}, Completed ${completedCards} (${completionPercentage}%), Total SP ${totalPoints}, Completed SP ${completedPoints}.
 Sample high-priority cards: ${JSON.stringify(cards.slice(0, 10).map((c: any) => ({ title: c.title, difficulty: c.difficulty, tags: c.tags })))}
@@ -441,7 +438,6 @@ Return a JSON object with:
 - nextSprintOutlook: List of 3 planned focus items for the next sprint`,
         config: {
           responseMimeType: 'application/json',
-          temperature: 0.2,
           responseSchema: {
             type: Type.OBJECT,
             properties: {

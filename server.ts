@@ -4,7 +4,9 @@ import dotenv from 'dotenv';
 import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI, Type } from '@google/genai';
 import { readDb, writeDb, DEFAULT_TEAM_MEMBERS, resetToDefault } from './src/server/db.js';
-import { Project, Board, Column, Card, Subtask, AppNotification, SpecDocument } from './src/types.js';
+import { Project, Board, Column, Card, Subtask, AppNotification, SpecDocument, P3Workspace } from './src/types.js';
+import { createInitialP3Workspace } from './src/data/p3Methodology.js';
+import { runP3AiAssist } from './src/server/services/p3AiService.js';
 import {
   parseMeetingMinutes,
   generateProjectPlan,
@@ -18,7 +20,8 @@ dotenv.config();
 const app = express();
 const PORT = 3000;
 
-app.use(express.json());
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
 // Initialize Google GenAI SDK Helper with dynamic key handling
 function getGenAiClient() {
@@ -292,7 +295,7 @@ app.put('/api/boards/:id', (req, res) => {
 app.post('/api/boards/:id/members', (req, res) => {
   try {
     const { id } = req.params;
-    const { name, role } = req.body;
+    const { name, role, p3Role, organizationType } = req.body;
     if (!name || typeof name !== 'string' || !name.trim()) {
       return res.status(400).json({ error: 'Team member name is required' });
     }
@@ -310,7 +313,9 @@ app.post('/api/boards/:id/members', (req, res) => {
     const newMember = {
       id: generateId('m'),
       name: name.trim(),
-      role: role && typeof role === 'string' && role.trim() ? role.trim() : 'Team Member',
+      role: role && typeof role === 'string' && role.trim() ? role.trim() : (p3Role || 'Team Member'),
+      p3Role: p3Role || 'Team Member',
+      organizationType: organizationType || 'Internal',
       initials: initials || 'N/A',
       color: randomColor
     };
@@ -859,13 +864,245 @@ app.post('/api/cards/import', async (req, res) => {
     }
 
     const db = readDb();
+    db.cards = db.cards || [];
+    db.subtasks = db.subtasks || [];
+    db.notifications = db.notifications || [];
+
+    const col = db.columns.find(c => c.id === columnId);
+    const boardId = col?.boardId;
     const colCards = db.cards.filter(c => c.columnId === columnId);
     let startPos = colCards.length;
     const importedCards: Card[] = [];
 
-    const aiClient = getGenAiClient();
-    if (useAi && aiClient) {
-      const systemInstruction = `You are an expert Project Coordinator.
+    // 1. Detect if the text is structured JSON (Requirements matrix, task list, or card array)
+    let isStructuredJson = false;
+    let jsonItems: any[] = [];
+    let jsonMetadata: any = null;
+
+    try {
+      const trimmed = text.trim();
+      if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) {
+          isStructuredJson = true;
+          jsonItems = parsed;
+        } else if (parsed && typeof parsed === 'object') {
+          jsonMetadata = parsed.metadata || null;
+          const candidates = parsed.requirements || parsed.tasks || parsed.cards || parsed.items || parsed.issues || parsed.stories;
+          if (Array.isArray(candidates)) {
+            isStructuredJson = true;
+            jsonItems = candidates;
+          } else if (parsed.title || parsed.requirement || parsed.name) {
+            isStructuredJson = true;
+            jsonItems = [parsed];
+          }
+        }
+      }
+    } catch {
+      isStructuredJson = false;
+    }
+
+    // CASE A: Direct high-fidelity JSON parsing (Instantaneous, 100% accurate, zero latency/timeout)
+    if (isStructuredJson && jsonItems.length > 0) {
+      for (const item of jsonItems) {
+        const cardId = generateId('card');
+        const reqId = item.requirementId || item.id || item.taskId || item.key || item.code || null;
+        const rawTitle = item.requirement || item.title || item.name || item.summary || item.description || (reqId ? `Requirement ${reqId}` : 'Untitled Task');
+        const title = typeof rawTitle === 'string' ? rawTitle.trim() : String(rawTitle);
+
+        // Map Priority
+        let priority: 'P0' | 'P1' | 'P2' | 'P3' | string = 'P1';
+        const rawPrio = (item.priority || '').toString().toLowerCase();
+        if (rawPrio.includes('must') || rawPrio.includes('p0') || rawPrio.includes('crit') || rawPrio.includes('highest')) {
+          priority = 'P0';
+        } else if (rawPrio.includes('should') || rawPrio.includes('p1') || rawPrio.includes('high')) {
+          priority = 'P1';
+        } else if (rawPrio.includes('could') || rawPrio.includes('p2') || rawPrio.includes('med')) {
+          priority = 'P2';
+        } else if (rawPrio.includes("won't") || rawPrio.includes('wont') || rawPrio.includes('p3') || rawPrio.includes('low')) {
+          priority = 'P3';
+        }
+
+        // Map Story Points & Difficulty
+        let storyPoints = 3;
+        if (typeof item.storyPoints === 'number') {
+          storyPoints = item.storyPoints;
+        } else if (priority === 'P0') {
+          storyPoints = 5;
+        } else if (priority === 'P1') {
+          storyPoints = 3;
+        } else if (priority === 'P2') {
+          storyPoints = 2;
+        } else if (priority === 'P3') {
+          storyPoints = 1;
+        }
+
+        let difficulty: 'Easy' | 'Medium' | 'Hard' = 'Medium';
+        if (item.difficulty === 'Easy' || item.difficulty === 'Medium' || item.difficulty === 'Hard') {
+          difficulty = item.difficulty;
+        } else if (priority === 'P0') {
+          difficulty = 'Hard';
+        } else if (priority === 'P2' || priority === 'P3') {
+          difficulty = 'Easy';
+        }
+
+        // Tags
+        const tagsSet = new Set<string>();
+        if (item.category) tagsSet.add(item.category);
+        if (item.processStep) tagsSet.add(item.processStep);
+        if (item.priority) tagsSet.add(item.priority);
+        if (Array.isArray(item.tags)) {
+          item.tags.forEach((t: any) => typeof t === 'string' && tagsSet.add(t.trim()));
+        }
+        if (jsonMetadata?.workstream) tagsSet.add(jsonMetadata.workstream);
+        const tags = Array.from(tagsSet).filter(Boolean);
+
+        // DoD & Acceptance Criterion
+        let dod: string | null = null;
+        const ac = item.acceptanceCriterion;
+        if (item.dod) {
+          dod = item.dod;
+        } else if (ac) {
+          if (typeof ac === 'string') {
+            dod = ac;
+          } else if (typeof ac === 'object') {
+            dod = `[${ac.id || 'AC'}] ${ac.description || ''}${ac.validationMethod ? ' | Validation: ' + ac.validationMethod : ''}${ac.evidenceDeliverable ? ' | Deliverable: ' + ac.evidenceDeliverable : ''}`;
+          }
+        }
+
+        // Dependencies
+        let dependencyNote: string | null = null;
+        if (item.dependencyNote) {
+          dependencyNote = item.dependencyNote;
+        } else if (item.dependency) {
+          if (typeof item.dependency === 'string') {
+            dependencyNote = item.dependency;
+          } else if (typeof item.dependency === 'object') {
+            const dep = item.dependency;
+            dependencyNote = `${dep.description || ''}${dep.owner && dep.owner !== 'TBD' ? ' [Owner: ' + dep.owner + ']' : ''}${dep.resolutionPoint ? ' (Resolution: ' + dep.resolutionPoint + ')' : ''}`;
+          }
+        }
+
+        // Rich Markdown Description
+        let description = '';
+        if (item.description && typeof item.description === 'string' && item.description !== title) {
+          description += `${item.description}\n\n`;
+        }
+
+        description += `### 📋 Scope & Definition\n${title}\n\n`;
+
+        if (item.category || item.processStep) {
+          description += `**Category:** ${item.category || 'General'} | **Process Step:** ${item.processStep || 'N/A'}\n\n`;
+        }
+
+        if (item.status && typeof item.status === 'object') {
+          description += `**Status:** Requirement: \`${item.status.requirement || 'Draft'}\` • Acceptance: \`${item.status.acceptance || 'Not Tested'}\` • Approval: \`${item.status.approval || 'Not Submitted'}\`\n\n`;
+        }
+
+        if (ac && typeof ac === 'object') {
+          description += `#### 🎯 Acceptance Criterion (${ac.id || 'AC'})\n`;
+          if (ac.description) description += `- **Criteria:** ${ac.description}\n`;
+          if (ac.validationMethod) description += `- **Validation Method:** ${ac.validationMethod}\n`;
+          if (ac.evidenceDeliverable) description += `- **Evidence Deliverable:** ${ac.evidenceDeliverable}\n`;
+          description += `\n`;
+        }
+
+        if (item.raci && typeof item.raci === 'object') {
+          const raci = item.raci;
+          description += `#### 👥 RACI Ownership\n`;
+          description += `- **A (Accountable):** ${raci.accountable || 'Unassigned'}\n`;
+          description += `- **R (Responsible):** ${raci.responsible || 'Unassigned'}\n`;
+          if (Array.isArray(raci.consulted) && raci.consulted.length > 0) {
+            description += `- **C (Consulted):** ${raci.consulted.join(', ')}\n`;
+          }
+          if (Array.isArray(raci.informed) && raci.informed.length > 0) {
+            description += `- **I (Informed):** ${raci.informed.join(', ')}\n`;
+          }
+          description += `\n`;
+        }
+
+        if (item.risk && typeof item.risk === 'object' && item.risk.description) {
+          description += `#### ⚠️ Risk & Mitigation\n`;
+          description += `- **Risk:** ${item.risk.description} (Rating: ${item.risk.rating || 'TBD'})\n`;
+          if (item.risk.response) description += `- **Response:** ${item.risk.response}\n`;
+          description += `\n`;
+        }
+
+        if (item.dependency && typeof item.dependency === 'object' && item.dependency.description) {
+          description += `#### 🔗 Dependencies\n`;
+          description += `- **Dependency:** ${item.dependency.description}\n`;
+          if (item.dependency.resolutionPoint) description += `- **Resolution Point:** ${item.dependency.resolutionPoint}\n`;
+          if (item.dependency.owner && item.dependency.owner !== 'TBD') description += `- **Owner:** ${item.dependency.owner}\n`;
+        }
+
+        const newCard: Card = {
+          id: cardId,
+          columnId,
+          taskId: reqId,
+          title,
+          description: description.trim(),
+          storyPoints,
+          difficulty,
+          tags,
+          priority,
+          dueDate: null,
+          position: startPos++,
+          createdAt: new Date().toISOString(),
+          stream: item.category || item.workstream || jsonMetadata?.workstream || null,
+          initiative: item.objectives?.initiative || item.initiative || jsonMetadata?.project || null,
+          epic: item.objectives?.workstream || item.epic || null,
+          dod,
+          dependencyNote
+        };
+
+        db.cards.push(newCard);
+        importedCards.push(newCard);
+
+        // Generate corresponding subtasks for tracking
+        if (Array.isArray(item.subtasks) && item.subtasks.length > 0) {
+          item.subtasks.forEach((st: any) => {
+            db.subtasks.push({
+              id: generateId('s'),
+              cardId,
+              title: typeof st === 'string' ? st : st.title || 'Subtask',
+              isCompleted: typeof st === 'object' ? !!st.completed : false,
+              createdAt: new Date().toISOString()
+            });
+          });
+        } else if (ac && typeof ac === 'object') {
+          db.subtasks.push(
+            {
+              id: generateId('s'),
+              cardId,
+              title: `Document and baseline requirement ${reqId || ''}`,
+              isCompleted: false,
+              createdAt: new Date().toISOString()
+            },
+            {
+              id: generateId('s'),
+              cardId,
+              title: ac.validationMethod ? `Verify: ${ac.validationMethod}` : 'Validate acceptance criteria',
+              isCompleted: false,
+              createdAt: new Date().toISOString()
+            },
+            {
+              id: generateId('s'),
+              cardId,
+              title: ac.evidenceDeliverable ? `Produce evidence: ${ac.evidenceDeliverable}` : 'Assemble deliverable artifacts',
+              isCompleted: false,
+              createdAt: new Date().toISOString()
+            }
+          );
+        }
+      }
+    } else {
+      // CASE B: Plain Text / Notes (Either with AI Mode or deterministic line parser)
+      let aiExtractedTasks: any[] | null = null;
+      const aiClient = getGenAiClient();
+
+      if (useAi && aiClient) {
+        try {
+          const systemInstruction = `You are an expert Project Coordinator.
 You will receive raw text containing plans, notes, or lists of tasks.
 Your job is to extract clear, individual tasks (cards) from that text in English.
 For each task determine:
@@ -876,78 +1113,91 @@ For each task determine:
 5. List of relevant tags (array of strings).
 Return exclusively a valid JSON object matching the defined schema.`;
 
-      const response = await aiClient.models.generateContent({
-        model: 'gemini-2.5-flash',
-        contents: text,
-        config: {
-          systemInstruction,
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              tasks: {
-                type: Type.ARRAY,
-                items: {
-                  type: Type.OBJECT,
-                  properties: {
-                    title: { type: Type.STRING },
-                    description: { type: Type.STRING },
-                    storyPoints: { type: Type.INTEGER },
-                    difficulty: { type: Type.STRING },
-                    tags: { type: Type.ARRAY, items: { type: Type.STRING } }
-                  },
-                  required: ['title', 'description']
-                }
+          const response = await aiClient.models.generateContent({
+            model: 'gemini-4-hydrogen',
+            contents: text.slice(0, 15000),
+            config: {
+              systemInstruction,
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: Type.OBJECT,
+                properties: {
+                  tasks: {
+                    type: Type.ARRAY,
+                    items: {
+                      type: Type.OBJECT,
+                      properties: {
+                        title: { type: Type.STRING },
+                        description: { type: Type.STRING },
+                        storyPoints: { type: Type.INTEGER },
+                        difficulty: { type: Type.STRING },
+                        tags: { type: Type.ARRAY, items: { type: Type.STRING } }
+                      },
+                      required: ['title', 'description']
+                    }
+                  }
+                },
+                required: ['tasks']
               }
-            },
-            required: ['tasks']
-          }
-        }
-      });
+            }
+          });
 
-      const parsedResult = JSON.parse(response.text || '{"tasks":[]}');
-      const tasks = parsedResult.tasks || [];
-      
-      tasks.forEach((task: any) => {
-        const newCard: Card = {
-          id: generateId('card'),
-          columnId,
-          title: task.title,
-          description: task.description || '',
-          storyPoints: task.storyPoints !== undefined ? task.storyPoints : null,
-          difficulty: task.difficulty || null,
-          tags: task.tags || [],
-          dueDate: null,
-          position: startPos++,
-          createdAt: new Date().toISOString()
-        };
-        db.cards.push(newCard);
-        importedCards.push(newCard);
-      });
-    } else {
-      const lines = text.split('\n').map((l: string) => l.trim()).filter((l: string) => l.length > 0);
-      lines.forEach((line: string) => {
-        const cleanTitle = line.replace(/^[\s\-\*\d\.\)]+/, '').trim();
-        if (cleanTitle) {
+          if (response.text) {
+            const parsedResult = JSON.parse(response.text);
+            if (Array.isArray(parsedResult.tasks) && parsedResult.tasks.length > 0) {
+              aiExtractedTasks = parsedResult.tasks;
+            }
+          }
+        } catch (aiErr) {
+          console.warn('[SmartPM Bulk Import] Gemini processing failed or quota hit, falling back to line parser:', aiErr);
+        }
+      }
+
+      if (aiExtractedTasks && aiExtractedTasks.length > 0) {
+        aiExtractedTasks.forEach((task: any) => {
           const newCard: Card = {
             id: generateId('card'),
             columnId,
-            title: cleanTitle,
-            description: '',
-            storyPoints: null,
-            difficulty: null,
-            tags: [],
+            title: task.title,
+            description: task.description || '',
+            storyPoints: task.storyPoints !== undefined ? task.storyPoints : null,
+            difficulty: task.difficulty || null,
+            tags: task.tags || [],
             dueDate: null,
             position: startPos++,
             createdAt: new Date().toISOString()
           };
           db.cards.push(newCard);
           importedCards.push(newCard);
-        }
-      });
+        });
+      } else {
+        // Deterministic line-by-line parser
+        const lines = text.split('\n').map((l: string) => l.trim()).filter((l: string) => l.length > 0);
+        lines.forEach((line: string) => {
+          const cleanTitle = line.replace(/^[\s\-\*\d\.\)]+/, '').trim();
+          if (cleanTitle && cleanTitle.length > 1) {
+            const newCard: Card = {
+              id: generateId('card'),
+              columnId,
+              title: cleanTitle,
+              description: '',
+              storyPoints: null,
+              difficulty: null,
+              tags: [],
+              dueDate: null,
+              position: startPos++,
+              createdAt: new Date().toISOString()
+            };
+            db.cards.push(newCard);
+            importedCards.push(newCard);
+          }
+        });
+      }
     }
 
     writeDb(db);
+    const colName = col ? col.name : 'Target Column';
+    logNotification(`Imported ${importedCards.length} tasks into column "${colName}"`, 'create', boardId);
     res.status(201).json(importedCards);
   } catch (error: any) {
     console.error('Import Error:', error);
@@ -965,7 +1215,7 @@ app.get('/api/ai/status', (req, res) => {
   const hasKey = !!process.env.GEMINI_API_KEY;
   res.json({
     available: hasKey,
-    model: 'gemini-3.7-flash',
+    model: 'gemini-4-hydrogen',
     mode: hasKey ? 'live_gemini_ai' : 'fallback_engine'
   });
 });
@@ -990,7 +1240,7 @@ Respond strictly in valid JSON format following the schema.`;
 Task Description: "${description || 'No description.'}"`;
 
       const response = await aiClient.models.generateContent({
-        model: 'gemini-3.7-flash',
+        model: 'gemini-4-hydrogen',
         contents: prompt,
         config: {
           systemInstruction,
@@ -1142,7 +1392,7 @@ Respond strictly in valid JSON format matching the schema.`;
       };
 
       const response = await aiClient.models.generateContent({
-        model: 'gemini-3.7-flash',
+        model: 'gemini-4-hydrogen',
         contents: JSON.stringify(boardStatePrompt, null, 2),
         config: {
           systemInstruction,
@@ -1200,7 +1450,7 @@ Respond strictly in valid JSON format matching the schema.`;
 Task Description: "${description || ''}"`;
 
       const response = await aiClient.models.generateContent({
-        model: 'gemini-3.7-flash',
+        model: 'gemini-4-hydrogen',
         contents: prompt,
         config: {
           systemInstruction,
@@ -1285,11 +1535,10 @@ RESPONSE STYLE:
       });
 
       const response = await aiClient.models.generateContent({
-        model: 'gemini-3.7-flash',
+        model: 'gemini-4-hydrogen',
         contents: formattedPrompt,
         config: {
           systemInstruction,
-          temperature: 0.7,
         }
       });
 
@@ -1298,7 +1547,7 @@ RESPONSE STYLE:
         return res.json({
           responseText,
           isFallback: false,
-          model: 'gemini-3.7-flash'
+          model: 'gemini-4-hydrogen'
         });
       }
     } catch (err: any) {
@@ -1548,12 +1797,11 @@ Return exclusively a valid JSON object in the following format:
       const contents = `Generate full specification for project "${projectName || 'System'}" based on description:\n"${prompt}"\nCategory: ${category || 'Functional'}`;
 
       const response = await aiClient.models.generateContent({
-        model: 'gemini-3.7-flash',
+        model: 'gemini-4-hydrogen',
         contents,
         config: {
           systemInstruction,
           responseMimeType: 'application/json',
-          temperature: 0.3
         }
       });
 
@@ -1647,12 +1895,11 @@ Overview: ${spec.overview}
 Technical Details: ${spec.technicalDetails}`;
 
         const response = await aiClient.models.generateContent({
-          model: 'gemini-3.7-flash',
+          model: 'gemini-4-hydrogen',
           contents,
           config: {
             systemInstruction,
             responseMimeType: 'application/json',
-            temperature: 0.3
           }
         });
 
@@ -2045,6 +2292,457 @@ app.post('/api/integrations/webhook', (req, res) => {
   } catch (err: any) {
     console.error('Webhook Error:', err);
     res.status(500).json({ error: err.message });
+  }
+});
+
+// ============================================================================
+// P3.EXPRESS METHODOLOGY ENDPOINTS
+// ============================================================================
+
+function ensureP3Workspace(db: any, projectId: string): P3Workspace {
+  db.p3Workspaces = db.p3Workspaces || {};
+  if (!db.p3Workspaces[projectId]) {
+    const proj = db.projects.find((p: Project) => p.id === projectId);
+    db.p3Workspaces[projectId] = createInitialP3Workspace(projectId, proj?.name || 'Project');
+    writeDb(db);
+  }
+  return db.p3Workspaces[projectId];
+}
+
+app.get('/api/p3/:projectId', (req, res) => {
+  try {
+    const db = readDb();
+    const workspace = ensureP3Workspace(db, req.params.projectId);
+    res.json(workspace);
+  } catch (err: any) {
+    res.status(500).json({ error: 'Error loading P3.express workspace' });
+  }
+});
+
+app.put('/api/p3/:projectId/activity/:code', (req, res) => {
+  try {
+    const { projectId, code } = req.params;
+    const { status, notes, checklistDone, gateDecision, gateReason } = req.body;
+    const db = readDb();
+    const ws = ensureP3Workspace(db, projectId);
+    const existing = ws.activities[code] || { code, status: 'pending' };
+    ws.activities[code] = {
+      ...existing,
+      ...(status !== undefined ? { status } : {}),
+      ...(notes !== undefined ? { notes } : {}),
+      ...(checklistDone !== undefined ? { checklistDone } : {}),
+      ...(gateDecision !== undefined ? { gateDecision } : {}),
+      ...(gateReason !== undefined ? { gateReason } : {}),
+      updatedAt: new Date().toISOString()
+    };
+    writeDb(db);
+    if (gateDecision && gateDecision !== 'pending') {
+      logNotification(`Sponsor recorded ${gateDecision.toUpperCase()} decision at gate ${code}`, 'update');
+    }
+    res.json(ws);
+  } catch (err: any) {
+    res.status(500).json({ error: 'Error updating P3 activity' });
+  }
+});
+
+app.post('/api/p3/:projectId/cycle/advance', (req, res) => {
+  try {
+    const { projectId } = req.params;
+    const { cycleType } = req.body; // 'weekly' | 'monthly'
+    const db = readDb();
+    const ws = ensureP3Workspace(db, projectId);
+    const now = new Date().toISOString();
+
+    if (cycleType === 'monthly') {
+      ws.monthlyCycleNumber = (ws.monthlyCycleNumber || 1) + 1;
+      ws.weeklyCycleNumber = 1;
+      ['B01', 'B02', 'B03', 'B04', 'B05', 'C01', 'C02', 'C03', 'C04', 'D01', 'D02', 'E01', 'E02', 'E03'].forEach(c => {
+        ws.activities[c] = {
+          code: c,
+          status: c === 'B01' ? 'in_progress' : 'pending',
+          checklistDone: [],
+          gateDecision: c === 'B03' ? 'pending' : undefined,
+          updatedAt: now
+        };
+      });
+    } else {
+      ws.weeklyCycleNumber = (ws.weeklyCycleNumber || 1) + 1;
+      ['C01', 'C02', 'C03', 'C04'].forEach(c => {
+        ws.activities[c] = {
+          code: c,
+          status: c === 'C01' ? 'in_progress' : 'pending',
+          checklistDone: [],
+          updatedAt: now
+        };
+      });
+    }
+
+    ws.currentCycleLabel = `Month ${ws.monthlyCycleNumber} · Week ${ws.weeklyCycleNumber}`;
+    writeDb(db);
+    logNotification(`Advanced to ${ws.currentCycleLabel}`, 'update');
+    res.json(ws);
+  } catch (err: any) {
+    res.status(500).json({ error: 'Error advancing cycle' });
+  }
+});
+
+app.put('/api/p3/:projectId/description', (req, res) => {
+  try {
+    const { projectId } = req.params;
+    const db = readDb();
+    const ws = ensureP3Workspace(db, projectId);
+    ws.projectDescription = {
+      ...ws.projectDescription,
+      ...req.body,
+      updatedAt: new Date().toISOString()
+    };
+    writeDb(db);
+    logNotification('Updated P3.express Project Description (A04)', 'update');
+    res.json(ws);
+  } catch (err: any) {
+    res.status(500).json({ error: 'Error saving Project Description' });
+  }
+});
+
+app.post('/api/p3/:projectId/deliverables', (req, res) => {
+  try {
+    const { projectId } = req.params;
+    const db = readDb();
+    const ws = ensureP3Workspace(db, projectId);
+    const now = new Date().toISOString();
+    const newItem = {
+      id: generateId('del'),
+      parentId: req.body.parentId || null,
+      title: req.body.title?.trim() || 'Untitled Deliverable',
+      description: req.body.description || '',
+      dependencies: Array.isArray(req.body.dependencies) ? req.body.dependencies : [],
+      priority: req.body.priority || 'P1',
+      custodianId: req.body.custodianId || null,
+      cycleTag: req.body.cycleTag || `Month ${ws.monthlyCycleNumber}`,
+      linkedCardIds: Array.isArray(req.body.linkedCardIds) ? req.body.linkedCardIds : [],
+      acceptanceStatus: req.body.acceptanceStatus || 'pending',
+      createdAt: now,
+      updatedAt: now
+    };
+    ws.deliverables.push(newItem);
+    writeDb(db);
+    logNotification(`Added deliverable "${newItem.title}" to Deliverables Map`, 'create');
+    res.status(201).json({ deliverable: newItem, workspace: ws });
+  } catch (err: any) {
+    res.status(500).json({ error: 'Error creating deliverable' });
+  }
+});
+
+app.put('/api/p3/:projectId/deliverables/:id', (req, res) => {
+  try {
+    const { projectId, id } = req.params;
+    const db = readDb();
+    const ws = ensureP3Workspace(db, projectId);
+    const idx = ws.deliverables.findIndex(d => d.id === id);
+    if (idx === -1) return res.status(404).json({ error: 'Deliverable not found' });
+
+    const prevStatus = ws.deliverables[idx].acceptanceStatus;
+    ws.deliverables[idx] = {
+      ...ws.deliverables[idx],
+      ...req.body,
+      updatedAt: new Date().toISOString()
+    };
+
+    // Sync acceptance status to linked Kanban cards if changed (D02 / F01)
+    if (req.body.acceptanceStatus && req.body.acceptanceStatus !== prevStatus) {
+      const linkedIds = ws.deliverables[idx].linkedCardIds || [];
+      db.cards.forEach(c => {
+        if (linkedIds.includes(c.id)) {
+          c.acceptanceStatus = req.body.acceptanceStatus;
+        }
+      });
+    }
+
+    writeDb(db);
+    if (req.body.acceptanceStatus && req.body.acceptanceStatus !== prevStatus) {
+      logNotification(`Deliverable "${ws.deliverables[idx].title}" marked ${req.body.acceptanceStatus.replace('_', ' ')} (D02)`, 'update');
+    }
+    res.json(ws);
+  } catch (err: any) {
+    res.status(500).json({ error: 'Error updating deliverable' });
+  }
+});
+
+app.delete('/api/p3/:projectId/deliverables/:id', (req, res) => {
+  try {
+    const { projectId, id } = req.params;
+    const db = readDb();
+    const ws = ensureP3Workspace(db, projectId);
+    ws.deliverables = ws.deliverables.filter(d => d.id !== id && d.parentId !== id);
+    writeDb(db);
+    res.json(ws);
+  } catch (err: any) {
+    res.status(500).json({ error: 'Error deleting deliverable' });
+  }
+});
+
+app.post('/api/p3/:projectId/deliverables/sync-from-cards', (req, res) => {
+  try {
+    const { projectId } = req.params;
+    const db = readDb();
+    const ws = ensureP3Workspace(db, projectId);
+    const projectBoardIds = db.boards.filter(b => b.projectId === projectId).map(b => b.id);
+    const projectColIds = db.columns.filter(c => projectBoardIds.includes(c.boardId)).map(c => c.id);
+    const projectCards = db.cards.filter(c => projectColIds.includes(c.columnId));
+
+    const now = new Date().toISOString();
+    const grouped = new Map<string, Card[]>();
+    projectCards.forEach(c => {
+      const groupName = c.stream || c.epic || 'Core Product Deliverables';
+      if (!grouped.has(groupName)) grouped.set(groupName, []);
+      grouped.get(groupName)!.push(c);
+    });
+
+    let addedCount = 0;
+    grouped.forEach((groupCards, groupName) => {
+      let parentNode = ws.deliverables.find(d => !d.parentId && d.title.toLowerCase() === groupName.toLowerCase());
+      if (!parentNode) {
+        parentNode = {
+          id: generateId('del'),
+          parentId: null,
+          title: groupName,
+          description: `Deliverable package covering ${groupCards.length} board items`,
+          dependencies: [],
+          priority: 'P1',
+          custodianId: null,
+          cycleTag: `Month ${ws.monthlyCycleNumber}`,
+          linkedCardIds: groupCards.map(c => c.id),
+          acceptanceStatus: 'pending',
+          createdAt: now,
+          updatedAt: now
+        };
+        ws.deliverables.push(parentNode);
+        addedCount++;
+      } else {
+        const mergedIds = new Set([...(parentNode.linkedCardIds || []), ...groupCards.map(c => c.id)]);
+        parentNode.linkedCardIds = Array.from(mergedIds);
+        parentNode.updatedAt = now;
+      }
+    });
+
+    writeDb(db);
+    logNotification(`Synchronized ${addedCount} deliverable groups from ${projectCards.length} board cards`, 'create');
+    res.json({ addedCount, workspace: ws });
+  } catch (err: any) {
+    res.status(500).json({ error: 'Error syncing deliverables from board cards' });
+  }
+});
+
+app.post('/api/p3/:projectId/followup', (req, res) => {
+  try {
+    const { projectId } = req.params;
+    const db = readDb();
+    const ws = ensureP3Workspace(db, projectId);
+    const now = new Date().toISOString();
+    const item = {
+      id: generateId('fu'),
+      type: req.body.type || 'Risk',
+      title: req.body.title?.trim() || 'Follow-Up Item',
+      eventDescription: req.body.eventDescription || '',
+      actionableResponse: req.body.actionableResponse || '',
+      custodianId: req.body.custodianId || null,
+      thresholdDate: req.body.thresholdDate || null,
+      severity: req.body.severity || 'Medium',
+      escalateToSponsor: !!req.body.escalateToSponsor,
+      status: req.body.status || 'Open',
+      sourceActivity: req.body.sourceActivity || 'D01',
+      createdAt: now,
+      updatedAt: now
+    };
+    ws.followUps.unshift(item);
+    writeDb(db);
+    logNotification(`Logged ${item.type}: "${item.title}" in Follow-Up Register`, 'create');
+    res.status(201).json({ item, workspace: ws });
+  } catch (err: any) {
+    res.status(500).json({ error: 'Error adding Follow-Up item' });
+  }
+});
+
+app.put('/api/p3/:projectId/followup/:id', (req, res) => {
+  try {
+    const { projectId, id } = req.params;
+    const db = readDb();
+    const ws = ensureP3Workspace(db, projectId);
+    const idx = ws.followUps.findIndex(f => f.id === id);
+    if (idx === -1) return res.status(404).json({ error: 'Follow-Up item not found' });
+    ws.followUps[idx] = {
+      ...ws.followUps[idx],
+      ...req.body,
+      updatedAt: new Date().toISOString()
+    };
+    writeDb(db);
+    res.json(ws);
+  } catch (err: any) {
+    res.status(500).json({ error: 'Error updating Follow-Up item' });
+  }
+});
+
+app.delete('/api/p3/:projectId/followup/:id', (req, res) => {
+  try {
+    const { projectId, id } = req.params;
+    const db = readDb();
+    const ws = ensureP3Workspace(db, projectId);
+    ws.followUps = ws.followUps.filter(f => f.id !== id);
+    writeDb(db);
+    res.json(ws);
+  } catch (err: any) {
+    res.status(500).json({ error: 'Error deleting Follow-Up item' });
+  }
+});
+
+app.post('/api/p3/:projectId/health/peer-review', (req, res) => {
+  try {
+    const { projectId } = req.params;
+    const db = readDb();
+    const ws = ensureP3Workspace(db, projectId);
+    const entry = {
+      id: generateId('pr'),
+      gateCode: req.body.gateCode || 'B02',
+      cycleLabel: req.body.cycleLabel || ws.currentCycleLabel,
+      reviewerName: req.body.reviewerName || 'Peer Reviewer',
+      score: Math.min(10, Math.max(1, Number(req.body.score) || 8)),
+      rootCauseNotes: req.body.rootCauseNotes || '',
+      createdAt: new Date().toISOString()
+    };
+    ws.peerReviews.unshift(entry);
+    writeDb(db);
+    logNotification(`Recorded peer review (${entry.gateCode}: ${entry.score}/10) in Health Register`, 'create');
+    res.status(201).json(ws);
+  } catch (err: any) {
+    res.status(500).json({ error: 'Error recording peer review' });
+  }
+});
+
+app.post('/api/p3/:projectId/health/satisfaction', (req, res) => {
+  try {
+    const { projectId } = req.params;
+    const { surveyType, cycleLabel, alignmentScore, communicationScore, progressScore, feedbackNote } = req.body;
+    const db = readDb();
+    const ws = ensureP3Workspace(db, projectId);
+    const now = new Date().toISOString();
+    const label = cycleLabel || `Month ${ws.monthlyCycleNumber}`;
+    const type = surveyType || 'Monthly (E01)';
+
+    let survey = ws.satisfactionSurveys.find(s => s.cycleLabel === label && s.surveyType === type);
+    if (!survey) {
+      survey = {
+        id: generateId('surv'),
+        cycleLabel: label,
+        surveyType: type,
+        responses: [],
+        createdAt: now
+      };
+      ws.satisfactionSurveys.unshift(survey);
+    }
+
+    // Store strictly anonymous response with no respondent identity
+    survey.responses.push({
+      alignmentScore: Math.min(5, Math.max(1, Number(alignmentScore) || 4)),
+      communicationScore: Math.min(5, Math.max(1, Number(communicationScore) || 4)),
+      progressScore: Math.min(5, Math.max(1, Number(progressScore) || 4)),
+      feedbackNote: feedbackNote ? String(feedbackNote).trim() : undefined,
+      submittedAt: now
+    });
+
+    writeDb(db);
+    logNotification(`Anonymous satisfaction rating recorded for ${label}`, 'create');
+    res.status(201).json(ws);
+  } catch (err: any) {
+    res.status(500).json({ error: 'Error submitting anonymous satisfaction rating' });
+  }
+});
+
+app.post('/api/p3/:projectId/communications', (req, res) => {
+  try {
+    const { projectId } = req.params;
+    const db = readDb();
+    const ws = ensureP3Workspace(db, projectId);
+    const entry = {
+      id: generateId('comm'),
+      activityCode: req.body.activityCode || 'C04',
+      audience: req.body.audience || 'All Project Stakeholders',
+      subject: req.body.subject?.trim() || 'Focused Project Update',
+      message: req.body.message?.trim() || '',
+      achievements: req.body.achievements?.trim() || '',
+      senderRole: req.body.senderRole || 'Project Manager',
+      sentAt: new Date().toISOString()
+    };
+    ws.communications.unshift(entry);
+    writeDb(db);
+    logNotification(`Published Focused Communication (${entry.activityCode}): "${entry.subject}"`, 'create');
+    res.status(201).json(ws);
+  } catch (err: any) {
+    res.status(500).json({ error: 'Error logging communication' });
+  }
+});
+
+app.put('/api/p3/:projectId/benefits', (req, res) => {
+  try {
+    const { projectId } = req.params;
+    const db = readDb();
+    const ws = ensureP3Workspace(db, projectId);
+    ws.benefitsEvaluation = {
+      ...ws.benefitsEvaluation,
+      ...req.body,
+      updatedAt: new Date().toISOString()
+    };
+    writeDb(db);
+    logNotification('Updated Post-Project Benefits Evaluation (G01/G02)', 'update');
+    res.json(ws);
+  } catch (err: any) {
+    res.status(500).json({ error: 'Error updating benefits evaluation' });
+  }
+});
+
+app.post('/api/p3/:projectId/archive', (req, res) => {
+  try {
+    const { projectId } = req.params;
+    const db = readDb();
+    const ws = ensureP3Workspace(db, projectId);
+    ws.archivedSnapshotAt = new Date().toISOString();
+    if (ws.activities['F04']) {
+      ws.activities['F04'].status = 'completed';
+      ws.activities['F04'].updatedAt = ws.archivedSnapshotAt;
+    }
+    writeDb(db);
+    logNotification('Created read-only P3.express Project Archive snapshot (F04)', 'update');
+    res.json(ws);
+  } catch (err: any) {
+    res.status(500).json({ error: 'Error archiving project' });
+  }
+});
+
+app.post('/api/p3/:projectId/ai/assist', async (req, res) => {
+  try {
+    const { projectId } = req.params;
+    const { actionType, activityCode, userNotes } = req.body;
+    const db = readDb();
+    const ws = ensureP3Workspace(db, projectId);
+    const project = db.projects.find(p => p.id === projectId);
+    const boardIds = db.boards.filter(b => b.projectId === projectId).map(b => b.id);
+    const columns = db.columns.filter(c => boardIds.includes(c.boardId));
+    const colIds = columns.map(c => c.id);
+    const cards = db.cards.filter(c => colIds.includes(c.columnId));
+
+    const result = await runP3AiAssist({
+      actionType,
+      projectName: project?.name || 'Project',
+      workspace: ws,
+      cards,
+      columns,
+      activityCode,
+      userNotes
+    });
+
+    res.json({ result });
+  } catch (err: any) {
+    console.error('[P3 AI Assist Error]:', err);
+    res.status(500).json({ error: err?.message || 'AI assist request failed.' });
   }
 });
 

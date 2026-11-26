@@ -640,13 +640,13 @@ export default function CardModal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 15 }}
         transition={{ duration: 0.15 }}
-        className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden"
+        className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden"
       >
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-start bg-slate-50">
+        <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-start bg-slate-50 dark:bg-slate-900/90">
           <div className="flex-1 min-w-0 mr-4">
             <div className="flex items-center gap-3">
-              <span className="text-xs font-mono px-2 py-0.5 bg-slate-200/80 text-slate-700 rounded-md">
+              <span className="text-xs font-mono px-2 py-0.5 bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-md">
                 Column: {columnName}
               </span>
               {difficulty && (
@@ -655,7 +655,7 @@ export default function CardModal({
                 </span>
               )}
               {storyPoints && (
-                <span className="text-xs font-mono font-medium px-2 py-0.5 bg-blue-50 text-blue-700 border border-blue-200 rounded-md">
+                <span className="text-xs font-mono font-medium px-2 py-0.5 bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60 rounded-md">
                   {storyPoints} SP
                 </span>
               )}
@@ -665,13 +665,13 @@ export default function CardModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               onBlur={handleSaveBasic}
-              className="text-xl font-display font-bold text-slate-800 mt-2 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-blue-500 focus:outline-none w-full py-1"
+              className="text-xl font-display font-bold text-slate-800 dark:text-slate-100 mt-2 bg-transparent border-b border-transparent hover:border-slate-300 dark:hover:border-slate-700 focus:border-blue-500 focus:outline-none w-full py-1"
               placeholder="Card Title"
             />
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-400 hover:text-slate-600 transition-colors"
+            className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer"
           >
             <X size={20} />
           </button>
@@ -699,11 +699,11 @@ export default function CardModal({
             {/* Description */}
             <div className="space-y-2">
               <div className="flex justify-between items-center">
-                <label className="text-sm font-semibold text-slate-700 font-display">Task Description</label>
+                <label className="text-sm font-semibold text-slate-700 dark:text-slate-200 font-display">Task Description</label>
                 <button
                   onClick={handleAIValidate}
                   disabled={isValidating}
-                  className="text-xs text-blue-600 hover:text-blue-800 flex items-center gap-1 font-medium transition-colors cursor-pointer"
+                  className="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 flex items-center gap-1 font-medium transition-colors cursor-pointer"
                 >
                   <Sparkles size={13} className={isValidating ? "animate-spin" : ""} />
                   {isValidating ? 'Validating...' : 'AI Validate Description'}
@@ -714,7 +714,7 @@ export default function CardModal({
                 onChange={(e) => setDescription(e.target.value)}
                 onBlur={handleSaveBasic}
                 rows={4}
-                className="w-full text-sm text-slate-600 border border-slate-200 rounded-xl p-3 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:outline-none resize-none bg-slate-50/50 hover:bg-white transition-colors"
+                className="w-full text-sm text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl p-3 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:outline-none resize-none bg-slate-50/50 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-800 transition-colors"
                 placeholder="Enter a detailed task description for developers to rely on..."
               />
 
@@ -796,22 +796,22 @@ export default function CardModal({
                 {subtasks.map((sub) => (
                   <div
                     key={sub.id}
-                    className="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 transition-colors border border-slate-100/50 group"
+                    className="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors border border-slate-100/50 dark:border-slate-800 group"
                   >
                     <label className="flex items-center gap-2.5 cursor-pointer flex-1 select-none">
                       <input
                         type="checkbox"
                         checked={sub.isCompleted}
                         onChange={() => handleToggleSubtask(sub)}
-                        className="w-4 h-4 text-blue-600 border-slate-300 rounded-sm focus:ring-blue-500 focus:outline-none"
+                        className="w-4 h-4 text-blue-600 border-slate-300 dark:border-slate-600 rounded-sm focus:ring-blue-500 focus:outline-none"
                       />
-                      <span className={`text-sm text-slate-600 ${sub.isCompleted ? 'line-through text-slate-400' : ''}`}>
+                      <span className={`text-sm text-slate-600 dark:text-slate-300 ${sub.isCompleted ? 'line-through text-slate-400 dark:text-slate-500' : ''}`}>
                         {sub.title}
                       </span>
                     </label>
                     <button
                       onClick={() => handleDeleteSubtask(sub.id)}
-                      className="p-1 rounded-md hover:bg-rose-50 text-slate-400 hover:text-rose-600 opacity-0 group-hover:opacity-100 hover:opacity-100 transition-all cursor-pointer"
+                      className="p-1 rounded-md hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-400 hover:text-rose-600 opacity-0 group-hover:opacity-100 hover:opacity-100 transition-all cursor-pointer"
                     >
                       <Trash2 size={14} />
                     </button>
@@ -832,11 +832,11 @@ export default function CardModal({
                   value={newSubtaskTitle}
                   onChange={(e) => setNewSubtaskTitle(e.target.value)}
                   placeholder="Add new item..."
-                  className="flex-1 text-xs text-slate-600 border border-slate-200 rounded-lg px-3 py-2 bg-slate-50 hover:bg-white focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition-colors"
+                  className="flex-1 text-xs text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 bg-slate-50 dark:bg-slate-800 hover:bg-white dark:hover:bg-slate-800 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition-colors"
                 />
                 <button
                   type="submit"
-                  className="bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-600 rounded-lg p-2 transition-all flex items-center justify-center cursor-pointer"
+                  className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-lg p-2 transition-all flex items-center justify-center cursor-pointer"
                 >
                   <Plus size={14} />
                 </button>
@@ -844,16 +844,16 @@ export default function CardModal({
             </div>
 
             {/* Comments Section */}
-            <div className="border-t border-slate-100 pt-6 space-y-4">
-              <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
-                <MessageSquare size={16} className="text-slate-500" />
-                <span className="text-sm font-semibold text-slate-700 font-display">
+            <div className="border-t border-slate-100 dark:border-slate-800 pt-6 space-y-4">
+              <div className="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
+                <MessageSquare size={16} className="text-slate-500 dark:text-slate-400" />
+                <span className="text-sm font-semibold text-slate-700 dark:text-slate-200 font-display">
                   Comments & Discussion ({comments.length})
                 </span>
               </div>
 
               {/* Add Comment Form */}
-              <form onSubmit={handleAddComment} className="space-y-2.5 bg-slate-50 border border-slate-200/80 p-3.5 rounded-xl">
+              <form onSubmit={handleAddComment} className="space-y-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70 p-3.5 rounded-xl">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono">
@@ -862,7 +862,7 @@ export default function CardModal({
                     <select
                       value={commentAuthor}
                       onChange={(e) => setCommentAuthor(e.target.value)}
-                      className="text-xs font-bold text-indigo-700 bg-white border border-slate-200 rounded px-2 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                      className="text-xs font-bold text-indigo-700 dark:text-indigo-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-2 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500"
                     >
                       <option value="Slaviša">Slaviša (JD)</option>
                       <option value="Marko">Marko (MK)</option>
@@ -880,12 +880,12 @@ export default function CardModal({
                     onChange={(e) => setNewCommentText(e.target.value)}
                     placeholder="Enter comment or note..."
                     rows={2}
-                    className="w-full text-xs text-slate-600 border border-slate-200 rounded-lg p-2.5 pr-10 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 focus:outline-none resize-none bg-white transition-colors"
+                    className="w-full text-xs text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg p-2.5 pr-10 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 focus:outline-none resize-none bg-white dark:bg-slate-900 transition-colors"
                   />
                   <button
                     type="submit"
                     disabled={!newCommentText.trim()}
-                    className="absolute right-2 bottom-3 p-1.5 rounded-md bg-indigo-50 text-indigo-600 hover:bg-indigo-100 hover:text-indigo-700 disabled:opacity-40 disabled:hover:bg-indigo-50 disabled:hover:text-indigo-600 transition-colors cursor-pointer"
+                    className="absolute right-2 bottom-3 p-1.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 hover:text-indigo-700 disabled:opacity-40 transition-colors cursor-pointer"
                   >
                     <Send size={13} />
                   </button>
@@ -895,14 +895,14 @@ export default function CardModal({
               {/* Comments List */}
               <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
                 {comments.map((comm) => (
-                  <div key={comm.id} className="group flex gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100">
+                  <div key={comm.id} className="group flex gap-3 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors border border-transparent hover:border-slate-100 dark:hover:border-slate-800">
                     <div className="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-[10px] text-white font-bold shadow-xs bg-indigo-500">
                       {comm.author.substring(0, 2).toUpperCase()}
                     </div>
                     <div className="flex-1 space-y-1">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-slate-700">{comm.author}</span>
+                          <span className="text-xs font-bold text-slate-700 dark:text-slate-200">{comm.author}</span>
                           <span className="text-[10px] text-slate-400">
                             {new Date(comm.createdAt).toLocaleDateString('en-US', {
                               day: 'numeric',
@@ -969,11 +969,11 @@ export default function CardModal({
 
             {/* Properties Form */}
             <div className="space-y-4">
-              <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider font-display">Card Properties</h4>
+              <h4 className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-display">Card Properties</h4>
 
               {/* Story Points */}
               <div className="space-y-1">
-                <label className="text-xs font-medium text-slate-600">Story Points (1, 2, 3, 5, 8)</label>
+                <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Story Points (1, 2, 3, 5, 8)</label>
                 <select
                   value={storyPoints}
                   onChange={(e) => {
@@ -981,7 +981,7 @@ export default function CardModal({
                     setStoryPoints(val);
                     onUpdateCard(card.id, { storyPoints: val === '' ? null : val });
                   }}
-                  className="w-full text-xs text-slate-600 border border-slate-200 rounded-lg p-2 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full text-xs text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg p-2 bg-white dark:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500"
                 >
                   <option value="">Undefined</option>
                   <option value="1">1 SP (Very Easy)</option>
@@ -994,7 +994,7 @@ export default function CardModal({
 
               {/* Difficulty */}
               <div className="space-y-1">
-                <label className="text-xs font-medium text-slate-600">Difficulty</label>
+                <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Difficulty</label>
                 <div className="flex gap-1">
                   {(['Easy', 'Medium', 'Hard'] as const).map((diff) => (
                     <button
@@ -1012,7 +1012,7 @@ export default function CardModal({
                             : diff === 'Medium'
                             ? 'bg-amber-500 text-white border-amber-500'
                             : 'bg-rose-600 text-white border-rose-600'
-                          : 'bg-white text-slate-500 hover:bg-slate-50 border-slate-200'
+                          : 'bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700'
                       }`}
                     >
                       {diff === 'Easy' ? 'Easy' : diff === 'Medium' ? 'Medium' : 'Hard'}
@@ -1333,10 +1333,10 @@ export default function CardModal({
               </div>
 
               {/* Completion Percentage */}
-              <div className="space-y-1.5 p-3 bg-slate-50 border border-slate-100 rounded-xl">
+              <div className="space-y-1.5 p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/60 rounded-xl">
                 <div className="flex justify-between items-center">
-                  <label className="text-xs font-bold text-slate-700 font-display">Completion Percentage</label>
-                  <span className="text-xs font-bold text-indigo-600 font-mono">
+                  <label className="text-xs font-bold text-slate-700 dark:text-slate-200 font-display">Completion Percentage</label>
+                  <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 font-mono">
                     {subtasks.length > 0 
                       ? `${Math.round((subtasks.filter(s => s.isCompleted).length / subtasks.length) * 100)}%`
                       : `${manualProgress}%`
@@ -1346,7 +1346,7 @@ export default function CardModal({
                 
                 {subtasks.length > 0 ? (
                   <div>
-                    <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                       <div 
                         className="h-full bg-indigo-600 transition-all duration-300"
                         style={{ width: `${(subtasks.filter(s => s.isCompleted).length / subtasks.length) * 100}%` }}
@@ -1369,7 +1369,7 @@ export default function CardModal({
                         setManualProgress(val);
                         onUpdateCard(card.id, { progress: val });
                       }}
-                      className="w-full accent-indigo-600 h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer"
+                      className="w-full accent-indigo-600 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer"
                     />
                     <div className="flex justify-between text-[9px] text-slate-400 font-medium">
                       <span>0%</span>
@@ -1382,14 +1382,14 @@ export default function CardModal({
 
               {/* Tags Section */}
               <div className="space-y-2">
-                <label className="text-xs font-medium text-slate-600">Tags</label>
+                <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Tags</label>
                 
                 {/* Current tags */}
                 <div className="flex flex-wrap gap-1">
                   {tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-[10px] font-mono font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded flex items-center gap-1 group transition-colors cursor-pointer"
+                      className="text-[10px] font-mono font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded flex items-center gap-1 group transition-colors cursor-pointer"
                       onClick={() => handleRemoveTag(tag)}
                     >
                       {tag}
@@ -1406,11 +1406,11 @@ export default function CardModal({
                     value={tagInput}
                     onChange={(e) => setTagInput(e.target.value)}
                     placeholder="New tag..."
-                    className="flex-1 text-xs text-slate-600 border border-slate-200 rounded-lg px-2 py-1.5 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                    className="flex-1 text-xs text-slate-600 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1.5 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 rounded-lg px-2.5 text-xs font-medium cursor-pointer"
+                    className="bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-lg px-2.5 text-xs font-medium cursor-pointer"
                   >
                     Add
                   </button>

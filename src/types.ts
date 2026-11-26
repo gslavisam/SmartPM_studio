@@ -1,7 +1,13 @@
+export type P3Role = 'Sponsor' | 'Project Manager' | 'Team Leader' | 'Supplier PM' | 'Team Member';
+export type P3OrganizationType = 'Internal' | 'Customer' | 'Supplier';
+export type P3Perspective = 'All' | 'Sponsor' | 'PM' | 'Team Lead' | 'Custodian';
+
 export interface TeamMember {
   id: string;
   name: string;
   role: string;
+  p3Role?: P3Role;
+  organizationType?: P3OrganizationType;
   initials: string;
   color: string;
 }
@@ -72,6 +78,9 @@ export interface Card {
   initiative?: string | null;
   dod?: string | null;
   dependencyNote?: string | null;
+  // P3.express Deliverable linking & D02 preliminary acceptance
+  deliverableId?: string | null;
+  acceptanceStatus?: 'pending' | 'preliminary_approved' | 'final_approved' | null;
 }
 
 export interface SpecVersion {
@@ -97,7 +106,7 @@ export interface SpecDocument {
   projectId: string;
   boardId?: string;
   title: string;
-  code: string; // e.g. SPEC-01, SPEC-AUTH
+  code: string;
   category: 'Functional' | 'Technical' | 'Architecture' | 'API' | 'Security';
   status: 'Draft' | 'In Review' | 'Approved' | 'In Progress' | 'Deprecated';
   currentVersion: string;
@@ -136,6 +145,145 @@ export interface Comment {
   createdAt: string;
 }
 
+// ============================================================================
+// P3.EXPRESS METHODOLOGY TYPES
+// ============================================================================
+
+export type P3ActivityGroup = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G';
+export type P3ActivityStatus = 'pending' | 'in_progress' | 'completed' | 'skipped';
+export type P3DocumentKey = 'description' | 'deliverables' | 'followup' | 'health';
+
+export interface P3ActivityState {
+  code: string;
+  status: P3ActivityStatus;
+  notes?: string;
+  checklistDone?: number[];
+  gateDecision?: 'pending' | 'go' | 'no_go';
+  gateReason?: string;
+  updatedAt?: string;
+}
+
+export interface P3Stakeholder {
+  id: string;
+  name: string;
+  role: string;
+  organization: string;
+  influence: 'High' | 'Medium' | 'Low';
+  preferredReportFormat: string;
+}
+
+export interface P3ProjectDescription {
+  purposeAndBenefits: string;
+  expectedCost: string;
+  expectedDuration: string;
+  requirementsAndQuality: string;
+  inScope: string;
+  outOfScope: string;
+  stakeholders: P3Stakeholder[];
+  updatedAt: string;
+}
+
+export interface P3DeliverableNode {
+  id: string;
+  parentId: string | null;
+  title: string;
+  description: string;
+  dependencies: string[];
+  priority: 'P0' | 'P1' | 'P2' | 'P3';
+  custodianId: string | null;
+  cycleTag: string;
+  linkedCardIds: string[];
+  acceptanceStatus: 'pending' | 'preliminary_approved' | 'final_approved';
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface P3FollowUpItem {
+  id: string;
+  type: 'Risk' | 'Issue' | 'Change Request' | 'Improvement';
+  title: string;
+  eventDescription: string;
+  actionableResponse: string;
+  custodianId: string | null;
+  thresholdDate: string | null;
+  severity: 'Low' | 'Medium' | 'High';
+  escalateToSponsor: boolean;
+  status: 'Open' | 'In Action' | 'Closed';
+  sourceActivity?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface P3PeerReviewEntry {
+  id: string;
+  gateCode: 'A07' | 'B02' | 'F03';
+  cycleLabel: string;
+  reviewerName: string;
+  score: number;
+  rootCauseNotes: string;
+  createdAt: string;
+}
+
+export interface P3SatisfactionResponse {
+  alignmentScore: number;
+  communicationScore: number;
+  progressScore: number;
+  feedbackNote?: string;
+  submittedAt: string;
+}
+
+export interface P3SatisfactionSurvey {
+  id: string;
+  cycleLabel: string;
+  surveyType: 'Monthly (E01)' | 'Final (F02)';
+  responses: P3SatisfactionResponse[];
+  createdAt: string;
+}
+
+export interface P3CommunicationLog {
+  id: string;
+  activityCode: 'A10' | 'B05' | 'C04' | 'E03' | 'F06' | 'G03';
+  audience: string;
+  subject: string;
+  message: string;
+  achievements: string;
+  senderRole: string;
+  sentAt: string;
+}
+
+export interface P3BenefitIdea {
+  id: string;
+  title: string;
+  targetType: 'Operational Team' | 'Future Project';
+  status: 'Proposed' | 'Assigned' | 'Launched';
+}
+
+export interface P3BenefitsEvaluation {
+  cycleLabel: string;
+  expectedBenefits: string;
+  unexpectedBenefits: string;
+  potentialBenefits: string;
+  disBenefits: string;
+  ideas: P3BenefitIdea[];
+  updatedAt: string;
+}
+
+export interface P3Workspace {
+  projectId: string;
+  currentCycleLabel: string;
+  monthlyCycleNumber: number;
+  weeklyCycleNumber: number;
+  activities: Record<string, P3ActivityState>;
+  projectDescription: P3ProjectDescription;
+  deliverables: P3DeliverableNode[];
+  followUps: P3FollowUpItem[];
+  peerReviews: P3PeerReviewEntry[];
+  satisfactionSurveys: P3SatisfactionSurvey[];
+  communications: P3CommunicationLog[];
+  benefitsEvaluation: P3BenefitsEvaluation;
+  archivedSnapshotAt?: string | null;
+}
+
 // PMO AI UC Types
 export interface PmoExtractedTask {
   id?: string;
@@ -144,7 +292,7 @@ export interface PmoExtractedTask {
   priority: 'High' | 'Medium' | 'Low';
   assigneeName?: string;
   storyPoints: number;
-  suggestedColumn: string; // 'Backlog' | 'To Do' | 'In Progress' | 'Done'
+  suggestedColumn: string;
   subtasks: string[];
 }
 
@@ -178,7 +326,7 @@ export interface PmoProjectPlanResult {
 }
 
 export interface PmoRequirementItem {
-  id: string; // e.g. FR-01, NFR-01
+  id: string;
   title: string;
   description: string;
   type: 'Functional' | 'Non-Functional' | 'Constraint' | 'Security';

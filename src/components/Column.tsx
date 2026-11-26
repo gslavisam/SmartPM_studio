@@ -73,19 +73,19 @@ export default function Column({
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`bg-slate-50 border border-slate-200/80 rounded-2xl w-72 flex flex-col shrink-0 overflow-hidden transition-all max-h-[80vh] ${
-        isDragOver ? 'ring-2 ring-indigo-500/50 bg-indigo-50/20 border-indigo-200' : ''
+      className={`bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 rounded-2xl w-72 flex flex-col shrink-0 overflow-hidden transition-all max-h-[80vh] ${
+        isDragOver ? 'ring-2 ring-indigo-500/50 bg-indigo-50/20 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-700' : ''
       }`}
     >
       {/* Column Header */}
-      <div className="p-4 flex items-center justify-between border-b border-slate-200/50 bg-slate-50">
+      <div className="p-4 flex items-center justify-between border-b border-slate-200/50 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70">
         {isEditingTitle ? (
           <div className="flex items-center gap-1.5 w-full">
             <input
               type="text"
               value={editedTitle}
               onChange={(e) => setEditedTitle(e.target.value)}
-              className="text-sm font-bold text-slate-800 bg-white border border-slate-300 rounded px-2 py-0.5 w-full focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="text-sm font-bold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded px-2 py-0.5 w-full focus:outline-none focus:ring-1 focus:ring-indigo-500"
               autoFocus
               onKeyDown={(e) => {
                 if (e.key === 'Enter') handleSaveTitle();
@@ -97,7 +97,7 @@ export default function Column({
             />
             <button
               onClick={handleSaveTitle}
-              className="p-1 text-emerald-600 hover:bg-slate-200 rounded transition-colors"
+              className="p-1 text-emerald-600 dark:text-emerald-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded transition-colors cursor-pointer"
             >
               <Check size={14} />
             </button>
@@ -106,7 +106,7 @@ export default function Column({
                 setEditedTitle(column.name);
                 setIsEditingTitle(false);
               }}
-              className="p-1 text-slate-400 hover:bg-slate-200 rounded transition-colors"
+              className="p-1 text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded transition-colors cursor-pointer"
             >
               <X size={14} />
             </button>
@@ -116,11 +116,11 @@ export default function Column({
             <div className="flex items-center gap-2">
               <h3
                 onClick={() => setIsEditingTitle(true)}
-                className="text-sm font-bold text-slate-800 font-display cursor-pointer hover:text-indigo-600 transition-colors"
+                className="text-sm font-bold text-slate-800 dark:text-slate-100 font-display cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
               >
                 {column.name}
               </h3>
-              <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 bg-slate-200/60 text-slate-600 rounded-full">
+              <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 bg-slate-200/60 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full tabular-nums">
                 {cards.length}
               </span>
             </div>
@@ -129,7 +129,7 @@ export default function Column({
               onClick={() => {
                 onDeleteColumn(column.id);
               }}
-              className="p-1 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-all"
+              className="p-1 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-all cursor-pointer"
             >
               <Trash2 size={13} />
             </button>
@@ -157,7 +157,7 @@ export default function Column({
       </div>
 
       {/* Add Card Area */}
-      <div className="p-3 border-t border-slate-200/50 bg-slate-50">
+      <div className="p-3 border-t border-slate-200/50 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70">
         {isAddingCard ? (
           <form onSubmit={handleAddCardSubmit} className="space-y-2">
             <input
@@ -165,20 +165,20 @@ export default function Column({
               value={newCardTitle}
               onChange={(e) => setNewCardTitle(e.target.value)}
               placeholder="Enter card title..."
-              className="w-full text-xs text-slate-700 bg-white border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="w-full text-xs text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 focus:outline-none focus:ring-1 focus:ring-indigo-500"
               autoFocus
             />
             <div className="flex gap-1.5 justify-end">
               <button
                 type="button"
                 onClick={() => setIsAddingCard(false)}
-                className="text-xs font-semibold px-3 py-1.5 text-slate-500 hover:bg-slate-200 rounded-lg transition-colors"
+                className="text-xs font-semibold px-3 py-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="text-xs font-semibold px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors shadow-sm"
+                className="text-xs font-semibold px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors shadow-sm cursor-pointer"
               >
                 Add
               </button>
@@ -187,7 +187,7 @@ export default function Column({
         ) : (
           <button
             onClick={() => setIsAddingCard(true)}
-            className="w-full text-xs font-semibold text-slate-500 hover:text-slate-700 flex items-center justify-center gap-1 py-1.5 hover:bg-slate-200/50 rounded-lg transition-all border border-dashed border-slate-200 hover:border-slate-300"
+            className="w-full text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center justify-center gap-1 py-1.5 hover:bg-slate-200/50 dark:hover:bg-slate-800 rounded-lg transition-all border border-dashed border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 cursor-pointer"
           >
             <Plus size={14} />
             Add card

@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
-import { Project, Board, Column, Card, Subtask, Comment, AppNotification, TeamMember, SpecDocument } from '../types.js';
+import { Project, Board, Column, Card, Subtask, Comment, AppNotification, TeamMember, SpecDocument, P3Workspace } from '../types.js';
+import { createInitialP3Workspace } from '../data/p3Methodology.js';
 
 const DB_FILE = path.join(process.cwd(), 'src', 'server', 'db.json');
 
@@ -96,12 +97,12 @@ export const DEFAULT_SPECS: SpecDocument[] = [
 ];
 
 export const DEFAULT_TEAM_MEMBERS: TeamMember[] = [
-  { id: 'm1', name: 'Slaviša G.', role: 'Project Manager', initials: 'SG', color: 'bg-indigo-600' },
-  { id: 'm2', name: 'Milica K.', role: 'Backend Developer', initials: 'MK', color: 'bg-emerald-500' },
-  { id: 'm3', name: 'Ana S.', role: 'UI/UX Designer', initials: 'AS', color: 'bg-amber-500' },
-  { id: 'm4', name: 'Marko P.', role: 'Tech Lead / Architect', initials: 'MP', color: 'bg-blue-600' },
-  { id: 'm5', name: 'Jelena N.', role: 'QA Engineer', initials: 'JN', color: 'bg-rose-500' },
-  { id: 'm6', name: 'Nikola I.', role: 'DevOps Engineer', initials: 'NI', color: 'bg-purple-600' }
+  { id: 'm1', name: 'Slaviša G.', role: 'Project Manager', p3Role: 'Project Manager', organizationType: 'Internal', initials: 'SG', color: 'bg-indigo-600' },
+  { id: 'm2', name: 'Milica K.', role: 'Backend Developer', p3Role: 'Team Leader', organizationType: 'Internal', initials: 'MK', color: 'bg-emerald-500' },
+  { id: 'm3', name: 'Ana S.', role: 'UI/UX Designer', p3Role: 'Team Leader', organizationType: 'Internal', initials: 'AS', color: 'bg-amber-500' },
+  { id: 'm4', name: 'Marko P.', role: 'Tech Lead / Sponsor', p3Role: 'Sponsor', organizationType: 'Internal', initials: 'MP', color: 'bg-blue-600' },
+  { id: 'm5', name: 'Jelena N.', role: 'QA Engineer', p3Role: 'Team Member', organizationType: 'Internal', initials: 'JN', color: 'bg-rose-500' },
+  { id: 'm6', name: 'Nikola I.', role: 'DevOps Engineer', p3Role: 'Supplier PM', organizationType: 'Supplier', initials: 'NI', color: 'bg-purple-600' }
 ];
 
 interface Schema {
@@ -113,6 +114,7 @@ interface Schema {
   comments: Comment[];
   notifications: AppNotification[];
   specs?: SpecDocument[];
+  p3Workspaces?: Record<string, P3Workspace>;
 }
 
 export const DEFAULT_PROJECTS: Project[] = [
@@ -306,7 +308,12 @@ const DEFAULT_DB: Schema = {
     { id: 'c2', cardId: 'card1', author: 'Ana', text: 'Finished defining schema for SQLite. Everything is ready for migrations.', createdAt: new Date().toISOString() }
   ],
   notifications: [],
-  specs: DEFAULT_SPECS
+  specs: DEFAULT_SPECS,
+  p3Workspaces: {
+    p1: createInitialP3Workspace('p1', 'Project: Semantra'),
+    p2: createInitialP3Workspace('p2', 'Business Operations'),
+    p3: createInitialP3Workspace('p3', 'Personal Tasks')
+  }
 };
 
 function ensureDbFile() {
@@ -504,6 +511,20 @@ export function readDb(): Schema {
       });
     }
 
+    if (!parsed.p3Workspaces || typeof parsed.p3Workspaces !== 'object') {
+      parsed.p3Workspaces = {};
+      modified = true;
+    }
+
+    if (parsed.projects && Array.isArray(parsed.projects)) {
+      parsed.projects.forEach((p: Project) => {
+        if (!parsed.p3Workspaces[p.id]) {
+          parsed.p3Workspaces[p.id] = createInitialP3Workspace(p.id, p.name);
+          modified = true;
+        }
+      });
+    }
+
     if (modified) {
       writeDb(parsed);
     }
@@ -549,7 +570,12 @@ export function resetToDefault(): Schema {
       { id: 'c2', cardId: 'card1', author: 'Ana', text: 'Finished defining schema for SQLite. Everything is ready for migrations.', createdAt: new Date().toISOString() }
     ],
     notifications: [],
-    specs: DEFAULT_SPECS
+    specs: DEFAULT_SPECS,
+    p3Workspaces: {
+      p1: createInitialP3Workspace('p1', 'Project: Semantra'),
+      p2: createInitialP3Workspace('p2', 'Business Operations'),
+      p3: createInitialP3Workspace('p3', 'Personal Tasks')
+    }
   };
   writeDb(freshDb);
   return freshDb;

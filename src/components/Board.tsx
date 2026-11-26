@@ -1,4 +1,4 @@
-import { useState, useEffect, FormEvent } from 'react';
+import { useState, useEffect, useMemo, FormEvent } from 'react';
 import { Project as ProjectType, Board as BoardType, Column as ColumnType, Card as CardType, Subtask, AIReport, TeamMember } from '../types.js';
 import Column from './Column.tsx';
 import CardModal from './CardModal.tsx';
@@ -812,6 +812,33 @@ export default function Board() {
     }
   };
 
+  const detectedJsonInfo = useMemo(() => {
+    const trimmed = importText.trim();
+    if (!trimmed.startsWith('{') && !trimmed.startsWith('[')) return null;
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) {
+        return {
+          count: parsed.length,
+          label: `${parsed.length} items (Array format)`
+        };
+      }
+      if (parsed && typeof parsed === 'object') {
+        const candidates = parsed.requirements || parsed.tasks || parsed.cards || parsed.items || parsed.issues;
+        if (Array.isArray(candidates)) {
+          const name = parsed.metadata?.project || parsed.metadata?.workstream || (parsed.requirements ? 'RTM Requirements' : 'Task List');
+          return {
+            count: candidates.length,
+            label: `${candidates.length} items (${name})`
+          };
+        }
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  }, [importText]);
+
   const handleBulkImport = async (e: FormEvent) => {
     e.preventDefault();
     if (!importText.trim() || !importTargetColumnId) return;
@@ -829,8 +856,15 @@ export default function Board() {
       });
 
       if (!res.ok) {
-        const errData = await res.json();
-        throw new Error(errData.error || 'Failed to import tasks.');
+        let errorMsg = 'Failed to import tasks.';
+        try {
+          const errData = await res.json();
+          errorMsg = errData.error || errorMsg;
+        } catch {
+          const text = await res.text();
+          errorMsg = text.slice(0, 200) || `Server error (${res.status})`;
+        }
+        throw new Error(errorMsg);
       }
 
       // Successful import! Let's refresh board details
@@ -3274,6 +3308,22 @@ export default function Board() {
                     placeholder={`Enter tasks. Example:\n- Build Google login button on login screen and configure OAuth routes\n- Design database schema for comments and enable disk persistence\n- Implement bento grid layout for stats and burn rate`}
                     required
                   />
+                  {detectedJsonInfo && (
+                    <div className="p-3 bg-emerald-50/90 border border-emerald-200/80 rounded-xl text-emerald-900 text-xs flex items-center justify-between mt-2">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                        <div>
+                          <p className="font-bold text-emerald-950 font-display">Structured JSON Detected</p>
+                          <p className="text-[11px] text-emerald-700 font-medium">
+                            Recognized <strong>{detectedJsonInfo.label}</strong>. Full RACI, Acceptance Criteria, Process Steps, and metadata will be parsed with 100% precision.
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md border border-emerald-200 shrink-0">
+                        Native JSON Engine
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {/* AI Parsing Option */}

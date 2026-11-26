@@ -53,10 +53,10 @@ export default function Card({ card, columnId, onOpenDetails, members = [] }: Ca
 
   const getDifficultyColor = (diff: CardType['difficulty']) => {
     switch (diff) {
-      case 'Easy': return 'bg-emerald-50 text-emerald-700 border-emerald-100';
-      case 'Medium': return 'bg-amber-50 text-amber-700 border-amber-100';
-      case 'Hard': return 'bg-rose-50 text-rose-700 border-rose-100';
-      default: return 'bg-slate-50 text-slate-500 border-slate-100';
+      case 'Easy': return 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-100 dark:border-emerald-800/60';
+      case 'Medium': return 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-100 dark:border-amber-800/60';
+      case 'Hard': return 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-100 dark:border-rose-800/60';
+      default: return 'bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-100 dark:border-slate-700';
     }
   };
 
@@ -85,8 +85,8 @@ export default function Card({ card, columnId, onOpenDetails, members = [] }: Ca
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
       onClick={onOpenDetails}
-      className={`bg-white rounded-xl border p-4 shadow-sm hover:shadow-md transition-all duration-200 cursor-grab active:cursor-grabbing group border-slate-200/80 relative select-none ${
-        isDragging ? 'opacity-40 border-dashed border-indigo-400 bg-slate-50/50 scale-95' : 'hover:border-slate-300'
+      className={`bg-white dark:bg-slate-900 rounded-xl border p-4 shadow-sm hover:shadow-md transition-all duration-200 cursor-grab active:cursor-grabbing group border-slate-200/80 dark:border-slate-800 relative select-none ${
+        isDragging ? 'opacity-40 border-dashed border-indigo-400 bg-slate-50/50 dark:bg-slate-800/50 scale-95' : 'hover:border-slate-300 dark:hover:border-slate-700'
       }`}
     >
       {/* Top Section: Difficulty Badge & Story Points */}
@@ -98,7 +98,7 @@ export default function Card({ card, columnId, onOpenDetails, members = [] }: Ca
             </span>
           )}
           {card.storyPoints !== null && (
-            <span className="text-[10px] font-mono font-medium px-2 py-0.5 bg-indigo-50 text-indigo-700 border border-indigo-100 rounded-md">
+            <span className="text-[10px] font-mono font-medium px-2 py-0.5 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/60 rounded-md tabular-nums">
               {card.storyPoints} SP
             </span>
           )}
@@ -143,7 +143,7 @@ export default function Card({ card, columnId, onOpenDetails, members = [] }: Ca
               onOpenDetails();
             }}
             title="AI Assist: Click to decompose task into subtasks using Gemini AI"
-            className="p-1 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-600 hover:text-indigo-700 transition-all opacity-80 hover:opacity-100 flex items-center gap-0.5 text-[9px] font-bold font-mono"
+            className="p-1 rounded-md bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-600 dark:text-indigo-300 hover:text-indigo-700 transition-all opacity-80 hover:opacity-100 flex items-center gap-0.5 text-[9px] font-bold font-mono"
           >
             <Sparkles size={11} />
             <span className="hidden group-hover:inline">AI Assist</span>
@@ -152,13 +152,13 @@ export default function Card({ card, columnId, onOpenDetails, members = [] }: Ca
       </div>
 
       {/* Card Title */}
-      <h4 className="text-sm font-semibold text-slate-800 font-display line-clamp-2 leading-snug mb-1.5 hover:text-indigo-600 transition-colors">
+      <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-100 font-display line-clamp-2 leading-snug mb-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
         {card.title}
       </h4>
 
       {/* Card Description (truncated) */}
       {card.description && (
-        <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed mb-3">
+        <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed mb-3">
           {card.description}
         </p>
       )}
@@ -167,25 +167,25 @@ export default function Card({ card, columnId, onOpenDetails, members = [] }: Ca
       {(card.tags.length > 0 || card.phaseId || card.stream) && (
         <div className="flex flex-wrap gap-1.5 mb-3.5">
           {card.phaseId && (
-            <span className="text-[9px] font-mono font-bold bg-indigo-50 border border-indigo-200/80 text-indigo-700 px-1.5 py-0.5 rounded-sm flex items-center gap-0.5">
-              <span>Faza {card.phaseId.replace('p', '')}</span>
+            <span className="text-[9px] font-mono font-bold bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 px-1.5 py-0.5 rounded-sm flex items-center gap-0.5">
+              <span>Phase {card.phaseId.replace('p', '')}</span>
             </span>
           )}
           {card.stream && (
-            <span className="text-[9px] font-mono font-semibold bg-violet-50 border border-violet-200/80 text-violet-700 px-1.5 py-0.5 rounded-sm">
+            <span className="text-[9px] font-mono font-semibold bg-violet-50 dark:bg-violet-950/50 border border-violet-200/80 dark:border-violet-800/60 text-violet-700 dark:text-violet-300 px-1.5 py-0.5 rounded-sm">
               {card.stream}
             </span>
           )}
           {card.tags.slice(0, 3).map((tag) => (
             <span
               key={tag}
-              className="text-[9px] font-mono font-semibold bg-slate-50 border border-slate-200/50 text-slate-600 px-1.5 py-0.5 rounded-sm"
+              className="text-[9px] font-mono font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700 text-slate-600 dark:text-slate-300 px-1.5 py-0.5 rounded-sm"
             >
               {tag}
             </span>
           ))}
           {card.tags.length > 3 && (
-            <span className="text-[9px] font-mono bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded-sm">
+            <span className="text-[9px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-1.5 py-0.5 rounded-sm">
               +{card.tags.length - 3}
             </span>
           )}
@@ -193,10 +193,10 @@ export default function Card({ card, columnId, onOpenDetails, members = [] }: Ca
       )}
 
       {/* Bottom section: Due date & Checklist Progress */}
-      <div className="flex justify-between items-center pt-2.5 border-t border-slate-100 text-slate-400">
+      <div className="flex justify-between items-center pt-2.5 border-t border-slate-100 dark:border-slate-800 text-slate-400">
         {/* Due Date */}
         {card.dueDate ? (
-          <div className="flex items-center gap-1 text-[10px] bg-slate-50 border border-slate-100 px-1.5 py-0.5 rounded-md font-medium text-slate-500">
+          <div className="flex items-center gap-1 text-[10px] bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 px-1.5 py-0.5 rounded-md font-medium text-slate-500 dark:text-slate-400">
             <Calendar size={11} className="text-slate-400" />
             <span>{formatDueDate(card.dueDate)}</span>
           </div>
@@ -207,24 +207,24 @@ export default function Card({ card, columnId, onOpenDetails, members = [] }: Ca
         <div className="flex items-center gap-1.5">
           {/* Comments Count */}
           {comments.length > 0 && (
-            <div className="flex items-center gap-1 text-[10px] text-slate-500 bg-indigo-50/50 border border-indigo-100/35 px-1.5 py-0.5 rounded-md">
-              <MessageSquare size={11} className="text-indigo-500" />
-              <span className="font-mono font-medium text-indigo-700">{comments.length}</span>
+            <div className="flex items-center gap-1 text-[10px] text-slate-500 dark:text-slate-300 bg-indigo-50/50 dark:bg-indigo-950/50 border border-indigo-100/35 dark:border-indigo-800/50 px-1.5 py-0.5 rounded-md">
+              <MessageSquare size={11} className="text-indigo-500 dark:text-indigo-400" />
+              <span className="font-mono font-medium text-indigo-700 dark:text-indigo-300">{comments.length}</span>
             </div>
           )}
 
           {/* Subtask progress count or manual progress percentage */}
-          <div className="flex items-center gap-1.5 text-[10px] text-slate-500 bg-slate-50 border border-slate-100 px-1.5 py-0.5 rounded-md">
+          <div className="flex items-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 px-1.5 py-0.5 rounded-md">
             {totalSubtasks > 0 ? (
               <>
                 <CheckSquare size={11} className={completedSubtasks === totalSubtasks ? "text-emerald-500" : "text-slate-400"} />
-                <span className={`font-mono font-medium ${completedSubtasks === totalSubtasks ? 'text-emerald-700 font-semibold' : ''}`}>
+                <span className={`font-mono font-medium ${completedSubtasks === totalSubtasks ? 'text-emerald-700 dark:text-emerald-400 font-semibold' : ''}`}>
                   {progressPercent}%
                 </span>
               </>
             ) : (
               <>
-                <div className={`w-1.5 h-1.5 rounded-full ${progressPercent === 100 ? 'bg-emerald-500' : progressPercent > 0 ? 'bg-indigo-500' : 'bg-slate-300'}`} />
+                <div className={`w-1.5 h-1.5 rounded-full ${progressPercent === 100 ? 'bg-emerald-500' : progressPercent > 0 ? 'bg-indigo-500' : 'bg-slate-300 dark:bg-slate-600'}`} />
                 <span className="font-mono font-medium">
                   {progressPercent}%
                 </span>
@@ -236,7 +236,7 @@ export default function Card({ card, columnId, onOpenDetails, members = [] }: Ca
 
       {/* Absolute bottom progress bar */}
       {progressPercent > 0 && (
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-slate-100 rounded-b-xl overflow-hidden">
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-slate-100 dark:bg-slate-800 rounded-b-xl overflow-hidden">
           <div 
             className={`h-full transition-all duration-300 ${progressPercent === 100 ? 'bg-emerald-500' : 'bg-indigo-500'}`}
             style={{ width: `${progressPercent}%` }}

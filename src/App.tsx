@@ -1,9 +1,9 @@
-import Board from './components/Board.tsx';
+import WorkspaceShell from './components/WorkspaceShell.tsx';
 
 export default function App() {
   return (
-    <div className="w-full h-screen bg-slate-100 flex flex-col overflow-hidden">
-      <Board />
+    <div className="w-full h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] flex flex-col overflow-hidden">
+      <WorkspaceShell />
     </div>
   );
 }
